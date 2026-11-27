@@ -1,4 +1,11 @@
 # SIA-TradeX Pro (v2.0)
+
+<!-- portfolio-summary:start -->
+## Project overview
+**About:** Research and paper-trading toolkit for algorithmic cryptocurrency futures strategies.
+**Deployment:** Not publicly deployed. Exchange credentials and a reviewed live-trading safety setup are required; use paper mode for demonstrations.
+<!-- portfolio-summary:end -->
+
 ### Autonomous AI Quantitative Intelligence & High-Frequency Multi-Source Trading Engine
 
 **SIA-TradeX Pro** is an institutional-grade algorithmic cryptocurrency futures trading system. It fuses technical market microstructure, higher-timeframe trend analysis, prediction market probability shifts (Polymarket), real-time news sentiment (NewsAPI), and Google Gemini AI reasoning into a cohesive, high-confluence execution pipeline.
