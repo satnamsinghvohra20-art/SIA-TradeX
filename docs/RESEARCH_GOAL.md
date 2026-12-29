@@ -16,26 +16,29 @@
 - [x] Make full and partial settlements journal-first, with deterministic per-position exit IDs and retry tests.
 - [x] Remove full-history daily reporting from the exit path; benchmark journal writes independently and label incomplete marks visibly.
 - [ ] Implement and test durable process-restart recovery of open positions, paper cash and pending settlements.
-- [ ] Acquire a clean authorized historical OHLCV dataset for actual walk-forward research. Keep a final independent period untouched until design decisions are frozen.
+- [x] Obtain real BTCUSDT hourly OHLCV and funding history. Freeze a candidate on development and validation periods, then compare 14 active rules and two references on a chronological test.
+- [x] Rebuild the selected strategy with independent decimal arithmetic, cross-check four months against exchange archives, and measure concentration and sensitivity.
+- [x] Check the frozen rules through November 2026 on BTC and ETH and independently audit the leading two-market strategy.
+- [ ] Continue collecting new, unexamined periods for the unchanged rules. Treat previously inspected periods as exploratory for any further tuning.
 - [ ] Validate actual integrations with dependencies installed, using a controlled paper environment and no broker credentials.
 - [ ] Replay the complete paper engine, including asynchronous sources, checked against synchronized historical order-book, funding and open-interest data where available.
-- [ ] Decide which candidate rules deserve further paper experimentation only after out-of-sample and cost-stress results.
+- [x] Evaluate which rules merit further paper research. See the [hourly study and audit](BTC_STUDY.md). No candidate was promoted to live execution.
 
 ## ZIP reconciliation
 
-The provided project archive differs from the older repository snapshot. It adds MACD, multi-timeframe, open-interest, adaptive sizing, and volatility/funding ideas. The research branch intentionally does not replace the central engine with the archive or publish its private configuration, account data, or other unreviewed source. MACD and completed higher-timeframe confirmation are implemented independently as offline candidates. Open interest, funding and other inputs need timestamped historical observations before they can be evaluated without look-ahead. Adaptive sizing based on an unvalidated recent win rate is not adopted. The replay proxy is **not** the full paper engine and does not validate the ZIP's existing strategy.
+The provided project archive differs from the older repository snapshot. It adds MACD, multi-timeframe, open-interest, adaptive sizing, and volatility/funding ideas. The research branch intentionally does not replace the central engine with the archive or publish its private configuration, account data, or other unreviewed source. MACD and completed higher-timeframe confirmation are implemented independently as offline candidates. The hourly study uses recorded funding events for simulated settlement. Open interest and other inputs still need time-aligned observations. Adaptive sizing based on an unvalidated recent win rate is not adopted. The replay proxy is **not** the full paper engine and does not validate the ZIP's existing strategy.
 
 ## Reproducible local tests
 
 ```sh
-SIA_RESEARCH_OFFLINE=1 python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration -v
+SIA_RESEARCH_OFFLINE=1 python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration tests.test_hourly_study tests.test_btc_audit -v
 python -m compileall -q .
 python -m scripts.benchmark_research
 python -m scripts.benchmark_journal
 python -m scripts.backtest_research --synthetic
 ```
 
-55 offline tests passed in this development environment, including 14 actual paper-engine integration tests with temporary SQLite databases, synthetic book-ticker messages, in-process HTTP requests and blocked outbound socket connections. External market, broker, cloud AI and notification services are not exercised. Full dependency-based integration tests remain unverified. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
+The expanded 80-test suite passed in this development environment, including 14 actual paper-engine integration tests with temporary SQLite databases, synthetic book-ticker messages, in-process HTTP requests and blocked outbound socket connections. External market, broker, cloud AI and notification services are not exercised. Full dependency-based integration tests remain unverified. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
 
 | Fabricated sample only | Baseline EMA | Train-selected candidate |
 |---|---:|---:|
@@ -80,7 +83,7 @@ The program rejects missing/irregular bars, duplicates and invalid prices. It en
 
 The local dashboard and state API report bounded rolling P50/P95 processing time for entry paths, signal batches, position monitoring and snapshots; counters for hard entry admission; REST/context cache refreshes; and queued, completed, exception and dropped notification callbacks. Local callback completion is not confirmation that a remote messaging provider delivered an alert. Metrics reset on process restart. Timings include lock waits/dependencies but are not exchange-order latency. Notification delivery is best-effort; a full queue drops alerts explicitly without blocking the paper simulation.
 
-Known limitations: OHLCV cannot establish fill sequence or liquidity, and the replay has no actual historical funding, liquidation, order book, exchange leverage or portfolio interactions. It models one unleveraged synthetic position; its fees, simulated slippage and adverse funding stress are assumptions. Close-mark drawdown is not worst intrabar drawdown. Repeated experimentation against published test results would invalidate their status as untouched holdout data. Full integration benchmarks and real-data research remain outstanding.
+Known limitations: OHLCV cannot establish fill sequence or liquidity, and the generic OHLCV command has no actual historical funding, liquidation, order book, exchange leverage or portfolio interactions. The separate BTC study incorporates historical funding. It models one unleveraged synthetic position; its fees, simulated slippage and adverse funding stress are assumptions. Close-mark drawdown is not worst intrabar drawdown. Repeated experimentation against published test results would invalidate their status as untouched holdout data. Full integration benchmarks and a replay of the complete multi-source engine remain outstanding.
 
 ## Paper engine integration and journal benchmark
 

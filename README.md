@@ -2,6 +2,10 @@
 
 A modular cryptocurrency futures strategy research and paper-trading engine. This branch is deliberately **paper-only** in its supported modular entry point, `run.py`. It does not demonstrate a profitable strategy, and it must not be deployed with real funds. Legacy scripts and live executor classes are retained for compatibility/reference and are **not** covered by the paper-only safety boundary; do not run them with exchange credentials.
 
+## Historical comparison
+
+[Read the BTC and ETH report and trade audit](docs/BTC_STUDY.md). Across January 2025 through November 2026, the exploratory equal-capital test ranked the 20-day breakout first at +5.62% cumulative after modeled costs and funding. The independently nominated 7/28-day EMA rule led on BTC in the original test. The two-market ranking was assembled after reviewing the individual markets. These are hourly research models and the trading defaults remain unchanged.
+
 ## Changes in this preview
 
 - **Less redundant work:** bounded, per-key single-flight REST cache; short-lived market-context cache; thread-local HTTP sessions; independent position-monitor loop. Stop/target simulation no longer waits on a cloud-model call. Excel export is explicit instead of synchronously rewriting the workbook after each exit.
@@ -49,7 +53,7 @@ The report shows net realized PnL, mean net PnL, winning/losing/flat closed slic
 
 ## Validation and known limitations
 
-This is a first engineering pass, not a validated trading strategy. Historical candle replay, out-of-sample/walk-forward validation, funding payments, realistic depth/queue fills, liquidation, additional slippage, robust account/position recovery on restart, exchange order reconciliation and authentication are still needed. The simulator uses the displayed top of book, not guaranteed fills. Missing/stale prices can leave positions open until valid quotes return. Equity is marked at midpoint, and the closed-slice report is not full mark-to-market drawdown. Existing configured exposure limits are preserved; they may be inappropriate for any real account.
+The separate [BTC historical study](docs/BTC_STUDY.md) includes signed funding, walk-forward comparisons and cost stress. Full-engine validation, realistic depth and queue fills, liquidation, robust recovery on restart, exchange order reconciliation and authentication remain open. The simulator uses the displayed top of book, not guaranteed fills. Missing/stale prices can leave positions open until valid quotes return. Equity is marked at midpoint, and the closed-slice report is not full mark-to-market drawdown. Existing configured exposure limits are preserved; they may be inappropriate for any real account.
 
 Latency improvements are architectural; measure end-to-end timings under representative feed conditions before interpreting them as actual performance gains. Network timeouts, locks, notifications and database writes can still delay processing. The strategy scores and model scores are not probabilities of profit. No live order or exchange deployment is required to evaluate the preview.
 
@@ -71,7 +75,7 @@ See [the research goal and validation plan](docs/RESEARCH_GOAL.md) for the curre
 
 ```powershell
 $env:SIA_RESEARCH_OFFLINE = "1"
-python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration -v
+python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration tests.test_hourly_study tests.test_btc_audit -v
 python -m scripts.benchmark_research
 python -m scripts.benchmark_journal
 python -m scripts.backtest_research --synthetic

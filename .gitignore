@@ -16,3 +16,4 @@ SIA_TradeX_Research_Ledger*.xlsx
 reports/SIA_TradeX_Research_Ledger*.xlsx
 
 .research-data/
+.research-*.json
