@@ -148,7 +148,7 @@ async def toggle_trading_mode():
         msg = engine_ref.set_live_mode(target_live)
         await manager.broadcast(engine_ref.get_dashboard_snapshot())
         return {
-            "status": "ok",
+            "status": "ok" if engine_ref.live_mode == target_live else "error",
             "live_mode": engine_ref.live_mode,
             "message": msg
         }

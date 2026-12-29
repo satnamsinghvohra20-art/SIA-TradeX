@@ -137,6 +137,8 @@ class MarketContext(BaseModel):
     """Real-time market context snapshot for a specific symbol."""
     symbol: str
     price: float
+    observed_at: float = 0.0  # monotonic, process-local; set by market data
+    data_ready: bool = False
     regime: MarketRegime = MarketRegime.UNKNOWN
     momentum_1h: Optional[str] = None
     momentum_4h: Optional[str] = None

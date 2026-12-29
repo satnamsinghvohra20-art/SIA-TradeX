@@ -40,8 +40,10 @@ class MockEngine:
         return self.ai_trading_active
 
     def set_live_mode(self, live: bool):
-        self.live_mode = live
-        return f"Switched to {'LIVE' if live else 'PAPER'} mode."
+        if live:
+            return "Live execution is disabled in the research branch."
+        self.live_mode = False
+        return "Remaining in PAPER Simulation mode."
 
     def scan_universe_confluence(self):
         return 0
@@ -93,17 +95,11 @@ def test_api_state(client):
     assert "gemini_rotator" in data
 
 
-def test_api_mode_toggle(client):
+def test_api_mode_toggle_rejects_live(client):
     res = client.post("/api/mode/toggle")
     assert res.status_code == 200
-    data = res.json()
-    assert data["status"] == "ok"
-    assert data["live_mode"] is True
-
-    # Toggle back to paper
-    res2 = client.post("/api/mode/toggle")
-    assert res2.status_code == 200
-    assert res2.json()["live_mode"] is False
+    assert res.json()["status"] == "error"
+    assert res.json()["live_mode"] is False
 
 
 def test_api_ai_toggle(client):

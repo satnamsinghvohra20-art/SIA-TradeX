@@ -63,3 +63,12 @@ def test_paper_account_reset():
     acc.reset(starting_balance=1000.0)
     assert acc.cash == 1000.0
     assert acc.realized_pnl == 0.0
+
+
+def test_closed_pnl_includes_both_fees():
+    acc = PaperAccount(starting_balance=1000.0)
+    assert acc.reserve_margin(50.0)
+    net = acc.release_margin(50.0, 5.0, exit_notional=155.0, leverage=3)
+    assert net == pytest.approx(5.0 - 0.0005 * (150 + 155))
+    assert acc.realized_pnl == pytest.approx(net)
+    assert acc.cash == pytest.approx(1000 + net)

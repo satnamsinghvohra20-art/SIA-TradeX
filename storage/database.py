@@ -6,7 +6,8 @@ SQLite engine configured with Write-Ahead Logging (WAL) for thread-safe, corrupt
 import sqlite3
 import json
 import time
-from datetime import datetime
+from uuid import uuid4
+from datetime import datetime, timezone
 from typing import Dict, List, Any, Optional
 from config.settings import settings
 from core.models import TradeRecord
@@ -144,7 +145,7 @@ class Database:
             pass
 
     def record_trade(self, trade: TradeRecord) -> str:
-        trade_id = trade.id or f"{trade.symbol}_{int(time.time()*1000)}"
+        trade_id = trade.id or uuid4().hex
         now_ts = time.time()
         with self._get_connection() as conn:
             conn.execute("""
@@ -165,8 +166,8 @@ class Database:
         ts_str = str(trade.timestamp)
         d_key = ts_str[:10] if len(ts_str) >= 10 else datetime.fromtimestamp(now_ts).strftime("%Y-%m-%d")
         self._rebuild_daily_income()
-        self.sync_excel_ledger()
-
+        # Excel export is explicit in the research build; do not rewrite the
+        # workbook synchronously on every simulated exit.
         return trade_id
 
     def record_equity_snapshot(self, balance: float, equity: float, unrealized_pnl: float, open_positions: int):
@@ -241,8 +242,8 @@ class Database:
             return [dict(r) for r in rows]
 
     def get_daily_metrics(self) -> Dict[str, Any]:
-        now_utc = datetime.utcnow()
-        start_of_day_utc = datetime(now_utc.year, now_utc.month, now_utc.day, 0, 0, 0).timestamp()
+        now_utc = datetime.now(timezone.utc)
+        start_of_day_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
         today_prefix = now_utc.strftime("%Y-%m-%d")
 
         with self._get_connection() as conn:

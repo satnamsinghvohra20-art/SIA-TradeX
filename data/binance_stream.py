@@ -7,6 +7,9 @@ import json
 import time
 import asyncio
 import threading
+import logging
+from math import isfinite
+from core.paper_research import fresh_quote
 from typing import Dict, Optional, Callable, List, Tuple, Any
 import websockets
 from config.settings import settings
@@ -36,8 +39,9 @@ class BinanceWebSocketStream:
     def get_best_bid_ask(self, symbol: str) -> Tuple[Optional[float], Optional[float]]:
         with self._lock:
             data = self._book_tickers.get(symbol.upper())
-            if data:
-                return data.get("bid"), data.get("ask")
+            if data and fresh_quote(data.get("bid"), data.get("ask"),
+                                    data.get("received_at", -1), time.monotonic()):
+                return data["bid"], data["ask"]
         return None, None
 
     def get_mid_price(self, symbol: str) -> Optional[float]:
@@ -52,8 +56,8 @@ class BinanceWebSocketStream:
             for sym, data in self._book_tickers.items():
                 bid = data.get("bid")
                 ask = data.get("ask")
-                if bid and ask:
-                    result[sym] = round((bid + ask) / 2.0, 4)
+                if fresh_quote(bid, ask, data.get("received_at", -1), time.monotonic()):
+                    result[sym] = (bid + ask) / 2.0
             return result
 
     def _build_stream_url(self) -> str:
@@ -73,7 +77,10 @@ class BinanceWebSocketStream:
                     while self._running:
                         msg = await ws.recv()
                         self._handle_message(json.loads(msg))
-            except Exception:
+            except Exception as exc:
+                with self._lock:
+                    self._book_tickers.clear()
+                logging.getLogger(__name__).warning("Market stream disconnected: %s", type(exc).__name__)
                 await asyncio.sleep(2.0)  # Auto-reconnect with backoff
 
     def _handle_message(self, data: dict):
@@ -88,13 +95,19 @@ class BinanceWebSocketStream:
                 bid_qty = float(payload.get("B", 0.0))
                 ask_qty = float(payload.get("A", 0.0))
 
+                received = time.monotonic()
+                if not symbol or not fresh_quote(best_bid, best_ask, received, received):
+                    return
+                if not all(isfinite(q) and q >= 0 for q in (bid_qty, ask_qty)):
+                    return
                 with self._lock:
                     self._book_tickers[symbol] = {
                         "bid": best_bid,
                         "ask": best_ask,
                         "bid_qty": bid_qty,
                         "ask_qty": ask_qty,
-                        "ts": time.time()
+                        "ts": time.time(),
+                        "received_at": received
                     }
 
                 for cb in self.on_ticker_callbacks:

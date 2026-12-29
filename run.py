@@ -63,20 +63,10 @@ def main():
     live_mode = bool(args.live)
     web_enabled = not args.no_web
 
-    print_banner(live_mode, web_enabled, args.port)
-
     if live_mode:
-        print(f"{R}{BR}CAUTION: LIVE EXECUTION SELECTED WITH REAL FUNDS.{RST}")
-        confirmed = args.confirm_live or os.getenv("CONFIRM_LIVE_TRADING", "").lower() in ("true", "1", "yes")
-        if not confirmed:
-            try:
-                confirm = input("Type 'YES I UNDERSTAND' to proceed with real orders: ").strip()
-                if confirm != "YES I UNDERSTAND":
-                    print(f"{Y}Live execution aborted by user.{RST}")
-                    sys.exit(0)
-            except (EOFError, KeyboardInterrupt):
-                print(f"{Y}Live execution aborted (non-interactive session requires --confirm-live).{RST}")
-                sys.exit(0)
+        parser.error("Live execution is disabled in the v3 research branch. Use paper mode.")
+
+    print_banner(live_mode, web_enabled, args.port)
 
     # Initialize Engine
     engine = QuantEngine(live_mode=live_mode)

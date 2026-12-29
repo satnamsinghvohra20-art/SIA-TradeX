@@ -4,6 +4,7 @@ Realistic margin reservation, maker/taker fee accounting, and equity tracking.
 """
 
 import threading
+from core.paper_research import positive, net_closed_pnl
 from typing import Dict, Optional, Callable
 from config.settings import settings
 from core.models import Position
@@ -23,7 +24,7 @@ class PaperAccount:
 
         for key, pos in open_positions.items():
             price = get_price_fn(pos.symbol)
-            if price is None or price <= 0:
+            if not positive(price):
                 total += pos.usdt_size
                 continue
 
@@ -38,6 +39,8 @@ class PaperAccount:
 
     def reserve_margin(self, usdt_size: float) -> bool:
         with self._lock:
+            if not positive(usdt_size):
+                return False
             fee = usdt_size * self.taker_fee_pct * settings.DEFAULT_LEVERAGE
             total_required = usdt_size + fee
             if self.cash < total_required:
@@ -45,12 +48,16 @@ class PaperAccount:
             self.cash -= total_required
             return True
 
-    def release_margin(self, usdt_size: float, pnl: float):
+    def release_margin(self, usdt_size: float, pnl: float,
+                       exit_notional: Optional[float] = None, leverage: Optional[int] = None) -> float:
+        """Return net realized PnL including the entry fee already paid."""
         with self._lock:
-            exit_fee = usdt_size * self.taker_fee_pct * settings.DEFAULT_LEVERAGE
-            net_pnl = pnl - exit_fee
-            self.cash += usdt_size + net_pnl
+            entry_notional = usdt_size * (leverage if leverage is not None else settings.DEFAULT_LEVERAGE)
+            exit_notional = entry_notional if exit_notional is None else exit_notional
+            net_pnl = net_closed_pnl(pnl, entry_notional, exit_notional, self.taker_fee_pct)
+            self.cash += usdt_size + pnl - exit_notional * self.taker_fee_pct
             self.realized_pnl += net_pnl
+            return net_pnl
 
     def snapshot(self, open_positions: Dict[str, Position], get_price_fn: Callable[[str], Optional[float]]):
         eq = self.total_equity(open_positions, get_price_fn)

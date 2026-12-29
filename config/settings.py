@@ -22,11 +22,11 @@ if not os.getenv("BINANCE_API_KEY") and (BASE_DIR / "bot_v13_fixed" / ".env").ex
 class Settings(BaseSettings):
     # System & Execution Mode
     PROJECT_NAME: str = "SIA-TradeX Pro"
-    VERSION: str = "2.0.0-QUANT"
+    VERSION: str = "3.0.0-RESEARCH"
     PAPER_MODE: bool = True
     BOT_LOG_LEVEL: str = "INFO"
     WEB_PORT: int = 8080
-    WEB_HOST: str = "0.0.0.0"
+    WEB_HOST: str = "127.0.0.1"
 
     # Binance API Configuration
     BINANCE_API_KEY: str = Field(default_factory=lambda: os.getenv("BINANCE_API_KEY", ""))
@@ -141,7 +141,7 @@ class Settings(BaseSettings):
     CORRELATION_LIMIT_PCT: float = 0.85
 
     # Database
-    DB_PATH: str = str(BASE_DIR / "sia_tradex.db")
+    DB_PATH: str = str(BASE_DIR / "sia_tradex_research.db")
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 

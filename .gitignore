@@ -11,3 +11,6 @@ paper_equity.json
 journal_*.json
 .pytest_cache/
 backups/
+
+SIA_TradeX_Research_Ledger*.xlsx
+reports/SIA_TradeX_Research_Ledger*.xlsx

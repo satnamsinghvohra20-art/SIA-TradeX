@@ -16,6 +16,7 @@ from core.models import (
     Signal, Position, TradeRecord, MarketContext, MarketRegime, AISignalDecision
 )
 from core.queue import SignalQueue
+from core.paper_research import admission_reason, positive
 from storage.database import db
 from data.market_data import market_data
 from data.binance_stream import binance_stream
@@ -41,11 +42,15 @@ logger = logging.getLogger("SIA-TradeX.Engine")
 
 class QuantEngine:
     def __init__(self, live_mode: bool = False):
-        self.live_mode = live_mode
+        if live_mode:
+            raise ValueError("Live execution is disabled on the research branch")
+        self.live_mode = False
         self.running = False
         self.consecutive_losses = 0
         self.positions: Dict[str, Position] = {}
-        self._positions_lock = threading.Lock()
+        self._positions_lock = threading.RLock()
+        self._state_change_lock = threading.RLock()
+        self.last_admission = {}
         self.latest_ai_event: Optional[Dict[str, Any]] = None
         self.ai_trading_active: bool = True
 
@@ -57,12 +62,6 @@ class QuantEngine:
         self.router = SmartOrderRouter(self.binance)
         self.microstructure = microstructure_alpha
         self.hybrid_ai = hybrid_ai
-
-        if self.live_mode:
-            conn_ok = self.binance.connect()
-            if not conn_ok:
-                print("⚠️ [Binance] Live connection failed. Reverting safely to PAPER mode.")
-                self.live_mode = False
 
         # Ingestion Feeds
         self.polymarket = PolymarketFeed(self.queue)
@@ -80,12 +79,14 @@ class QuantEngine:
         set_engine(self)
 
     def toggle_ai_trading(self) -> bool:
-        self.ai_trading_active = not self.ai_trading_active
-        return self.ai_trading_active
+        return self.set_ai_trading(not self.ai_trading_active)
 
     def set_ai_trading(self, active: bool) -> bool:
-        self.ai_trading_active = active
-        return self.ai_trading_active
+        with self._state_change_lock:
+            self.ai_trading_active = active
+            if not active:
+                self.queue.clear()
+            return self.ai_trading_active
 
     def get_equity(self) -> float:
         if self.live_mode:
@@ -94,11 +95,12 @@ class QuantEngine:
             return self.paper_account.total_equity(self.positions, self._get_fast_price)
 
     def _get_fast_price(self, symbol: str) -> Optional[float]:
-        """Sub-millisecond price lookup from WebSocket top-of-book, falling back to REST."""
-        mid = self.stream.get_mid_price(symbol)
-        if mid and mid > 0:
-            return mid
-        return market_data.mark_price(symbol)
+        """Non-blocking, freshness-checked mid-price for marks only."""
+        return self.stream.get_mid_price(symbol)
+
+    def _fill_price(self, symbol: str, direction: str, closing: bool = False):
+        bid, ask = self.stream.get_best_bid_ask(symbol)
+        return (bid if closing else ask) if direction == "LONG" else (ask if closing else bid)
 
     def get_dashboard_snapshot(self) -> Dict[str, Any]:
         equity = self.get_equity()
@@ -126,7 +128,7 @@ class QuantEngine:
                 })
 
         # Calculate current regime on BTC
-        btc_ctx = market_data.get_market_context("BTCUSDT")
+        btc_ctx = market_data.peek_market_context("BTCUSDT")
         current_heat = sum(p["usdt_size"] for p in pos_list) / max(equity, 1.0)
 
         now_utc = datetime.utcnow()
@@ -148,6 +150,7 @@ class QuantEngine:
             "ticker_prices": self.stream.get_all_prices(),
             "recent_liquidations": self.stream.get_recent_liquidations(8),
             "latest_ai_event": self.latest_ai_event,
+            "last_admission": self.last_admission,
             "gemini_rotator": gemini_service.rotator.get_status(),
             "world_time_utc": now_utc.strftime("%Y-%m-%d %H:%M:%S UTC"),
             "local_time": now_local.strftime("%H:%M:%S"),
@@ -237,51 +240,45 @@ class QuantEngine:
         if not matching:
             return f"No open positions matching {target_clean}."
         for pos in matching:
-            self._close_position(pos, "MANUAL / FORCE CLOSE")
-            closed_count += 1
-        return f"Closed {closed_count} position(s) for {target_clean}."
+            if self._close_position(pos, "MANUAL / FORCE CLOSE"):
+                closed_count += 1
+        return f"Closed {closed_count} of {len(matching)} position(s) for {target_clean}; unfilled positions remain open."
 
     def force_close_all(self) -> str:
+        self.set_ai_trading(False)
         with self._positions_lock:
             open_positions = list(self.positions.values())
         if not open_positions:
             return "No positions currently open."
-        for pos in open_positions:
-            self._close_position(pos, "PANIC / EMERGENCY CLOSE ALL")
-        whatsapp_service.notify_panic(len(open_positions))
-        return f"Emergency closed {len(open_positions)} positions."
+        closed = sum(bool(self._close_position(pos, "PANIC / EMERGENCY CLOSE ALL")) for pos in open_positions)
+        whatsapp_service.notify_panic(closed)
+        return f"Emergency closed {closed} of {len(open_positions)} positions; unfilled positions remain open."
 
     def stop_ai_and_flatten_all(self) -> str:
         """Immediately pauses AI and emergency-closes all open positions."""
-        self.ai_trading_active = False
+        self.set_ai_trading(False)
         msg = self.force_close_all()
         return f"AI Stopped & {msg}"
 
     def reset_all_trades_and_account(self) -> str:
         """Flattens all positions, clears database trade journal, and resets paper account balance to $1,000."""
+        self.set_ai_trading(False)
         with self._positions_lock:
             open_positions = list(self.positions.values())
         for pos in open_positions:
             self._close_position(pos, "ACCOUNT RESET")
         with self._positions_lock:
-            self.positions.clear()
+            if self.positions:
+                return "Reset blocked: positions remain open without fresh quotes."
         self.paper_account.reset(settings.PAPER_STARTING_BALANCE)
         db.clear_all_trades()
         self.consecutive_losses = 0
-        return "All positions closed, history wiped, paper account reset to $1,000.00."
+        return f"All positions closed, history wiped, paper account reset to ${settings.PAPER_STARTING_BALANCE:,.2f}."
 
     def set_live_mode(self, live: bool) -> str:
         if live:
-            if not self.binance.connected:
-                conn_ok = self.binance.connect()
-                if not conn_ok:
-                    self.live_mode = False
-                    return "Live connection failed. Check API credentials in .env. Remaining in PAPER mode."
-            self.live_mode = True
-            return "Switched to LIVE Binance Futures mode."
-        else:
-            self.live_mode = False
-            return "Switched to PAPER Simulation mode."
+            return "Live execution is disabled in the research branch."
+        return "Remaining in PAPER Simulation mode."
 
     def scan_universe_confluence(self) -> int:
         """Immediate full scan across universe symbols for high-confluence setups."""
@@ -308,7 +305,7 @@ class QuantEngine:
 
                 ai_dec = AISignalDecision(
                     signal=hint,
-                    confidence=78,
+                    confidence=0,  # heuristic, not a calibrated probability
                     regime=ctx.regime.value,
                     reason=f"Scan Now: {fast_reason}",
                     key_drivers=["Multi-Asset Scanner", "Microstructure Confluence"]
@@ -320,11 +317,11 @@ class QuantEngine:
                     "reason": ai_dec.reason
                 }
 
-                self._open_position(
+                accepted = self._open_position(
                     sym, hint, 5 + fast_bonus, strat_eval["position_size"],
                     [f"Scan Now Confluence ({fast_reason})"], ["universe_scan"], ai_dec, ctx
                 )
-                opened += 1
+                opened += int(bool(accepted))
             except Exception as e:
                 logger.warning(f"[ScanNow] Error scanning {sym}: {e}")
         return opened
@@ -353,34 +350,52 @@ class QuantEngine:
         ai_decision: AISignalDecision,
         ctx: MarketContext
     ):
-        price = self._get_fast_price(symbol) or ctx.price
-        atr_val = ctx.atr or (price * 0.015)
+        with self._state_change_lock:
+            return self._admit_and_open(symbol, direction, score, usdt_size, reasons, sources, ai_decision, ctx)
 
-        # TP / SL Levels (Multi-target + SL)
-        if direction == "LONG":
-            tp1 = price + (atr_val * settings.ATR_TP1_MULT)
-            tp2 = price + (atr_val * settings.ATR_TP2_MULT)
-            sl = price - (atr_val * settings.ATR_SL_MULT)
-        else:
-            tp1 = price - (atr_val * settings.ATR_TP1_MULT)
-            tp2 = price - (atr_val * settings.ATR_TP2_MULT)
-            sl = price + (atr_val * settings.ATR_SL_MULT)
+    def _reject(self, symbol, reason):
+        self.last_admission = {"symbol": symbol, "accepted": False, "reason": reason}
+        return False
 
+    def _admit_and_open(self, symbol, direction, score, usdt_size, reasons, sources, ai_decision, ctx):
+        if self.live_mode or not self.ai_trading_active or telegram_service.paused:
+            return self._reject(symbol, "Entry paused or live mode disabled")
+        if symbol not in settings.ACTIVE_SYMBOLS or ctx.symbol != symbol:
+            return self._reject(symbol, "Unknown or mismatched symbol")
+        if not ctx.data_ready or not 0 <= time.monotonic() - ctx.observed_at <= 10:
+            return self._reject(symbol, "Market context is stale or incomplete")
+        price = self._fill_price(symbol, direction)
+        atr_val = ctx.atr
+        if not positive(price) or not positive(atr_val):
+            return self._reject(symbol, "No fresh executable quote or ATR")
+        sign = 1 if direction == "LONG" else -1
+        tp1 = price + sign * atr_val * settings.ATR_TP1_MULT
+        tp2 = price + sign * atr_val * settings.ATR_TP2_MULT
+        sl = price - sign * atr_val * settings.ATR_SL_MULT
+        if not positive(tp2):
+            return self._reject(symbol, "Invalid second target")
+        with self._positions_lock:
+            if any(self._get_fast_price(p.symbol) is None for p in self.positions.values()):
+                return self._reject(symbol, "Cannot value existing positions with fresh quotes")
+            equity = self.get_equity()
+            metrics = db.get_daily_metrics()
+            allowed, why = risk_manager.check_guardrails(metrics["pnl"], self.consecutive_losses, equity)
+            if not allowed:
+                return self._reject(symbol, why)
+            why = admission_reason(
+                symbol=symbol, direction=direction, size=usdt_size, equity=equity,
+                price=price, atr=atr_val, stop=sl, target=tp1,
+                leverage=settings.DEFAULT_LEVERAGE, fee_rate=self.paper_account.taker_fee_pct,
+                risk_pct=settings.RISK_PER_TRADE_PCT, min_size=settings.MIN_TRADE_USDT,
+                max_size=settings.MAX_TRADE_USDT, positions=self.positions.values(),
+                max_positions=settings.MAX_OPEN_TRADES, max_per_symbol=settings.MAX_PER_SYMBOL_POSITIONS,
+                max_heat=settings.MAX_PORTFOLIO_HEAT, correlation_groups=settings.CORRELATION_GROUPS,
+                correlation_limit=settings.CORRELATION_LIMIT_PCT)
+            if why:
+                return self._reject(symbol, why)
         qty = (usdt_size * settings.DEFAULT_LEVERAGE) / price
-
-        if self.live_mode:
-            # Maker-First Post-Only execution
-            order, levels = self.router.execute_maker_first_order(
-                symbol, direction, usdt_size, tp1, tp2, sl
-            )
-            if not order or not levels:
-                return
-            price = levels["entry"]
-            tp1, tp2, sl = levels["tp"], levels["tp2"], levels["sl"]
-            qty = levels["qty"]
-        else:
-            if not self.paper_account.reserve_margin(usdt_size):
-                return
+        if not self.paper_account.reserve_margin(usdt_size):
+            return self._reject(symbol, "Insufficient paper cash including entry fee")
 
         new_pos = Position(
             symbol=symbol,
@@ -401,6 +416,7 @@ class QuantEngine:
 
         with self._positions_lock:
             self.positions[new_pos.id] = new_pos
+            self.last_admission = {"symbol": symbol, "accepted": True, "reason": "Paper admission passed"}
             invested_margin = sum(p.usdt_size for p in self.positions.values())
 
         equity = self.get_equity()
@@ -419,17 +435,27 @@ class QuantEngine:
             remaining_balance=remaining_balance,
             daily_pnl=daily_metrics["pnl"]
         )
+        return True
 
     def _close_position(self, pos: Position, reason: str, protect_reasons: Optional[List[str]] = None):
+        with self._state_change_lock:
+            return self._settle_position(pos, reason, protect_reasons)
+
+    def _settle_position(self, pos, reason, protect_reasons=None):
         symbol = pos.symbol
-        price = self._get_fast_price(symbol) or pos.entry
+        with self._positions_lock:
+            if pos.id not in self.positions:
+                return False
+        price = self._fill_price(symbol, pos.direction, closing=True)
+        if not positive(price):
+            return False
         mult = pos.leverage * pos.usdt_size
         pnl = ((price - pos.entry) / pos.entry * mult) if pos.direction == "LONG" else ((pos.entry - price) / pos.entry * mult)
 
         if self.live_mode:
             self.binance.close_market_position(symbol, pos.direction, pos.qty)
         else:
-            self.paper_account.release_margin(pos.usdt_size, pnl)
+            pnl = self.paper_account.release_margin(pos.usdt_size, pnl, pos.qty * price, pos.leverage)
 
         with self._positions_lock:
             self.positions.pop(pos.id, None)
@@ -447,7 +473,7 @@ class QuantEngine:
             direction=pos.direction,
             entry=pos.entry,
             exit=price,
-            pnl=round(pnl, 2),
+            pnl=round(pnl, 8),
             reason=reason,
             sources=pos.sources,
             score=pos.score,
@@ -499,6 +525,8 @@ class QuantEngine:
                 losses=daily_metrics["losses"]
             )
 
+        return True
+
     def _process_signal_batch(self):
         equity = self.get_equity()
         metrics = db.get_daily_metrics()
@@ -507,15 +535,17 @@ class QuantEngine:
         can_trade, guard_reason = risk_manager.check_guardrails(
             metrics["pnl"], self.consecutive_losses, equity
         )
-        if not can_trade or telegram_service.paused:
+        if not can_trade or telegram_service.paused or not self.ai_trading_active:
+            self.queue.clear()
             return
 
-        # 1. Process manual override signals first (always allowed, even when AI is paused)
+        # Manual requests still pass the same hard admission gate.
         manual_signals = self.queue.pop_manual()
         for sig in manual_signals:
             ctx = market_data.get_market_context(sig.symbol)
-            ai_decision = gemini_service.evaluate_signal(sig.symbol, sig.direction, ctx)
-            size = sig.size_override or settings.MIN_TRADE_USDT
+            ai_decision = AISignalDecision(signal=sig.direction, confidence=0,
+                                          reason="Manual request; no calibrated probability")
+            size = sig.size_override if sig.size_override is not None else settings.MIN_TRADE_USDT
             self._open_position(
                 sig.symbol, sig.direction, sig.score, size,
                 [sig.reason], [sig.source], ai_decision, ctx
@@ -574,11 +604,12 @@ class QuantEngine:
                 continue
 
             # Trigger Tier-2 Asynchronous Gemini Update in background
-            self.hybrid_ai.tier2_async_update(sym, ctx, direction=direction)
+            if settings.GEMINI_AUTO_TRADE:
+                self.hybrid_ai.tier2_async_update(sym, ctx, direction=direction)
 
             ai_decision = AISignalDecision(
                 signal=direction,
-                confidence=75,
+                confidence=0,  # heuristic, not a calibrated probability
                 regime=ctx.regime.value,
                 reason=fast_reason,
                 key_drivers=["Microstructure", "Tier-1 Fast Gate"]
@@ -598,14 +629,18 @@ class QuantEngine:
                 )
 
     def _check_positions_health(self):
+        with self._state_change_lock:
+            self._monitor_positions()
+
+    def _monitor_positions(self):
         """Monitors open positions for Take Profit, Stop Loss, Trailing Stops, and Smart Exits."""
         with self._positions_lock:
             active_positions = list(self.positions.values())
 
         for pos in active_positions:
             sym = pos.symbol
-            price = self._get_fast_price(sym) or pos.entry
-            if not price or price <= 0:
+            price = self._fill_price(sym, pos.direction, closing=True)
+            if not positive(price):
                 continue
 
             mult = pos.leverage * pos.usdt_size
@@ -615,15 +650,18 @@ class QuantEngine:
             if pnl_usd > pos.peak_pnl:
                 pos.peak_pnl = pnl_usd
 
-            ctx = market_data.get_market_context(sym)
-            if ctx.rsi_5m is not None:
-                pos.last_rsi5 = ctx.rsi_5m
-
-            # 1. Smart Profit Protection Check
-            pp_title, pp_reasons = ProfitProtector.evaluate(pos, price, pnl_usd, ctx)
-            if pp_title:
-                self._close_position(pos, pp_title, protect_reasons=pp_reasons)
+            # Check hard stops before any indicator-based decision.
+            if (pos.direction == "LONG" and price <= pos.sl) or (pos.direction == "SHORT" and price >= pos.sl):
+                self._close_position(pos, "STOP LOSS HIT")
                 continue
+            ctx = market_data.peek_market_context(sym)
+            if ctx and ctx.data_ready:
+                if ctx.rsi_5m is not None:
+                    pos.last_rsi5 = ctx.rsi_5m
+                pp_title, pp_reasons = ProfitProtector.evaluate(pos, price, pnl_usd, ctx)
+                if pp_title:
+                    self._close_position(pos, pp_title, protect_reasons=pp_reasons)
+                    continue
 
             # 1.5 Partial TP1: Lock 50% Profit at Target 1 and shift Stop-Loss to Breakeven
             if not pos.tp1_done:
@@ -651,19 +689,20 @@ class QuantEngine:
                             except Exception as e:
                                 logger.warning(f"[Binance] Could not set breakeven SL order on {sym}: {e}")
                     else:
-                        self.paper_account.release_margin(half_usdt, half_pnl)
+                        half_pnl = self.paper_account.release_margin(half_usdt, half_pnl, half_qty * price, pos.leverage)
 
                     pos.tp1_done = True
                     pos.usdt_size = half_usdt
                     pos.qty = half_qty
-                    # Move SL to Entry (Guaranteed 100% Breakeven Runner)
+                    # Move SL to entry price (fees and gaps can still cause losses)
                     pos.sl = pos.entry
+                    pos.peak_pnl = max(0.0, pnl_usd * 0.5)
 
                     # Record Partial Win to DB
                     db.record_trade(TradeRecord(
                         timestamp=datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
                         symbol=sym, direction=pos.direction, entry=pos.entry, exit=price,
-                        pnl=round(half_pnl, 2), reason="PARTIAL TP1 (50% locked)",
+                        pnl=round(half_pnl, 8), reason="PARTIAL TP1 (50% locked)",
                         sources=pos.sources, score=pos.score, ai_reason=pos.ai_reason,
                         equity=self.get_equity(), profit_protected=True, live=self.live_mode, leverage=pos.leverage
                     ))
@@ -676,7 +715,7 @@ class QuantEngine:
                     telegram_service.send_message(
                         f"🎯 <b>[TP1 HIT] {sym} ({pos.direction})</b>\n"
                         f"Locked 50% Gain: <b>+${half_pnl:.2f}</b>\n"
-                        f"SL moved to Breakeven (<code>${pos.entry:,.4f}</code>). Runner is now <b>100% RISK-FREE</b>!"
+                        f"SL moved to Breakeven (<code>${pos.entry:,.4f}</code>). Fees and price gaps can still result in losses."
                     )
                     whatsapp_service.notify_tp1_hit(
                         symbol=sym,
@@ -716,16 +755,8 @@ class QuantEngine:
                     self._close_position(pos, "TRAILING STOP TRIGGERED")
                     continue
 
-            # 4. Smart Exit via Gemini
+            # Cloud model calls do not belong on the position-monitoring thread.
             age_min = (time.time() - pos.ts) / 60.0
-            if age_min > 2.0:
-                pnl_pct = (pnl_usd / pos.usdt_size) * 100.0
-                exit_eval = gemini_service.evaluate_smart_exit(
-                    sym, pos.direction, pos.entry, price, pnl_pct, age_min, ctx
-                )
-                if exit_eval.action == "EXIT" and exit_eval.confidence >= 70:
-                    self._close_position(pos, f"SMART AI EXIT: {exit_eval.reason}")
-                    continue
 
             # 5. Dynamic Scalp Profit Lock & Microstructure Reversal
             ofi = self.microstructure.get_order_flow_imbalance(sym)
@@ -762,9 +793,9 @@ class QuantEngine:
                 idx += 1
                 with self._positions_lock:
                     sym_count = sum(1 for p in self.positions.values() if p.symbol == sym)
-                    if sym_count >= settings.MAX_PER_SYMBOL_POSITIONS:
-                        time.sleep(0.05)
-                        continue
+                if sym_count >= settings.MAX_PER_SYMBOL_POSITIONS:
+                    time.sleep(0.05)
+                    continue
 
                 ctx = market_data.get_market_context(sym)
                 ofi = self.microstructure.get_order_flow_imbalance(sym)
@@ -777,7 +808,7 @@ class QuantEngine:
                         source="quant_scalper",
                         reason=f"Quant Scalp Long: Trend + OFI {ofi:+.2f} + RSI {ctx.rsi_5m:.0f}",
                         score=3,
-                        confidence=82
+                        confidence=0
                     ))
                 elif ctx.momentum_1h == "SHORT" and ctx.rsi_5m and (35.0 <= ctx.rsi_5m <= 65.0) and ofi < -0.05:
                     self.queue.add(Signal(
@@ -786,10 +817,10 @@ class QuantEngine:
                         source="quant_scalper",
                         reason=f"Quant Scalp Short: Trend + OFI {ofi:+.2f} + RSI {ctx.rsi_5m:.0f}",
                         score=3,
-                        confidence=82
+                        confidence=0
                     ))
             except Exception:
-                pass
+                logger.exception("Engine worker cycle failed")
             time.sleep(0.5)
 
     def _autonomous_gemini_scanner(self):
@@ -815,8 +846,8 @@ class QuantEngine:
                         confidence=decision.confidence
                     ))
             except Exception:
-                pass
-            time.sleep(5.0)
+                logger.exception("Engine worker cycle failed")
+            time.sleep(max(5.0, settings.GEMINI_AUTO_SCAN_SEC))
 
     def _autonomous_alpha_alarm_scanner(self):
         """
@@ -893,13 +924,13 @@ class QuantEngine:
                         reason = f"Institutional Alpha: {trend} | ADX {adx_score:.1f} | {'Squeeze ON' if squeeze_info['squeeze_on'] else 'Squeeze Fired'}"
                         ai_dec = AISignalDecision(
                             signal=bias,
-                            confidence=confidence,
-                            regime=ctx.regime.value if ctx.regime else "TRENDING",
+                            confidence=0,
+                            regime=ctx.regime.value if ctx.regime else "UNKNOWN",
                             reason=reason,
                             key_drivers=["Institutional Confluence", "TTM Squeeze", "ADX Trend"]
                         )
                         size = min(settings.MAX_TRADE_USDT, max(settings.MIN_TRADE_USDT, self.get_equity() * (settings.RISK_PER_TRADE_PCT / 100.0) * 2.0))
-                        self._open_position(
+                        accepted = self._open_position(
                             symbol=sym,
                             direction=bias,
                             score=confidence // 10,
@@ -909,25 +940,36 @@ class QuantEngine:
                             ai_decision=ai_dec,
                             ctx=ctx
                         )
-                        logger.info(f"[AlphaScanner] Autonomously entered {sym} {bias} ({confidence}% conviction) paper trade at ${price:,.2f}")
+                        if accepted:
+                            logger.info("[AlphaScanner] Paper entry accepted for %s %s", sym, bias)
             except Exception as e:
                 logger.warning(f"[AlphaScanner] Error: {e}")
 
             time.sleep(30.0)
 
+    def _position_monitor_loop(self):
+        while self.running:
+            try:
+                self._check_positions_health()
+            except Exception:
+                logger.exception("Position monitor cycle failed")
+            time.sleep(0.05)
+
     def run(self):
         self.running = True
 
-        # Launch background threads
+        # Position monitoring must not share a worker with blocking REST/AI analysis.
         threads = [
+            ("position_monitor", self._position_monitor_loop),
             ("websocket_stream", self.stream.start),
             ("quant_scalper", self._autonomous_quant_scalper),
-            ("gemini_scanner", self._autonomous_gemini_scanner),
             ("alpha_alarm_scanner", self._autonomous_alpha_alarm_scanner),
             ("polymarket", self.polymarket.run_loop),
             ("news", self.news.run_loop),
             ("telegram", telegram_service.run_loop),
         ]
+        if settings.GEMINI_AUTO_TRADE:
+            threads.append(("gemini_scanner", self._autonomous_gemini_scanner))
         for name, target in threads:
             t = threading.Thread(target=target, name=name, daemon=True)
             t.start()
@@ -935,7 +977,6 @@ class QuantEngine:
         last_snap = 0.0
         while self.running:
             try:
-                self._check_positions_health()
                 self._process_signal_batch()
 
                 now = time.time()
@@ -945,7 +986,7 @@ class QuantEngine:
                     last_snap = now
 
             except Exception:
-                pass
+                logger.exception("Engine worker cycle failed")
             time.sleep(0.05)  # 50ms ultra-fast execution cycle (20 checks/second)
 
     def stop(self):

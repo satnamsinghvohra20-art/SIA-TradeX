@@ -523,7 +523,7 @@
       <div id="dataFeedBadge" class="badge badge-realdata">
         <span class="pulse-dot"></span> 100% REAL LIVE DATA (Binance Mainnet)
       </div>
-      <div id="modeBadge" class="badge badge-paper" onclick="toggleTradingMode()" style="cursor: pointer;" title="Click to toggle between LIVE Binance Orders and Paper Simulation">● MODE: PAPER SIMULATION</div>
+      <div id="modeBadge" class="badge badge-paper" title="Research build: paper simulation only">● MODE: PAPER SIMULATION</div>
       <div id="geminiBadge" class="badge" onclick="rotateGeminiKey()" style="background: rgba(255, 0, 128, 0.15); border: 1px solid #ff007f; color: #ff77bc; cursor: pointer;" title="Click to rotate to next Gemini API key in pool">
         <span class="pulse-dot" style="background: #ff007f;"></span> <span id="geminiKeyText">GEMINI: DISCOVERING...</span>
       </div>
@@ -613,7 +613,7 @@
       <div class="panel">
         <div class="panel-title">
           <span>Manual Confluence Trigger</span>
-          <span style="font-size: 12px; color: var(--text-dim);">Bypasses queue, checks confluence gates</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Paper requests only; hard risk gates apply</span>
         </div>
         <div class="trade-form">
           <select id="tradeSymbol" class="trade-select">
@@ -650,6 +650,7 @@
           <button class="trade-btn btn-buy" onclick="submitManualTrade('LONG')">LONG BUY</button>
           <button class="trade-btn btn-sell" onclick="submitManualTrade('SHORT')">SHORT SELL</button>
         </div>
+        <div id="admissionStatus" role="status" style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">Waiting for paper admission decisions.</div>
       </div>
 
       <!-- Real-time Terminal Log -->
@@ -847,21 +848,20 @@
         }).join('');
       }
 
-      // 4. AI Feed
+      // Render only the latest AI event. Never interpret model text as HTML.
       if (state.latest_ai_event) {
-        const aiContainer = document.getElementById("aiFeedContainer");
         const ev = state.latest_ai_event;
-        aiContainer.innerHTML = `
-          <div class="ai-card">
-            <div class="ai-card-header">
-              <span style="color: var(--accent-cyan);">${ev.symbol} ${ev.signal}</span>
-              <span style="color: var(--accent-green);">${ev.confidence}% Conf</span>
-            </div>
-            <div class="ai-reason">
-              ${ev.reason}
-            </div>
-          </div>
-        ` + aiContainer.innerHTML.slice(0, 800);
+        const container = document.getElementById("aiFeedContainer");
+        const text = [ev.symbol, ev.signal,
+          ev.confidence ? "Model score " + ev.confidence : "Uncalibrated heuristic",
+          ev.reason].join(" · ");
+        if (container.textContent !== text) container.textContent = text;
+      }
+      if (state.last_admission && state.last_admission.symbol) {
+        const decision = state.last_admission;
+        document.getElementById("admissionStatus").textContent =
+          decision.symbol + " · " + (decision.accepted ? "Accepted (paper)" : "Rejected") +
+          " · " + decision.reason;
       }
     }
 
