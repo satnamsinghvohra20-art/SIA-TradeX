@@ -165,6 +165,7 @@ class ReplaySettings:
     slippage_bps: float = 2.0
     funding_stress_bps_per_bar: float = 0.0
     max_bars: int = 24
+    use_barriers: bool = True
 
     def __post_init__(self):
         all_numbers = (self.initial_balance, self.allocation, self.stop_pct, self.target_pct,
@@ -192,6 +193,7 @@ class ClosedTrade:
     funding_stress: float
     net_pnl: float
     exit_reason: str
+    funding_paid: float = 0.0  # signed cost from historical events
 
 
 @dataclass
@@ -205,6 +207,7 @@ class _Position:
     entry_fee: float
     entry_slippage: float
     funding: float = 0.0
+    funding_paid: float = 0.0
 
 
 def _exit_trigger(c: Candle, p: _Position):
@@ -260,17 +263,20 @@ def _metrics(trades, equity_curve, initial_balance, bars_exposed, bars):
         "fees": sum(t.fees for t in trades),
         "slippage_estimate": sum(t.slippage_estimate for t in trades),
         "funding_stress": sum(t.funding_stress for t in trades),
+        "funding_paid": sum(t.funding_paid for t in trades),
         "exposure_pct": 100 * bars_exposed / bars if bars else 0.0,
     }
 
 
 def replay(candles: Sequence[Candle], decisions: Sequence[int], settings: ReplaySettings,
-           start: int = 0, end: int | None = None) -> dict:
+           start: int = 0, end: int | None = None, *,
+           funding_rates: Sequence[float] | None = None) -> dict:
     """Simulate a flat-start segment [start, end) with previous-close entries.
 
-    One unleveraged, isolated synthetic long/short at a time. Funding stress
-    is a user-selected adverse per-bar cost, not actual exchange funding.
-    Any still-open position exits at the segment's final close.
+    One unleveraged, isolated long/short at a time. Optional signed funding
+    rates are aligned to candle opens (zero outside events). Carried positions
+    settle before new fills, using that open as a mark-price approximation.
+    A separate adverse per-bar stress is optional. End segments on a tradable bar.
     """
     end = len(candles) if end is None else end
     if len(decisions) != len(candles) or not 0 <= start < end <= len(candles):
@@ -279,10 +285,15 @@ def replay(candles: Sequence[Candle], decisions: Sequence[int], settings: Replay
     validate_candles(candles)
     if any(side not in (-1, 0, 1) for side in decisions):
         raise ValueError("Decisions must be -1, 0, or +1")
-    return _replay_segment(candles, decisions, settings, start, end)
+    if funding_rates is not None and (len(funding_rates) != len(candles)
+                                      or any(not math.isfinite(r) for r in funding_rates)):
+        raise ValueError("Expected finite funding rates aligned to every candle")
+    return _replay_segment(candles, decisions, settings, start, end, funding_rates)
 
 
-def _replay_segment(candles, decisions, settings, start, end):
+def _replay_segment(candles, decisions, settings, start, end, funding_rates=None):
+    if candles[end - 1].volume <= 0:
+        raise ValueError("Cannot flatten a segment on a zero-volume bar")
     fee = settings.fee_bps / 10000
     slip = settings.slippage_bps / 10000
     stress = settings.funding_stress_bps_per_bar / 10000
@@ -293,8 +304,12 @@ def _replay_segment(candles, decisions, settings, start, end):
     exposed = 0
     for i in range(start, end):
         c = candles[i]
-        side = decisions[i - 1] if i else 0
-        if p is None and i > 0 and side and balance > 0:
+        if p is not None and funding_rates is not None:
+            payment = p.side * p.qty * c.open * funding_rates[i]
+            p.funding_paid += payment
+            balance -= payment
+        side = decisions[i - 1] if i and candles[i - 1].volume > 0 else 0
+        if p is None and c.volume > 0 and side and balance > 0:
             raw = c.open
             entry = raw * (1 + side * slip)
             # Reserve fee capacity even with a full-allocation simulation.
@@ -310,8 +325,8 @@ def _replay_segment(candles, decisions, settings, start, end):
             cost = p.entry * p.qty * stress
             balance -= cost
             p.funding += cost
-            trigger = _exit_trigger(c, p)
-            if trigger is None and i - p.index + 1 >= settings.max_bars:
+            trigger = _exit_trigger(c, p) if settings.use_barriers and c.volume > 0 else None
+            if trigger is None and c.volume > 0 and i - p.index + 1 >= settings.max_bars:
                 trigger = (c.close, "time")
             if trigger is None and i == end - 1:
                 trigger = (c.close, "segment_end")
@@ -320,11 +335,11 @@ def _replay_segment(candles, decisions, settings, start, end):
                 exit_price = raw_exit * (1 - p.side * slip)
                 gross = p.side * (exit_price - p.entry) * p.qty
                 exit_fee = exit_price * p.qty * fee
-                net = gross - p.entry_fee - exit_fee - p.funding
+                net = gross - p.entry_fee - exit_fee - p.funding - p.funding_paid
                 balance += gross - exit_fee
                 trades.append(ClosedTrade(p.index, i, p.side, p.entry, exit_price, gross,
                     p.entry_fee + exit_fee, p.entry_slippage + abs(exit_price - raw_exit) * p.qty,
-                    p.funding, net, reason))
+                    p.funding, net, reason, p.funding_paid))
                 p = None
         mark = balance
         if p is not None:
