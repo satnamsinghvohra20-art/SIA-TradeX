@@ -651,6 +651,7 @@
           <button class="trade-btn btn-sell" onclick="submitManualTrade('SHORT')">SHORT SELL</button>
         </div>
         <div id="admissionStatus" role="status" style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">Waiting for paper admission decisions.</div>
+        <div id="researchMetrics" style="font-size: 12px; color: var(--text-dim); margin-top: 8px;"></div>
       </div>
 
       <!-- Real-time Terminal Log -->
@@ -862,6 +863,16 @@
         document.getElementById("admissionStatus").textContent =
           decision.symbol + " · " + (decision.accepted ? "Accepted (paper)" : "Rejected") +
           " · " + decision.reason;
+      }
+      if (state.research_telemetry) {
+        const t = state.research_telemetry;
+        const p95 = t.timing.position_monitor.p95_ms;
+        const refreshes = state.cache_stats?.rest?.refreshes ?? 0;
+        const drops = state.notification_stats?.dropped ?? 0;
+        document.getElementById("researchMetrics").textContent =
+          "Paper entries: " + t.accepted_entries + " accepted / " + t.rejected_entries +
+          " rejected · Monitor P95: " + (p95 === null ? "waiting" : p95 + " ms") +
+          " · REST refresh attempts: " + refreshes + " · Dropped alerts: " + drops;
       }
     }
 

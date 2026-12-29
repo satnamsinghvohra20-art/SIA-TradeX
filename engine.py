@@ -17,6 +17,8 @@ from core.models import (
 )
 from core.queue import SignalQueue
 from core.paper_research import admission_reason, positive
+from core.telemetry import ResearchTelemetry
+from core.notifications import NotificationDispatcher
 from storage.database import db
 from data.market_data import market_data
 from data.binance_stream import binance_stream
@@ -51,6 +53,8 @@ class QuantEngine:
         self._positions_lock = threading.RLock()
         self._state_change_lock = threading.RLock()
         self.last_admission = {}
+        self.telemetry = ResearchTelemetry()
+        self.notifications = NotificationDispatcher()
         self.latest_ai_event: Optional[Dict[str, Any]] = None
         self.ai_trading_active: bool = True
 
@@ -151,6 +155,9 @@ class QuantEngine:
             "recent_liquidations": self.stream.get_recent_liquidations(8),
             "latest_ai_event": self.latest_ai_event,
             "last_admission": self.last_admission,
+            "research_telemetry": self.telemetry.snapshot(),
+            "cache_stats": market_data.cache_stats(),
+            "notification_stats": self.notifications.snapshot(),
             "gemini_rotator": gemini_service.rotator.get_status(),
             "world_time_utc": now_utc.strftime("%Y-%m-%d %H:%M:%S UTC"),
             "local_time": now_local.strftime("%H:%M:%S"),
@@ -350,11 +357,19 @@ class QuantEngine:
         ai_decision: AISignalDecision,
         ctx: MarketContext
     ):
-        with self._state_change_lock:
-            return self._admit_and_open(symbol, direction, score, usdt_size, reasons, sources, ai_decision, ctx)
+        started = time.perf_counter()
+        try:
+            with self._state_change_lock:
+                return self._admit_and_open(symbol, direction, score, usdt_size, reasons, sources, ai_decision, ctx)
+        except Exception:
+            self.telemetry.record_error("entry_path")
+            raise
+        finally:
+            self.telemetry.duration("entry_path", time.perf_counter() - started)
 
     def _reject(self, symbol, reason):
         self.last_admission = {"symbol": symbol, "accepted": False, "reason": reason}
+        self.telemetry.record_admission(False, reason)
         return False
 
     def _admit_and_open(self, symbol, direction, score, usdt_size, reasons, sources, ai_decision, ctx):
@@ -417,6 +432,7 @@ class QuantEngine:
         with self._positions_lock:
             self.positions[new_pos.id] = new_pos
             self.last_admission = {"symbol": symbol, "accepted": True, "reason": "Paper admission passed"}
+            self.telemetry.record_admission(True)
             invested_margin = sum(p.usdt_size for p in self.positions.values())
 
         equity = self.get_equity()
@@ -424,9 +440,10 @@ class QuantEngine:
         daily_metrics = db.get_daily_metrics()
 
         # Notify via Telegram & WhatsApp (Owner Only)
-        telegram_service.notify_trade_open(new_pos, score, ctx.regime.value, ai_decision.reason)
-        whatsapp_service.notify_trade_open(
-            pos=new_pos,
+        self.notifications.submit(telegram_service.notify_trade_open,
+                                  new_pos.model_copy(deep=True), score, ctx.regime.value, ai_decision.reason)
+        self.notifications.submit(whatsapp_service.notify_trade_open,
+            pos=new_pos.model_copy(deep=True),
             score=score,
             regime=ctx.regime.value,
             reason=ai_decision.reason,
@@ -492,10 +509,10 @@ class QuantEngine:
         remaining_balance = self.paper_account.cash if not self.live_mode else (equity - active_invested)
 
         if protect_reasons:
-            telegram_service.notify_profit_protect(
+            self.notifications.submit(telegram_service.notify_profit_protect,
                 symbol, pos.direction, pnl, pos.peak_pnl, protect_reasons, equity
             )
-            whatsapp_service.send_owner_alert(
+            self.notifications.submit(whatsapp_service.send_owner_alert,
                 f"🛡️ *SIA-TradeX: Capital Protected!* 💖\n\n"
                 f"Satnam ji, position securely closed:\n"
                 f"• *Asset:* {symbol} ({pos.direction})\n"
@@ -508,10 +525,10 @@ class QuantEngine:
                 f"• *Protection Reason:* {', '.join(protect_reasons)}"
             )
         else:
-            telegram_service.notify_trade_close(
+            self.notifications.submit(telegram_service.notify_trade_close,
                 symbol, pos.direction, pnl, reason, daily_metrics["pnl"], equity
             )
-            whatsapp_service.notify_trade_close(
+            self.notifications.submit(whatsapp_service.notify_trade_close,
                 symbol=symbol,
                 side=pos.direction,
                 pnl=pnl,
@@ -712,12 +729,12 @@ class QuantEngine:
                     remaining_balance = self.paper_account.cash if not self.live_mode else (equity - active_invested)
                     daily_metrics = db.get_daily_metrics()
 
-                    telegram_service.send_message(
+                    self.notifications.submit(telegram_service.send_message,
                         f"🎯 <b>[TP1 HIT] {sym} ({pos.direction})</b>\n"
                         f"Locked 50% Gain: <b>+${half_pnl:.2f}</b>\n"
                         f"SL moved to Breakeven (<code>${pos.entry:,.4f}</code>). Fees and price gaps can still result in losses."
                     )
-                    whatsapp_service.notify_tp1_hit(
+                    self.notifications.submit(whatsapp_service.notify_tp1_hit,
                         symbol=sym,
                         side=pos.direction,
                         entry=pos.entry,
@@ -949,10 +966,14 @@ class QuantEngine:
 
     def _position_monitor_loop(self):
         while self.running:
+            started = time.perf_counter()
             try:
                 self._check_positions_health()
             except Exception:
+                self.telemetry.record_error("position_monitor")
                 logger.exception("Position monitor cycle failed")
+            finally:
+                self.telemetry.duration("position_monitor", time.perf_counter() - started)
             time.sleep(0.05)
 
     def run(self):
@@ -976,18 +997,28 @@ class QuantEngine:
 
         last_snap = 0.0
         while self.running:
+            started = time.perf_counter()
             try:
                 self._process_signal_batch()
-
-                now = time.time()
-                if now - last_snap >= 5.0:
+            except Exception:
+                self.telemetry.record_error("signal_batch")
+                logger.exception("Signal batch failed")
+            finally:
+                self.telemetry.duration("signal_batch", time.perf_counter() - started)
+            now = time.monotonic()
+            if now - last_snap >= 5.0:
+                started = time.perf_counter()
+                try:
                     with self._positions_lock:
                         self.paper_account.snapshot(self.positions, self._get_fast_price)
                     last_snap = now
-
-            except Exception:
-                logger.exception("Engine worker cycle failed")
-            time.sleep(0.05)  # 50ms ultra-fast execution cycle (20 checks/second)
+                except Exception:
+                    self.telemetry.record_error("snapshot")
+                    logger.exception("Equity snapshot failed")
+                    last_snap = now  # Do not hammer a failing database.
+                finally:
+                    self.telemetry.duration("snapshot", time.perf_counter() - started)
+            time.sleep(0.05)  # Target cadence; actual cycle timing is measured.
 
     def stop(self):
         self.running = False
@@ -995,3 +1026,4 @@ class QuantEngine:
         self.polymarket.stop()
         self.news.stop()
         telegram_service.stop()
+        self.notifications.close()

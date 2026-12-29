@@ -112,6 +112,9 @@ class MarketData:
         except Exception:
             return None
 
+    def cache_stats(self):
+        return {"rest": self._cache.stats(), "context": self._contexts.stats()}
+
     def get_market_context(self, symbol: str) -> MarketContext:
         return self._contexts.get(symbol.upper(), 2.0, lambda: self._build_context(symbol.upper())).model_copy(deep=True)
 

@@ -62,3 +62,18 @@ The legacy directory, scripts and live execution components are outside the scop
 - `execution/`: paper accounting, risk and legacy live components.
 - `storage/`: SQLite and Excel export.
 - `ui/`: local dashboard and optional notifications.
+
+## Offline strategy evaluation and operational timing
+
+See [the research goal and validation plan](docs/RESEARCH_GOAL.md) for the current checklist, data format, limitations and synthetic results.
+
+```powershell
+python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import -v
+python -m scripts.benchmark_research
+python -m scripts.backtest_research --synthetic
+python -m scripts.backtest_research --csv path/to/authorized_candles.csv
+```
+
+The replay is an independent one-position OHLCV research proxy: it enters on the next bar, applies modeled fees and slippage, selects candidates on chronological training windows, and compares them on non-overlapping test windows. It is not a backtest of the full engine. No exchange connection or credentials are needed. To normalize locally downloaded Binance USD-M futures kline archives, see the archive-import command in the validation plan. For the fabricated dataset, the train-selected MACD/multi-timeframe model underperformed the simpler EMA baseline at nominal costs. These synthetic results are not evidence of profitability.
+
+The paper dashboard now shows process-local entry/monitor timings, cache activity and notification drops. Entry/exit alerts are dispatched through a bounded best-effort worker; the entry/exit state path no longer waits for remote provider delivery. Local callback completion is not guaranteed notification delivery.
