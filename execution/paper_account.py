@@ -8,12 +8,12 @@ from core.paper_research import positive, net_closed_pnl
 from typing import Dict, Optional, Callable
 from config.settings import settings
 from core.models import Position
-from storage.database import db
 
 
 class PaperAccount:
-    def __init__(self, starting_balance: float = settings.PAPER_STARTING_BALANCE):
+    def __init__(self, starting_balance: float = settings.PAPER_STARTING_BALANCE, journal=None):
         self._lock = threading.Lock()
+        self.journal = journal
         self.cash = starting_balance
         self.realized_pnl = 0.0
         self.taker_fee_pct = 0.0005  # 0.05% Binance taker fee
@@ -62,7 +62,11 @@ class PaperAccount:
     def snapshot(self, open_positions: Dict[str, Position], get_price_fn: Callable[[str], Optional[float]]):
         eq = self.total_equity(open_positions, get_price_fn)
         upnl = eq - (self.cash + sum(p.usdt_size for p in open_positions.values()))
-        db.record_equity_snapshot(
+        journal = self.journal
+        if journal is None:
+            from storage.database import db
+            journal = db
+        journal.record_equity_snapshot(
             balance=round(self.cash, 2),
             equity=round(eq, 2),
             unrealized_pnl=round(upnl, 2),

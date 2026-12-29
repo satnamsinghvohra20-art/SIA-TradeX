@@ -9,6 +9,8 @@ A modular cryptocurrency futures strategy research and paper-trading engine. Thi
 - **One hard paper-admission gate:** every modular engine entry, including manual and scanner entries, checks pause state, fresh executable bid/ask, usable recent context, current equity, position and correlation caps, actual requested margin, estimated stop loss plus fees and target economics. A rejection reason is exposed in the dashboard.
 - **More honest paper fills and PnL:** buy at ask, sell at bid, and refuse a simulated exit when bid/ask is unavailable or stale. The default assumed taker fee is 0.05% per side; fee schedules vary. Each closed slice journals PnL net of allocated entry and actual simulated exit fees. Moving the stop to entry does not guarantee breakeven.
 - **Bounded background AI:** at most two tier-2 workers, per-symbol refresh cooldown, expiring cached model decisions. The blocking Gemini smart-exit call is intentionally disabled in this preview; deterministic exits still operate.
+- **Testable paper architecture:** injected fixture services support actual engine and API integration tests without external connections, while the supported engine has no live-order adapter. Full and partial exits write their journal record before mutating simulated cash and margin. Process-crash recovery is not yet implemented.
+- **Journal performance and mark visibility:** daily reporting is refreshed on report/export requests rather than each exit; stale quotes are labeled and provisional equity is identified on the dashboard.
 - **Separate research data:** default SQLite file `sia_tradex_research.db` and explicit research Excel export, leaving the original journal and workbook untouched by default.
 
 ## Run locally
@@ -68,8 +70,10 @@ The legacy directory, scripts and live execution components are outside the scop
 See [the research goal and validation plan](docs/RESEARCH_GOAL.md) for the current checklist, data format, limitations and synthetic results.
 
 ```powershell
-python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import -v
+$env:SIA_RESEARCH_OFFLINE = "1"
+python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration -v
 python -m scripts.benchmark_research
+python -m scripts.benchmark_journal
 python -m scripts.backtest_research --synthetic
 python -m scripts.backtest_research --csv path/to/authorized_candles.csv
 ```

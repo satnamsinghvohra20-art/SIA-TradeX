@@ -562,6 +562,7 @@
     <div class="kpi-card">
       <div class="kpi-label">TOTAL EQUITY</div>
       <div id="metricEquity" class="kpi-value val-cyan">$1,000.00</div>
+      <div id="equityMarkStatus" role="status" style="font-size: 12px; color: var(--text-dim);"></div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">TODAY'S NET P&L</div>
@@ -763,13 +764,8 @@
     function updateDashboard(state) {
       // 1. Badges & Mode
       const modeBadge = document.getElementById("modeBadge");
-      if (state.live_mode) {
-        modeBadge.className = "badge badge-live";
-        modeBadge.innerText = "● LIVE BINANCE MAINNET (CLICK FOR PAPER)";
-      } else {
-        modeBadge.className = "badge badge-paper";
-        modeBadge.innerText = "● REAL-TIME PAPER ENGINE (CLICK FOR LIVE)";
-      }
+      modeBadge.className = "badge badge-paper";
+      modeBadge.innerText = "● MODE: PAPER SIMULATION ONLY";
 
       if (state.gemini_rotator) {
         const gemEl = document.getElementById("geminiKeyText");
@@ -794,6 +790,9 @@
       // Update Live Real Market Prices Strip (dynamically supports all active pairs)
       if (state.ticker_prices) {
         const strip = document.getElementById("tickerStrip");
+        for (const el of strip.querySelectorAll(".ticker-price[id^='tick-']")) {
+          if (!(el.id.slice(5) in state.ticker_prices)) el.innerText = "STALE";
+        }
         for (const [sym, price] of Object.entries(state.ticker_prices)) {
           let el = document.getElementById(`tick-${sym}`);
           if (!el) {
@@ -810,7 +809,11 @@
       }
 
       // 2. Metrics
-      document.getElementById("metricEquity").innerText = `$${state.equity.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const equityEl = document.getElementById("metricEquity");
+      const incompleteMark = state.equity_mark_complete === false;
+      equityEl.innerText = `${incompleteMark ? "≈ " : ""}$${state.equity.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      equityEl.title = incompleteMark ? "Incomplete mark: stale positions are valued at entry; equity is provisional." : "Paper equity at fresh mid-price marks";
+      document.getElementById("equityMarkStatus").innerText = incompleteMark ? "Stale quotes — provisional equity" : "";
       
       const pnlEl = document.getElementById("metricPnl");
       pnlEl.innerText = `${state.daily_pnl >= 0 ? '+' : ''}$${state.daily_pnl.toFixed(2)}`;
@@ -823,7 +826,7 @@
 
       // 3. Active Positions
       const tbody = document.getElementById("positionsTableBody");
-      document.getElementById("posCount").innerText = `${state.positions.length} Open (Unlimited Mode)`;
+      document.getElementById("posCount").innerText = `${state.positions.length} / ${state.max_positions} Open`;
 
       if (!state.positions || state.positions.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-dim); padding: 30px;">No active positions. Scanning multi-factor confluence...</td></tr>`;
@@ -838,11 +841,11 @@
               <td><b>${p.symbol}</b></td>
               <td><span class="${sideClass}">${p.direction}</span></td>
               <td>$${p.entry.toFixed(4)}</td>
-              <td>$${p.current_price.toFixed(4)}</td>
-              <td class="${pnlClass}"><b>${pnlStr}</b> <span style="font-size: 10px;">(${pnlPct}%)</span></td>
+              <td>${p.price_stale ? "Stale / unavailable" : "$" + p.current_price.toFixed(4)}</td>
+              <td class="${p.price_stale ? "" : pnlClass}">${p.price_stale ? "Unmarked" : `<b>${pnlStr}</b> <span style="font-size: 10px;">(${pnlPct}%)</span>`}</td>
               <td>$${p.tp2.toFixed(4)} / $${p.sl.toFixed(4)}</td>
               <td>
-                <button class="close-btn" onclick="closePosition('${p.id}', '${p.symbol}')" title="Instantly market close this position">CLOSE</button>
+                <button class="close-btn" onclick="closePosition('${p.id}', '${p.symbol}')" title="Request a simulated close using a fresh executable quote">CLOSE</button>
               </td>
             </tr>
           `;

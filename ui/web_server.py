@@ -18,6 +18,10 @@ from storage.database import db
 engine_ref: Optional[Any] = None
 
 
+def _journal():
+    return getattr(engine_ref, "journal", db)
+
+
 class ConnectionManager:
     def __init__(self):
         self.active_connections: List[WebSocket] = []
@@ -270,18 +274,18 @@ async def manual_trade(req: ManualTradeRequest):
 
 @app.get("/api/trades")
 async def get_recent_trades():
-    return db.get_recent_trades(limit=50)
+    return _journal().get_recent_trades(limit=50)
 
 
 @app.get("/api/equity")
 async def get_equity_curve():
-    return db.get_equity_history(limit=500)
+    return _journal().get_equity_history(limit=500)
 
 
 @app.get("/api/daily-income")
 async def get_daily_income():
     """Returns all daily income ledger records from database."""
-    return db.get_all_daily_income()
+    return _journal().get_all_daily_income()
 
 
 @app.get("/api/excel/download")

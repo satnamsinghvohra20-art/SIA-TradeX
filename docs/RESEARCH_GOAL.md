@@ -12,6 +12,10 @@
 - [x] Benchmark mock concurrent-cache refreshes and report process-local timings at runtime.
 - [x] Move entry/exit notifications off the position-state path; bound the queue and expose dropped/error counts.
 - [x] Add offline tests, synthetic smoke runs and documented limitations.
+- [x] Exercise the actual paper-engine admission, synthetic quote parsing, deterministic position monitoring, SQLite settlement and local FastAPI endpoints with injected offline service fixtures.
+- [x] Make full and partial settlements journal-first, with deterministic per-position exit IDs and retry tests.
+- [x] Remove full-history daily reporting from the exit path; benchmark journal writes independently and label incomplete marks visibly.
+- [ ] Implement and test durable process-restart recovery of open positions, paper cash and pending settlements.
 - [ ] Acquire a clean authorized historical OHLCV dataset for actual walk-forward research. Keep a final independent period untouched until design decisions are frozen.
 - [ ] Validate actual integrations with dependencies installed, using a controlled paper environment and no broker credentials.
 - [ ] Replay the complete paper engine, including asynchronous sources, checked against synchronized historical order-book, funding and open-interest data where available.
@@ -24,13 +28,14 @@ The provided project archive differs from the older repository snapshot. It adds
 ## Reproducible local tests
 
 ```sh
-python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import -v
+SIA_RESEARCH_OFFLINE=1 python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration -v
 python -m compileall -q .
 python -m scripts.benchmark_research
+python -m scripts.benchmark_journal
 python -m scripts.backtest_research --synthetic
 ```
 
-41 offline tests passed in this development environment. Full dependency-based integration tests remain unverified. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
+55 offline tests passed in this development environment, including 14 actual paper-engine integration tests with temporary SQLite databases, synthetic book-ticker messages, in-process HTTP requests and blocked outbound socket connections. External market, broker, cloud AI and notification services are not exercised. Full dependency-based integration tests remain unverified. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
 
 | Fabricated sample only | Baseline EMA | Train-selected candidate |
 |---|---:|---:|
@@ -76,3 +81,18 @@ The program rejects missing/irregular bars, duplicates and invalid prices. It en
 The local dashboard and state API report bounded rolling P50/P95 processing time for entry paths, signal batches, position monitoring and snapshots; counters for hard entry admission; REST/context cache refreshes; and queued, completed, exception and dropped notification callbacks. Local callback completion is not confirmation that a remote messaging provider delivered an alert. Metrics reset on process restart. Timings include lock waits/dependencies but are not exchange-order latency. Notification delivery is best-effort; a full queue drops alerts explicitly without blocking the paper simulation.
 
 Known limitations: OHLCV cannot establish fill sequence or liquidity, and the replay has no actual historical funding, liquidation, order book, exchange leverage or portfolio interactions. It models one unleveraged synthetic position; its fees, simulated slippage and adverse funding stress are assumptions. Close-mark drawdown is not worst intrabar drawdown. Repeated experimentation against published test results would invalidate their status as untouched holdout data. Full integration benchmarks and real-data research remain outstanding.
+
+## Paper engine integration and journal benchmark
+
+The supported engine now composes injectable paper services and does not import or construct a live order executor during offline tests. The mode is read-only false; both construction with live mode and the mode-toggle endpoint reject live execution. Entry and exit consume simulated executable quote sides. A failed full or partial journal write leaves the relevant paper cash and position quantities intact; the exit can be retried. The database stores one deterministic ID per position exit slice. Cash and open positions are still in memory, **not** transactionally durable with SQLite across process crashes. Reported equity is marked to fresh mid-prices; stale positions are valued provisionally at entry, and the dashboard marks their PnL unavailable. This is not executable liquidation value.
+
+The new journal path omits a full daily-report rebuild on each exit. SQLite connections are closed deterministically, and daily metrics are aggregated in SQL. The reporting API and explicit export rebuild the derived daily table from the authoritative trades table; direct external reads of that derived table may be stale until it is refreshed. The report retains the old ending-balance proxy based on last recorded equity, not an independently reconciled cash balance.
+
+A repeatable local synthetic SQLite benchmark seeded 5,000 fabricated records and took 25 timings for each scenario:
+
+| Operation | Median local wall time |
+|---|---:|
+| Journal insert only | 0.277 ms |
+| Journal insert plus synchronous report refresh | 2.359 ms |
+
+The second scenario represents the removed coupling, not a measured older release; the result is approximately 8.5x faster for this isolated journal operation versus insert-plus-report on this machine. It does not establish total engine, exchange, market execution, or profit performance. Larger reporting reads can still contend with SQLite writes. The historical equity endpoint now returns the newest requested snapshots in chronological order.
