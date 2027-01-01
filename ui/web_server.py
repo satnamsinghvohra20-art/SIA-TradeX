@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from config.settings import settings
 from storage.database import db
@@ -85,6 +85,15 @@ async def get_status_api():
     if engine_ref:
         return engine_ref.get_dashboard_snapshot()
     return {"status": "starting", "message": "Engine initializing"}
+
+
+@app.get("/api/research/breakout")
+def get_breakout_observation():
+    """Run only on request, in FastAPI's worker pool, outside the scanner."""
+    from core.shadow import read_shadow
+
+    result = read_shadow(getattr(engine_ref, "market_data", None))
+    return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/portfolio/notify")

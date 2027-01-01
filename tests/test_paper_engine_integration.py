@@ -109,6 +109,31 @@ class PaperEngineIntegration(unittest.TestCase):
             self.assertEqual(response.json()["status"], "error")
             self.assertFalse(response.json()["live_mode"])
 
+    def test_breakout_observation_cannot_change_positions_or_cash(self):
+        from core.breakout_model import HOUR, MODEL_PATH, Model
+        from core.shadow import read_shadow
+
+        self.request()
+        pos = self.position()
+        cash = self.engine.paper_account.cash
+        before = (pos.id, pos.qty, pos.entry)
+        end = Model.load(MODEL_PATH).cutoff_ms + 1000*HOUR
+        self.market.klines = Mock(return_value=[
+            dict(time=end-(1000-i)*HOUR, open=100, high=101, low=99, close=100, volume=2)
+            for i in range(1000)])
+        with TestClient(web_server.app) as c, patch("core.shadow.time.time_ns", return_value=end*1_000_000):
+            self.assertIn("Check closed hour", c.get("/").text)
+            self.market.klines.assert_not_called()
+            response = c.get("/api/research/breakout")
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.json(), read_shadow(self.market, end))
+            self.assertEqual(response.headers["cache-control"],"no-store")
+            self.assertEqual(c.post("/api/research/breakout").status_code,405)
+        pos = self.position()
+        self.assertEqual(before, (pos.id, pos.qty, pos.entry))
+        self.assertEqual(cash, self.engine.paper_account.cash)
+        self.assertEqual(self.journal.get_recent_trades(), [])
+
     def test_entry_bid_ask_and_full_close_reconciles_fees(self):
         self.request()
         pos = self.position()

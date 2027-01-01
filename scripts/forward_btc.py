@@ -79,7 +79,7 @@ def archive(folder, relative_path, download, manifest):
 
 
 def load_month(folder, month, end, download, manifest, symbol="BTCUSDT"):
-    if symbol not in ("BTCUSDT", "ETHUSDT") or datetime.strptime(month, "%Y-%m").strftime("%Y-%m") != month:
+    if symbol not in ("BTCUSDT", "ETHUSDT", "LTCUSDT") or datetime.strptime(month, "%Y-%m").strftime("%Y-%m") != month:
         raise ValueError("Unexpected market or archive month")
     candles = archive(folder, f"klines/{symbol}/1h/{symbol}-1h-{month}.zip", download, manifest)
     rates = archive(folder, f"fundingRate/{symbol}/{symbol}-fundingRate-{month}.zip", download, manifest)

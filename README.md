@@ -2,6 +2,10 @@
 
 A modular cryptocurrency futures strategy research and paper-trading engine. This branch is deliberately **paper-only** in its supported modular entry point, `run.py`. It does not demonstrate a profitable strategy, and it must not be deployed with real funds. Legacy scripts and live executor classes are retained for compatibility/reference and are **not** covered by the paper-only safety boundary; do not run them with exchange credentials.
 
+## Trained breakout model
+
+Open **Breakout model → Check closed hour** on the local paper dashboard to inspect BTC and ETH decisions and their reasons. The model runs on request and has no execution path. It trailed the original rule in the longer test. A new fit on 404 historical breakouts gained 0.57% in December 2026 over just five simulated trades. See the [training report, losses, decision rules and reproduction steps](docs/MODEL.md).
+
 ## Historical comparison
 
 [Read the BTC and ETH report and trade audit](docs/BTC_STUDY.md). Across January 2025 through November 2026, the exploratory equal-capital test ranked the 20-day breakout first at +5.62% cumulative after modeled costs and funding. The independently nominated 7/28-day EMA rule led on BTC in the original test. The two-market ranking was assembled after reviewing the individual markets. These are hourly research models and the trading defaults remain unchanged.

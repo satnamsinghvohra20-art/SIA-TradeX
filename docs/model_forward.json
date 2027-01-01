@@ -1,0 +1,294 @@
+{
+  "scope": "Historical simulation only. Refit held fixed. Flat at both endpoints.",
+  "from": "2026-12-01T00:00:00Z",
+  "until_exclusive": "2027-01-01T00:00:00Z",
+  "hours_per_market": 744,
+  "funding_events_per_market": 93,
+  "model_sha256": "471d242f5bbfecb5c9014fd5e8d55ce75ebb60ca056a70f65eb7aa45078618c6",
+  "input_sha256": {
+    "BTCUSDT-klines-2026-12.json": "47dda4291b92217cd07737e5118ac4d0bd654cad4a8dbd7656add300f4c70a15",
+    "BTCUSDT-fundingRate-2026-12.json": "37b3321ea318432cdc61df5b2a35e208fed8ca2d4d9f4bb6548a327aabe629b2",
+    "ETHUSDT-klines-2026-12.json": "3571436505341370bec3dd5642ccbec7a47151057e7d826c2a81f0b7f3ee18d5",
+    "ETHUSDT-fundingRate-2026-12.json": "a5dc0fe079f1e2e6c7253c31b63efd5d56d188f2ee63bf1935da7fb292a487a4"
+  },
+  "results": {
+    "trained_filter": {
+      "BTCUSDT": {
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "flat": 0,
+        "ending_balance": 1008.7252403605536,
+        "net_pnl": 8.725240360553585,
+        "return_pct": 0.8725240360553554,
+        "close_mark_drawdown_pct": 0.6083054776698089,
+        "close_mark_drawdown_usdt": 6.100502232995154,
+        "win_rate_pct": 50.0,
+        "profit_factor": 3.749491338242549,
+        "fees": 0.19357421371475278,
+        "slippage_estimate": 0.07743004548757366,
+        "funding_stress": 0.0,
+        "funding_paid": 0.003797360065559932,
+        "exposure_pct": 7.123655913978495,
+        "exit_plans_used": {
+          "longer": 1,
+          "shorter": 1
+        },
+        "skipped_signals": 0,
+        "double_cost_return_pct": 0.8490602191857377,
+        "extra_hour_delay_return_pct": 0.1574072260119852
+      },
+      "ETHUSDT": {
+        "trades": 3,
+        "wins": 1,
+        "losses": 2,
+        "flat": 0,
+        "ending_balance": 1002.5931657711823,
+        "net_pnl": 2.593165771182271,
+        "return_pct": 0.2593165771182182,
+        "close_mark_drawdown_pct": 0.4978240375350417,
+        "close_mark_drawdown_usdt": 4.984325655321641,
+        "win_rate_pct": 33.333333333333336,
+        "profit_factor": 1.4137533403498177,
+        "fees": 0.2956291822820852,
+        "slippage_estimate": 0.1182517934426029,
+        "funding_stress": 0.0,
+        "funding_paid": 0.006197931327400553,
+        "exposure_pct": 4.704301075268817,
+        "exit_plans_used": {
+          "shorter": 3
+        },
+        "skipped_signals": 1,
+        "double_cost_return_pct": 0.22378970223040362,
+        "extra_hour_delay_return_pct": 0.25855093541342633
+      },
+      "paired": {
+        "trades": 5,
+        "wins": 2,
+        "ending_usdt": 1005.6592030658679,
+        "net_usdt": 5.659203065867928,
+        "return_pct": 0.5659203065867979,
+        "close_mark_drawdown_pct": 0.5211055844032025,
+        "fees": 0.24460169799841897,
+        "funding_paid": 0.004997645696480243,
+        "slippage_estimate": 0.09784091946508829,
+        "sum_excluding_best_two": -4.720410598390939,
+        "positive_months": 1,
+        "monthly_pct": {
+          "2026-12": 0.5659203065867979
+        },
+        "double_cost_return_pct": 0.5364249607080707,
+        "extra_hour_delay_return_pct": 0.20797908071270577
+      }
+    },
+    "original_breakout": {
+      "BTCUSDT": {
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "flat": 0,
+        "ending_balance": 1007.7145552889343,
+        "net_pnl": 7.714555288934321,
+        "return_pct": 0.7714555288934388,
+        "close_mark_drawdown_pct": 0.6083054776698089,
+        "close_mark_drawdown_usdt": 6.100502232995154,
+        "win_rate_pct": 50.0,
+        "profit_factor": 2.8437847479642797,
+        "fees": 0.19306861838127642,
+        "slippage_estimate": 0.07722776689847208,
+        "funding_stress": 0.0,
+        "funding_paid": 0.003797360065559932,
+        "exposure_pct": 7.123655913978495,
+        "exit_plans_used": {
+          "longer": 2
+        },
+        "skipped_signals": 0,
+        "double_cost_return_pct": 0.7481246449559054,
+        "extra_hour_delay_return_pct": 0.3546432853325454
+      },
+      "ETHUSDT": {
+        "trades": 4,
+        "wins": 0,
+        "losses": 4,
+        "flat": 0,
+        "ending_balance": 985.2998814794196,
+        "net_pnl": -14.700118520580418,
+        "return_pct": -1.4700118520580396,
+        "close_mark_drawdown_pct": 2.040989154344456,
+        "close_mark_drawdown_usdt": 20.504637961565663,
+        "win_rate_pct": 0.0,
+        "profit_factor": 0.0,
+        "fees": 0.39821946661454877,
+        "slippage_estimate": 0.15928722195858763,
+        "funding_stress": 0.0,
+        "funding_paid": 0.02543195967737353,
+        "exposure_pct": 18.682795698924732,
+        "exit_plans_used": {
+          "longer": 4
+        },
+        "skipped_signals": 0,
+        "double_cost_return_pct": -1.5187382831305274,
+        "extra_hour_delay_return_pct": 0.0809636411419623
+      },
+      "paired": {
+        "trades": 6,
+        "wins": 1,
+        "ending_usdt": 996.5072183841769,
+        "net_usdt": -3.4927816158231053,
+        "return_pct": -0.3492781615823115,
+        "close_mark_drawdown_pct": 1.2243106809952211,
+        "fees": 0.2956440424979126,
+        "funding_paid": 0.01461465987146673,
+        "slippage_estimate": 0.11825749442852986,
+        "sum_excluding_best_two": -8.251488089482995,
+        "positive_months": 0,
+        "monthly_pct": {
+          "2026-12": -0.3492781615823115
+        },
+        "double_cost_return_pct": -0.385306819087311,
+        "extra_hour_delay_return_pct": 0.21780346323725386
+      }
+    }
+  },
+  "panel_checks": {
+    "BTCUSDT": {
+      "hours": 744,
+      "actions": {
+        "WAIT": 689,
+        "PAPER ENTRY": 2,
+        "HOLD": 51,
+        "EXIT": 2
+      },
+      "differences": 0,
+      "first_differences": []
+    },
+    "ETHUSDT": {
+      "hours": 744,
+      "actions": {
+        "WAIT": 706,
+        "PAPER ENTRY": 3,
+        "HOLD": 32,
+        "EXIT": 3
+      },
+      "differences": 0,
+      "first_differences": []
+    }
+  },
+  "trained_trades": [
+    {
+      "symbol": "BTCUSDT",
+      "side": "short",
+      "entry_hour": "2026-12-03T10:00:00Z",
+      "exit_hour": "2026-12-04T22:00:00Z",
+      "entry": 52996.3986,
+      "exit": 46646.1581341536,
+      "exit_reason": "target",
+      "net_usdt_paired": 5.94932100729794,
+      "decision": {
+        "profile": "longer",
+        "estimated_net_pct": {
+          "shorter": 1.2520335527811617,
+          "longer": 1.3535797201037987
+        },
+        "reason": "Model hurdle cleared",
+        "effects_pct": {
+          "break_distance": 0.49266402030906403,
+          "relative_volume": 0.4536623578226441,
+          "realized_volatility": -0.369733684059275
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "entry_hour": "2026-12-03T10:00:00Z",
+      "exit_hour": "2026-12-03T14:00:00Z",
+      "entry": 1530.033932,
+      "exit": 1576.250136949992,
+      "exit_reason": "stop",
+      "net_usdt_paired": -1.5602750124937552,
+      "decision": {
+        "profile": "shorter",
+        "estimated_net_pct": {
+          "shorter": 0.5123443630484674,
+          "longer": 0.43089952535796716
+        },
+        "reason": "Model hurdle cleared",
+        "effects_pct": {
+          "realized_volatility": -0.20893693760708673,
+          "direction": 0.16140972643053259,
+          "volatility_ratio": 0.1517758974740992
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "entry_hour": "2026-12-04T23:00:00Z",
+      "exit_hour": "2026-12-05T12:00:00Z",
+      "entry": 1406.578628,
+      "exit": 1280.242548790296,
+      "exit_reason": "target",
+      "net_usdt_paired": 4.430292656960959,
+      "decision": {
+        "profile": "shorter",
+        "estimated_net_pct": {
+          "shorter": 0.6056997005635885,
+          "longer": 0.505162715540278
+        },
+        "reason": "Model hurdle cleared",
+        "effects_pct": {
+          "realized_volatility": -0.44990672264334364,
+          "break_distance": 0.20135758513804253,
+          "volatility_ratio": 0.17734813207829145
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "side": "long",
+      "entry_hour": "2026-12-31T01:00:00Z",
+      "exit_hour": "2026-12-31T16:00:00Z",
+      "entry": 51036.80532,
+      "exit": 49495.800020167924,
+      "exit_reason": "stop",
+      "net_usdt_paired": -1.5867008270211098,
+      "decision": {
+        "profile": "shorter",
+        "estimated_net_pct": {
+          "shorter": 0.5714372341153423,
+          "longer": 0.43821156349627377
+        },
+        "reason": "Model hurdle cleared",
+        "effects_pct": {
+          "volatility_ratio": 0.12418228359810589,
+          "direction": -0.11726347646662624,
+          "realized_volatility": 0.07518068849714123
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "long",
+      "entry_hour": "2026-12-31T01:00:00Z",
+      "exit_hour": "2026-12-31T16:00:00Z",
+      "entry": 1636.3272,
+      "exit": 1586.9199365231998,
+      "exit_reason": "stop",
+      "net_usdt_paired": -1.5734347588760738,
+      "decision": {
+        "profile": "shorter",
+        "estimated_net_pct": {
+          "shorter": 0.4677272411689823,
+          "longer": 0.3114626362576713
+        },
+        "reason": "Model hurdle cleared",
+        "effects_pct": {
+          "direction": -0.11726347646662624,
+          "volatility_ratio": 0.11196069988326238,
+          "trend_efficiency": -0.09593147380340966
+        }
+      }
+    }
+  ]
+}

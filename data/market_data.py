@@ -61,12 +61,16 @@ class MarketData:
                 pass
         return None
 
-    def klines(self, symbol: str, interval: str = "1h", limit: int = 150) -> List[Dict[str, float]]:
+    def klines(self, symbol: str, interval: str = "1h", limit: int = 150, *,
+               end_time: Optional[int] = None) -> List[Dict[str, float]]:
         """
         Fetches historical klines. Default limit=150 ensures indicator warm-up.
         """
         ttl = 15.0 if interval in ("1h", "4h") else 5.0
-        data = self._get("/fapi/v1/klines", {"symbol": symbol, "interval": interval, "limit": limit}, cache_ttl=ttl)
+        params = {"symbol": symbol, "interval": interval, "limit": limit}
+        if end_time is not None:
+            params["endTime"] = end_time
+        data = self._get("/fapi/v1/klines", params, cache_ttl=ttl)
         if not data or not isinstance(data, list):
             return []
 

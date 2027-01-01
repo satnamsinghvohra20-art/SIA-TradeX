@@ -19,6 +19,8 @@
 - [x] Obtain real BTCUSDT hourly OHLCV and funding history. Freeze a candidate on development and validation periods, then compare 14 active rules and two references on a chronological test.
 - [x] Rebuild the selected strategy with independent decimal arithmetic, cross-check four months against exchange archives, and measure concentration and sensitivity.
 - [x] Check the frozen rules through November 2026 on BTC and ETH and independently audit the leading two-market strategy.
+- [x] Train a BTC and ETH breakout filter and compare it against the original rule, including on LTC. Keep the model under observation because it failed three evaluation checks.
+- [x] Test the fixed refit on December 2026 and compare all 1,488 dashboard observations against continuous historical replay. See the [model report](MODEL.md).
 - [ ] Continue collecting new, unexamined periods for the unchanged rules. Treat previously inspected periods as exploratory for any further tuning.
 - [ ] Validate actual integrations with dependencies installed, using a controlled paper environment and no broker credentials.
 - [ ] Replay the complete paper engine, including asynchronous sources, checked against synchronized historical order-book, funding and open-interest data where available.
@@ -31,14 +33,15 @@ The provided project archive differs from the older repository snapshot. It adds
 ## Reproducible local tests
 
 ```sh
-SIA_RESEARCH_OFFLINE=1 python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration tests.test_hourly_study tests.test_btc_audit -v
+SIA_RESEARCH_OFFLINE=1 python -m unittest tests.test_research tests.test_replay tests.test_runtime_telemetry tests.test_candle_import tests.test_paper_engine_integration tests.test_hourly_study tests.test_btc_audit tests.test_breakout_model -v
+SIA_RESEARCH_OFFLINE=1 python -m pytest -q
 python -m compileall -q .
 python -m scripts.benchmark_research
 python -m scripts.benchmark_journal
 python -m scripts.backtest_research --synthetic
 ```
 
-The expanded 80-test suite passed in this development environment, including 14 actual paper-engine integration tests with temporary SQLite databases, synthetic book-ticker messages, in-process HTTP requests and blocked outbound socket connections. External market, broker, cloud AI and notification services are not exercised. Full dependency-based integration tests remain unverified. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
+The full 142-test pytest suite passed in this development environment, including 15 paper-engine integration tests with temporary SQLite databases, synthetic book-ticker messages, in-process HTTP requests and blocked outbound socket connections. These tests use fixtures for external services. A separate public market data check reproduced a December observation. Authenticated integrations were not exercised. The synthetic replay uses 2,400 fabricated five-minute candles with a deterministic seed; 900 training bars followed by 300 test bars per fold. The test periods are non-overlapping. Parameters are illustrative research assumptions, not recommendations. The cost-stress run holds selected strategies fixed and doubles modeled fees and slippage.
 
 | Fabricated sample only | Baseline EMA | Train-selected candidate |
 |---|---:|---:|

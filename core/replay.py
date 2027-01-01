@@ -291,8 +291,14 @@ def replay(candles: Sequence[Candle], decisions: Sequence[int], settings: Replay
     return _replay_segment(candles, decisions, settings, start, end, funding_rates)
 
 
-def _replay_segment(candles, decisions, settings, start, end, funding_rates=None):
-    if candles[end - 1].volume <= 0:
+def _replay_segment(candles, decisions, settings, start, end, funding_rates=None, *,
+                    exit_profiles=None, flatten_end=True):
+    """Optionally lock exit settings at entry, indexed by the decision bar.
+
+    The caller's global size and cost assumptions always apply. A shadow
+    monitor can leave the last position open to inspect its pending exits.
+    """
+    if flatten_end and candles[end - 1].volume <= 0:
         raise ValueError("Cannot flatten a segment on a zero-volume bar")
     fee = settings.fee_bps / 10000
     slip = settings.slippage_bps / 10000
@@ -315,9 +321,10 @@ def _replay_segment(candles, decisions, settings, start, end, funding_rates=None
             # Reserve fee capacity even with a full-allocation simulation.
             notional = balance * settings.allocation / (1 + fee)
             qty = notional / entry
+            profile = settings if exit_profiles is None else exit_profiles[i - 1]
             p = _Position(i, side, entry, qty,
-                          entry * (1 - side * settings.stop_pct),
-                          entry * (1 + side * settings.target_pct),
+                          entry * (1 - side * profile.stop_pct),
+                          entry * (1 + side * profile.target_pct),
                           notional * fee, abs(entry - raw) * qty)
             balance -= p.entry_fee
         if p is not None:
@@ -325,10 +332,10 @@ def _replay_segment(candles, decisions, settings, start, end, funding_rates=None
             cost = p.entry * p.qty * stress
             balance -= cost
             p.funding += cost
-            trigger = _exit_trigger(c, p) if settings.use_barriers and c.volume > 0 else None
-            if trigger is None and c.volume > 0 and i - p.index + 1 >= settings.max_bars:
+            trigger = _exit_trigger(c, p) if profile.use_barriers and c.volume > 0 else None
+            if trigger is None and c.volume > 0 and i - p.index + 1 >= profile.max_bars:
                 trigger = (c.close, "time")
-            if trigger is None and i == end - 1:
+            if trigger is None and flatten_end and i == end - 1:
                 trigger = (c.close, "segment_end")
             if trigger is not None:
                 raw_exit, reason = trigger
@@ -348,6 +355,7 @@ def _replay_segment(candles, decisions, settings, start, end, funding_rates=None
             mark += p.side * (mark_exit - p.entry) * p.qty - mark_exit * p.qty * fee
         marks.append(mark)
     return {
+        **({"open_position": asdict(p) if p else None} if not flatten_end else {}),
         "metrics": _metrics(trades, marks, settings.initial_balance, exposed, end - start),
         "trades": [asdict(t) for t in trades],
         "equity_curve": marks,
