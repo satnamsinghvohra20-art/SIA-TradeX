@@ -22,7 +22,7 @@ def _time(t):
     return datetime.fromtimestamp(t/1000, timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
-def recompute(bars, rates, first, *, breakout=False):
+def recompute(bars, rates, first, *, breakout=False, trend_filter=False):
     """Rebuild the fixed study independently of the general simulation helpers."""
     with localcontext() as context:
         context.prec = 36
@@ -80,6 +80,8 @@ def recompute(bars, rates, first, *, breakout=False):
             pending = 0
             if direction != previous and direction and i-last_signal >= 24:
                 pending, last_signal = direction, i
+                if trend_filter and direction != (fast > slow) - (fast < slow):
+                    pending = 0
             previous = direction
         if active:
             raise ValueError("Cannot end audit with an unpriced position")

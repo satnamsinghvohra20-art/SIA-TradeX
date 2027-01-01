@@ -2,6 +2,10 @@
 
 A modular cryptocurrency futures strategy research and paper-trading engine. This branch is deliberately **paper-only** in its supported modular entry point, `run.py`. It does not demonstrate a profitable strategy, and it must not be deployed with real funds. Legacy scripts and live executor classes are retained for compatibility/reference and are **not** covered by the paper-only safety boundary; do not run them with exchange credentials.
 
+## Expanded 2025–2026 comparison
+
+[Compare 56 active variants and two references](docs/STRATEGY_LAB.md). The trend-filtered 20-day breakout led the two-year BTC and ETH simulation at +6.82% with 1.73% hourly-close drawdown. The quarterly model gained 5.72%. This offline experiment leaves the paper dashboard and execution settings unchanged.
+
 ## Trained breakout model
 
 Open **Breakout model → Check closed hour** on the local paper dashboard to inspect BTC and ETH decisions and their reasons. The model runs on request and has no execution path. It trailed the original rule in the longer test. A new fit on 404 historical breakouts gained 0.57% in December 2026 over just five simulated trades. See the [training report, losses, decision rules and reproduction steps](docs/MODEL.md).

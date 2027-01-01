@@ -20,7 +20,7 @@ PUBLIC = "https://fapi.binance.com/fapi/v1/"
 def api_month(folder, symbol, month, end, download, manifest):
     """Read public USD-M futures candles and historical funding, with no keys."""
     start = midnight(month + "-01")
-    if symbol not in SYMBOLS or start < FINAL or end != month_end(month):
+    if symbol not in (*SYMBOLS, "SOLUSDT") or start < FINAL or end != month_end(month):
         raise ValueError("Invalid market or time span")
 
     def read(route, count):
