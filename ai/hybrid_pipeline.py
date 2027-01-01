@@ -5,6 +5,7 @@ Tier-1 Local Micro-Classifier (<200 µs hot path) + Tier-2 Asynchronous Gemini R
 
 import time
 import threading
+import logging
 from typing import Dict, Any, Optional, Tuple
 from core.models import MarketContext, AISignalDecision
 from ai.gemini_service import gemini_service
@@ -15,6 +16,10 @@ class HybridAIPipeline:
         self.gemini = gemini_service
         self._macro_bias_cache: Dict[str, Dict[str, Any]] = {}
         self._cache_lock = threading.Lock()
+        self._inflight = set()
+        self._last_request = {}
+        self._max_inflight = 2
+        self._refresh_seconds = 90.0
 
     def tier1_fast_gate(self, symbol: str, direction: str, ctx: MarketContext) -> Tuple[bool, int, str]:
         """
@@ -28,10 +33,10 @@ class HybridAIPipeline:
         with self._cache_lock:
             cached_ai = self._macro_bias_cache.get(symbol)
 
-        if cached_ai:
+        if cached_ai and 0 <= time.monotonic() - cached_ai["updated_at"] <= self._refresh_seconds:
             if cached_ai.get("signal") == direction and cached_ai.get("confidence", 0) >= 65:
                 score += 2
-                reasons.append(f"AI Tier-2 Concurrence ({cached_ai.get('confidence')}%)")
+                reasons.append(f"AI Tier-2 agreement (model score {cached_ai.get('confidence')})")
             elif cached_ai.get("signal") == "IGNORE":
                 return False, 0, f"AI Tier-2 Veto: {cached_ai.get('reason')}"
 
@@ -64,18 +69,38 @@ class HybridAIPipeline:
         Tier-2 Background Task: Queries Gemini asynchronously with candidate direction.
         Never blocks the execution hot path.
         """
-        def _task():
-            decision = self.gemini.evaluate_signal(symbol, direction, ctx)
-            with self._cache_lock:
-                self._macro_bias_cache[symbol] = {
-                    "signal": decision.signal,
-                    "confidence": decision.confidence,
-                    "regime": decision.regime,
-                    "reason": decision.reason,
-                    "updated_at": time.time()
-                }
+        with self._cache_lock:
+            now = time.monotonic()
+            if (symbol in self._inflight or len(self._inflight) >= self._max_inflight
+                    or now - self._last_request.get(symbol, -float("inf")) < self._refresh_seconds):
+                return False
+            self._inflight.add(symbol)
+            self._last_request[symbol] = now
 
-        threading.Thread(target=_task, daemon=True, name=f"tier2_ai_{symbol}").start()
+        def _task():
+            try:
+                decision = self.gemini.evaluate_signal(symbol, direction, ctx)
+                with self._cache_lock:
+                    self._macro_bias_cache[symbol] = {
+                        "signal": decision.signal,
+                        "confidence": decision.confidence,
+                        "regime": decision.regime,
+                        "reason": decision.reason,
+                        "updated_at": time.monotonic()
+                    }
+            except Exception:
+                logging.getLogger(__name__).exception("Background AI evaluation failed")
+            finally:
+                with self._cache_lock:
+                    self._inflight.discard(symbol)
+
+        try:
+            threading.Thread(target=_task, daemon=True, name=f"tier2_ai_{symbol}").start()
+        except Exception:
+            with self._cache_lock:
+                self._inflight.discard(symbol)
+            raise
+        return True
 
 
 hybrid_ai = HybridAIPipeline()

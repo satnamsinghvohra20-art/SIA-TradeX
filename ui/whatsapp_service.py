@@ -201,24 +201,24 @@ class WhatsAppService:
         equity: float,
         daily_pnl: float
     ):
-        """Alert owner that Target 1 was hit, 50% profit locked, and trade is now 100% risk-free."""
+        """Alert owner that Target 1 was hit, 50% profit locked, and stop moved to entry; costs and gaps remain."""
         daily_sign = "+" if daily_pnl >= 0 else ""
         text = (
-            f"🎯 *SIA-TradeX: TARGET 1 HIT & 50% PROFIT LOCKED!* 💖🎉\n\n"
+            f"🎯 *SIA-TradeX: TARGET 1 HIT & PARTIAL EXIT!* 💖🎉\n\n"
             f"Satnam ji, bahut badhiya! Hamara Target 1 hit ho chuka hai:\n\n"
             f"• *Symbol:* {symbol} ({side})\n"
             f"• *Entry Price:* ${entry:,.4f}\n"
             f"• *Exit Price (TP1):* ${exit_price:,.4f}\n"
-            f"• *50% Realized Profit Locked:* *+${locked_pnl:,.2f} USDT* 💰\n"
+            f"• *Net PnL on 50% Exit:* *${locked_pnl:+,.2f} USDT* 💰\n"
             f"• *Released Margin Back to Wallet:* ${released_margin:,.2f} USDT\n"
             f"• *Stop-Loss Status:* Shifted to Entry (${entry:,.4f}) 🛡️\n"
-            f"• *Trade Status:* *100% RISK-FREE RUNNER!* 🚀\n\n"
+            f"• *Trade Status:* *STOP AT ENTRY (LOSSES STILL POSSIBLE)* 🚀\n\n"
             f"💵 *UPDATED WALLET LEDGER:*\n"
             f"• *Remaining Available Cash:* *${remaining_balance:,.2f} USDT*\n"
             f"• *Active Capital in Runner:* ${remaining_margin:,.2f} USDT\n"
             f"• *Total Account Equity:* *${equity:,.2f} USDT*\n"
             f"• *Today's Cumulative Net Profit:* *{daily_sign}${daily_pnl:,.2f} USDT*\n\n"
-            f"✨ Ab is trade me koi loss nahi ho sakta! Remaining 50% position Target 2 ke liye risk-free run ho rahi hai! 💖"
+            f"✨ The remaining position can still lose money due to fees and execution gaps. 💖"
         )
         self.send_owner_alert(text)
 

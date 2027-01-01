@@ -9,13 +9,17 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from config.settings import settings
 from storage.database import db
 
 # Shared state reference injected from main engine
 engine_ref: Optional[Any] = None
+
+
+def _journal():
+    return getattr(engine_ref, "journal", db)
 
 
 class ConnectionManager:
@@ -83,6 +87,15 @@ async def get_status_api():
     return {"status": "starting", "message": "Engine initializing"}
 
 
+@app.get("/api/research/breakout")
+def get_breakout_observation():
+    """Run only on request, in FastAPI's worker pool, outside the scanner."""
+    from core.shadow import read_shadow
+
+    result = read_shadow(getattr(engine_ref, "market_data", None))
+    return JSONResponse(result, headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/portfolio/notify")
 @app.post("/api/portfolio/notify")
 async def notify_portfolio_api():
@@ -148,7 +161,7 @@ async def toggle_trading_mode():
         msg = engine_ref.set_live_mode(target_live)
         await manager.broadcast(engine_ref.get_dashboard_snapshot())
         return {
-            "status": "ok",
+            "status": "ok" if engine_ref.live_mode == target_live else "error",
             "live_mode": engine_ref.live_mode,
             "message": msg
         }
@@ -270,18 +283,18 @@ async def manual_trade(req: ManualTradeRequest):
 
 @app.get("/api/trades")
 async def get_recent_trades():
-    return db.get_recent_trades(limit=50)
+    return _journal().get_recent_trades(limit=50)
 
 
 @app.get("/api/equity")
 async def get_equity_curve():
-    return db.get_equity_history(limit=500)
+    return _journal().get_equity_history(limit=500)
 
 
 @app.get("/api/daily-income")
 async def get_daily_income():
     """Returns all daily income ledger records from database."""
-    return db.get_all_daily_income()
+    return _journal().get_all_daily_income()
 
 
 @app.get("/api/excel/download")

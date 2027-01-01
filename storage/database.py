@@ -6,7 +6,10 @@ SQLite engine configured with Write-Ahead Logging (WAL) for thread-safe, corrupt
 import sqlite3
 import json
 import time
-from datetime import datetime
+from uuid import uuid4
+from threading import Lock
+from contextlib import contextmanager
+from datetime import datetime, timezone
 from typing import Dict, List, Any, Optional
 from config.settings import settings
 from core.models import TradeRecord
@@ -17,13 +20,17 @@ class Database:
         self.db_path = db_path
         self._init_db()
 
-    def _get_connection(self) -> sqlite3.Connection:
+    @contextmanager
+    def _get_connection(self):
         conn = sqlite3.connect(self.db_path, timeout=15.0)
-        conn.row_factory = sqlite3.Row
-        # Enable Write-Ahead Logging for high concurrency and zero lockup
-        conn.execute("PRAGMA journal_mode=WAL;")
-        conn.execute("PRAGMA synchronous=NORMAL;")
-        return conn
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL;")
+            conn.execute("PRAGMA synchronous=NORMAL;")
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def _init_db(self):
         with self._get_connection() as conn:
@@ -91,60 +98,51 @@ class Database:
 
             CREATE INDEX IF NOT EXISTS idx_trades_timestamp ON trades(created_at);
             CREATE INDEX IF NOT EXISTS idx_trades_symbol ON trades(symbol);
+            CREATE INDEX IF NOT EXISTS idx_trades_day_created ON trades(substr(timestamp, 1, 10), created_at DESC, id DESC);
             CREATE INDEX IF NOT EXISTS idx_equity_created ON equity_snapshots(created_at);
             CREATE INDEX IF NOT EXISTS idx_daily_income_date ON daily_income(date);
             """)
 
-        # Perform initial daily income calculation & Excel sync
-        self._rebuild_daily_income()
+    def _refresh_daily_income(self, conn):
+        """Refresh the reporting table inside the caller's transaction.
 
-    def _rebuild_daily_income(self):
-        """Aggregates all recorded trades by UTC date into the daily_income table."""
-        try:
-            with self._get_connection() as conn:
-                trades = conn.execute("""
-                SELECT timestamp, pnl, profit_protected, equity, created_at
-                FROM trades ORDER BY created_at ASC
-                """).fetchall()
-
-            if not trades:
-                return
-
-            days: Dict[str, List[Any]] = {}
-            for t in trades:
-                ts = str(t["timestamp"])
-                d_key = ts[:10] if len(ts) >= 10 else datetime.fromtimestamp(t["created_at"]).strftime("%Y-%m-%d")
-                days.setdefault(d_key, []).append(t)
-
-            cum_pnl = 0.0
-            with self._get_connection() as conn:
-                for d_str in sorted(days.keys()):
-                    day_trades = days[d_str]
-                    d_pnl = sum(r["pnl"] for r in day_trades)
-                    cum_pnl += d_pnl
-                    wins = sum(1 for r in day_trades if r["pnl"] > 0)
-                    losses = sum(1 for r in day_trades if r["pnl"] < 0)
-                    total = len(day_trades)
-                    wr = (wins / total * 100.0) if total > 0 else 0.0
-                    pp_wins = sum(1 for r in day_trades if r["profit_protected"] and r["pnl"] >= 0)
-                    latest_eq = float(day_trades[-1]["equity"]) if day_trades[-1]["equity"] else 1000.0
-
-                    conn.execute("""
-                    INSERT OR REPLACE INTO daily_income (
-                        date, realized_income, total_trades, wins, losses, win_rate,
-                        profit_protected_wins, ending_equity, ending_balance,
-                        cumulative_income, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, (
-                        d_str, round(d_pnl, 2), total, wins, losses, round(wr, 1),
-                        pp_wins, round(latest_eq, 2), round(latest_eq, 2),
-                        round(cum_pnl, 2), time.time()
-                    ))
-        except Exception:
-            pass
+        A journal insert is constant-work with respect to reporting history.
+        The daily report (and Excel export) refreshes its own derived table.
+        """
+        conn.execute("DELETE FROM daily_income")
+        days = conn.execute("""
+            SELECT substr(timestamp, 1, 10) AS day,
+                   SUM(pnl) AS pnl,
+                   COUNT(*) AS total,
+                   SUM(CASE WHEN pnl > 0 THEN 1 ELSE 0 END) AS wins,
+                   SUM(CASE WHEN pnl < 0 THEN 1 ELSE 0 END) AS losses,
+                   SUM(CASE WHEN profit_protected AND pnl >= 0 THEN 1 ELSE 0 END) AS pp_wins
+            FROM trades
+            GROUP BY day ORDER BY day
+        """).fetchall()
+        cum_pnl = 0.0
+        for row in days:
+            date = row["day"]
+            cum_pnl += row["pnl"]
+            latest = conn.execute("""
+                SELECT equity FROM trades WHERE substr(timestamp, 1, 10) = ?
+                ORDER BY created_at DESC, id DESC LIMIT 1
+            """, (date,)).fetchone()
+            latest_eq = float(latest["equity"] or 0.0)
+            conn.execute("""
+                INSERT INTO daily_income (
+                    date, realized_income, total_trades, wins, losses, win_rate,
+                    profit_protected_wins, ending_equity, ending_balance,
+                    cumulative_income, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                date, round(row["pnl"], 2), row["total"], row["wins"], row["losses"],
+                round(row["wins"] / row["total"] * 100, 1), row["pp_wins"],
+                round(latest_eq, 2), round(latest_eq, 2), round(cum_pnl, 2), time.time()
+            ))
 
     def record_trade(self, trade: TradeRecord) -> str:
-        trade_id = trade.id or f"{trade.symbol}_{int(time.time()*1000)}"
+        trade_id = trade.id or uuid4().hex
         now_ts = time.time()
         with self._get_connection() as conn:
             conn.execute("""
@@ -161,12 +159,7 @@ class Database:
                 1 if trade.live else 0, trade.leverage, now_ts
             ))
 
-        # Update daily income ledger in DB and sync Excel workbook
-        ts_str = str(trade.timestamp)
-        d_key = ts_str[:10] if len(ts_str) >= 10 else datetime.fromtimestamp(now_ts).strftime("%Y-%m-%d")
-        self._rebuild_daily_income()
-        self.sync_excel_ledger()
-
+        # Reports are derived on demand, not rebuilt on the exit path.
         return trade_id
 
     def record_equity_snapshot(self, balance: float, equity: float, unrealized_pnl: float, open_positions: int):
@@ -214,6 +207,7 @@ class Database:
     def get_all_daily_income(self) -> List[Dict[str, Any]]:
         """Returns all daily income records from the database ordered by date ascending."""
         with self._get_connection() as conn:
+            self._refresh_daily_income(conn)
             rows = conn.execute("""
             SELECT * FROM daily_income ORDER BY date ASC
             """).fetchall()
@@ -236,24 +230,25 @@ class Database:
         with self._get_connection() as conn:
             rows = conn.execute("""
             SELECT timestamp, balance, equity, unrealized_pnl, open_positions, created_at
-            FROM equity_snapshots ORDER BY created_at ASC LIMIT ?
+            FROM (SELECT * FROM equity_snapshots ORDER BY created_at DESC, id DESC LIMIT ?)
+            ORDER BY created_at ASC, id ASC
             """, (limit,)).fetchall()
             return [dict(r) for r in rows]
 
     def get_daily_metrics(self) -> Dict[str, Any]:
-        now_utc = datetime.utcnow()
-        start_of_day_utc = datetime(now_utc.year, now_utc.month, now_utc.day, 0, 0, 0).timestamp()
+        now_utc = datetime.now(timezone.utc)
+        start_of_day_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
         today_prefix = now_utc.strftime("%Y-%m-%d")
 
         with self._get_connection() as conn:
-            rows = conn.execute("""
-            SELECT pnl, profit_protected FROM trades WHERE created_at >= ?
-            """, (start_of_day_utc,)).fetchall()
-            
-            pnl_sum = sum(r["pnl"] for r in rows)
-            wins = sum(1 for r in rows if r["pnl"] > 0)
-            losses = sum(1 for r in rows if r["pnl"] < 0)
-            pp_wins = sum(1 for r in rows if r["profit_protected"] and r["pnl"] >= 0)
+            row = conn.execute("""
+            SELECT COALESCE(SUM(pnl), 0) AS pnl,
+                   COALESCE(SUM(pnl > 0), 0) AS wins,
+                   COALESCE(SUM(pnl < 0), 0) AS losses,
+                   COALESCE(SUM(profit_protected AND pnl >= 0), 0) AS pp_wins
+            FROM trades WHERE created_at >= ?
+            """, (start_of_day_utc,)).fetchone()
+            pnl_sum, wins, losses, pp_wins = row["pnl"], row["wins"], row["losses"], row["pp_wins"]
             total = wins + losses
             wr = (wins / total * 100) if total > 0 else 0.0
 
@@ -293,6 +288,20 @@ class Database:
             conn.execute("DELETE FROM signals_history;")
         self.sync_excel_ledger()
 
-db = Database()
+class _LazyDatabase:
+    """Do not open the user's database simply because a module was imported."""
+    def __init__(self):
+        self._instance = None
+        self._lock = Lock()
+
+    def __getattr__(self, name):
+        with self._lock:
+            if self._instance is None:
+                self._instance = Database()
+            instance = self._instance
+        return getattr(instance, name)
+
+
+db = _LazyDatabase()
 
 

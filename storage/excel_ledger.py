@@ -33,8 +33,8 @@ class ExcelLedgerManager:
 
         self.reports_dir = self.root_dir / "reports"
         self.reports_dir.mkdir(parents=True, exist_ok=True)
-        self.primary_file = self.reports_dir / "SIA_TradeX_Income_Ledger.xlsx"
-        self.root_mirror_file = self.root_dir / "SIA_TradeX_Income_Ledger.xlsx"
+        self.primary_file = self.reports_dir / "SIA_TradeX_Research_Ledger.xlsx"
+        self.root_mirror_file = self.root_dir / "SIA_TradeX_Research_Ledger.xlsx"
 
     def sync_ledger(
         self,
@@ -407,7 +407,7 @@ class ExcelLedgerManager:
         ws_dash.column_dimensions["D"].width = 5
 
         # Save workbook safely to primary file and mirror to project root
-        temp_file = self.reports_dir / "SIA_TradeX_Income_Ledger.tmp.xlsx"
+        temp_file = self.reports_dir / "SIA_TradeX_Research_Ledger.tmp.xlsx"
         try:
             wb.save(temp_file)
             if temp_file.exists():
@@ -417,7 +417,7 @@ class ExcelLedgerManager:
                         os.replace(temp_file, self.primary_file)
                     except PermissionError:
                         # If file is open in Microsoft Excel, save with timestamp
-                        ts_file = self.reports_dir / f"SIA_TradeX_Income_Ledger_{int(datetime.now().timestamp())}.xlsx"
+                        ts_file = self.reports_dir / f"SIA_TradeX_Research_Ledger_{int(datetime.now().timestamp())}.xlsx"
                         wb.save(ts_file)
                         logger.warning(f"Primary Excel file was locked by Excel, saved to: {ts_file.name}")
                 else:

@@ -4,6 +4,7 @@ Enforces portfolio heat constraints, correlation clustering limits, and daily lo
 """
 
 from typing import Dict, Tuple
+from math import isfinite
 from config.settings import settings
 from core.models import Position
 
@@ -19,6 +20,8 @@ class RiskManager:
         current_balance: float
     ) -> Tuple[bool, str]:
         """Validates hard safety stops before opening any position."""
+        if not isfinite(daily_pnl) or not isfinite(current_balance):
+            return False, "Invalid account metrics"
         if daily_pnl <= -settings.DAILY_LOSS_LIMIT:
             return False, f"Daily Loss Limit hit (-${settings.DAILY_LOSS_LIMIT:.2f})"
 

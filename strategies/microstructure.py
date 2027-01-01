@@ -7,6 +7,7 @@ import time
 from typing import Dict, List, Optional, Tuple, Any
 from data.binance_stream import binance_stream
 from core.models import Signal
+from core.paper_research import fresh_quote
 
 
 class MicrostructureAlpha:
@@ -72,7 +73,7 @@ class MicrostructureAlpha:
         """
         with self.stream._lock:
             data = self.stream._book_tickers.get(symbol.upper())
-            if not data:
+            if not data or not fresh_quote(data.get("bid"), data.get("ask"), data.get("received_at", -1), time.monotonic()):
                 return 0.0
             bid_qty = data.get("bid_qty", 0.0)
             ask_qty = data.get("ask_qty", 0.0)

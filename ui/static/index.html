@@ -370,6 +370,19 @@
       align-items: center;
     }
 
+    .breakout-panel { font-size: 12px; line-height: 1.55; color: #c9d1d9; }
+    .breakout-panel .panel-title { flex-wrap: wrap; gap: 6px; color: var(--text-main); margin-bottom: 8px; }
+    .breakout-panel .panel-title small { color: var(--accent-cyan); font-size: 11px; }
+    .breakout-panel details { margin-top: 12px; border-top: 1px solid var(--card-border); padding-top: 10px; }
+    .breakout-panel summary { cursor: pointer; color: #ccd9ea; }
+    .breakout-panel details p { margin-top: 6px; }
+    .breakout-panel .scan-now-btn { margin: 14px 0 8px; }
+    .breakout-panel .scan-now-btn:disabled { opacity: .65; cursor: wait; }
+    .breakout-card { border-left: 2px solid var(--accent-cyan); padding-left: 12px; margin-top: 14px; }
+    .breakout-card strong { color: var(--text-main); font-family: 'JetBrains Mono', monospace; }
+    .breakout-card p { margin-top: 4px; }
+    #breakoutStatus { color: #a9bbd3; }
+
     /* Table */
     table {
       width: 100%;
@@ -502,6 +515,23 @@
     .btn-buy { background: var(--accent-green); color: #000; }
     .btn-sell { background: var(--accent-red); color: #fff; }
     .trade-btn:hover { opacity: 0.85; }
+    header { gap: 18px; flex-wrap: wrap; }
+    .status-group { flex: 1 1 75%; justify-content: flex-end; flex-wrap: wrap; min-width: 0; }
+    .main-grid > div { min-width: 0; }
+    .trade-form { flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      body { padding: 12px; }
+      header, .panel { padding: 14px; }
+      .status-group { gap: 8px; justify-content: flex-start; }
+      .status-group .badge, .status-group button { max-width: 100%; font-size: 11px; padding: 8px; }
+      .panel-title, .ai-card-header { gap: 6px; flex-wrap: wrap; }
+      .term-box, .breakout-card { overflow-wrap: anywhere; }
+      .main-grid { gap: 0; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-card { padding: 10px; }
+      .kpi-label { font-size: 11px; }
+      .kpi-value { font-size: 17px; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -512,7 +542,7 @@
       <div class="brand-logo">S</div>
       <div class="brand-title">
         <h1>SIA-TradeX Pro</h1>
-        <span>AUTONOMOUS QUANT ENGINE v2.0</span>
+        <span>PAPER RESEARCH v3</span>
       </div>
     </div>
 
@@ -521,15 +551,15 @@
         <span class="pulse-dot"></span> <span id="worldClockText">WORLD UTC: SYNCING...</span>
       </div>
       <div id="dataFeedBadge" class="badge badge-realdata">
-        <span class="pulse-dot"></span> 100% REAL LIVE DATA (Binance Mainnet)
+        <span class="pulse-dot"></span> BINANCE FUTURES FEED
       </div>
-      <div id="modeBadge" class="badge badge-paper" onclick="toggleTradingMode()" style="cursor: pointer;" title="Click to toggle between LIVE Binance Orders and Paper Simulation">● MODE: PAPER SIMULATION</div>
+      <div id="modeBadge" class="badge badge-paper" title="Research build: paper simulation only">● MODE: PAPER SIMULATION</div>
       <div id="geminiBadge" class="badge" onclick="rotateGeminiKey()" style="background: rgba(255, 0, 128, 0.15); border: 1px solid #ff007f; color: #ff77bc; cursor: pointer;" title="Click to rotate to next Gemini API key in pool">
         <span class="pulse-dot" style="background: #ff007f;"></span> <span id="geminiKeyText">GEMINI: DISCOVERING...</span>
       </div>
       <div id="regimeBadge" class="badge badge-regime">REGIME: DETECTING...</div>
       <button id="aiToggleButton" class="ai-toggle-btn" onclick="toggleAiTrading()" title="Toggle autonomous AI scan">
-        <span class="pulse-dot"></span> <span id="aiBtnText">AI AUTO-TRADER: ACTIVE</span>
+        <span class="pulse-dot"></span> <span id="aiBtnText">SCANNER CONNECTING</span>
       </button>
       <button id="scanNowBtn" class="scan-now-btn" onclick="triggerScanNow()" title="Scan top crypto universe and execute high-confluence trades immediately">
         ⚡ SCAN & TRADE NOW
@@ -562,6 +592,7 @@
     <div class="kpi-card">
       <div class="kpi-label">TOTAL EQUITY</div>
       <div id="metricEquity" class="kpi-value val-cyan">$1,000.00</div>
+      <div id="equityMarkStatus" role="status" style="font-size: 12px; color: var(--text-dim);"></div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">TODAY'S NET P&L</div>
@@ -613,7 +644,7 @@
       <div class="panel">
         <div class="panel-title">
           <span>Manual Confluence Trigger</span>
-          <span style="font-size: 12px; color: var(--text-dim);">Bypasses queue, checks confluence gates</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Paper requests only; hard risk gates apply</span>
         </div>
         <div class="trade-form">
           <select id="tradeSymbol" class="trade-select">
@@ -650,6 +681,8 @@
           <button class="trade-btn btn-buy" onclick="submitManualTrade('LONG')">LONG BUY</button>
           <button class="trade-btn btn-sell" onclick="submitManualTrade('SHORT')">SHORT SELL</button>
         </div>
+        <div id="admissionStatus" role="status" style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">Waiting for paper admission decisions.</div>
+        <div id="researchMetrics" style="font-size: 12px; color: var(--text-dim); margin-top: 8px;"></div>
       </div>
 
       <!-- Real-time Terminal Log -->
@@ -666,6 +699,25 @@
 
     <!-- Right Workspace: AI Verdicts & News Feed -->
     <div>
+      <section class="panel breakout-panel" aria-labelledby="breakoutTitle">
+        <div class="panel-title">
+          <span id="breakoutTitle">Breakout model</span>
+          <small>OBSERVATION ONLY</small>
+        </div>
+        <p>BTC and ETH · Simulated decisions from closed hourly candles. This panel never opens or closes orders.</p>
+        <details>
+          <summary>Why the model stays under review</summary>
+          <p>Jan 2025 to Nov 2026 · The earlier model gained 1.62% on BTC and ETH combined. The original rule gained 5.62%. The model lost 6.62% on LTC.</p>
+          <p>Dec 2026 · The refit gained 0.57% across just five simulated trades. The original rule lost 0.35%. Results include modeled costs and funding.</p>
+          <p>Each check simulates recent history starting with no open positions. It may differ from a continuous run. Model estimates are for research only.</p>
+        </details>
+        <button type="button" class="scan-now-btn" id="checkBreakout">Check closed hour</button>
+        <div role="status" aria-live="polite">
+          <p id="breakoutStatus">Ready to check the last complete hour.</p>
+          <div id="breakoutRows"></div>
+        </div>
+      </section>
+
       <div class="panel">
         <div class="panel-title">
           <span>Gemini AI Intelligence</span>
@@ -675,7 +727,7 @@
           <div class="ai-card">
             <div class="ai-card-header">
               <span style="color: var(--accent-cyan);">Autonomous Scanner</span>
-              <span>100% Rate Safe</span>
+              <span>Rate limited</span>
             </div>
             <div class="ai-reason">
               Token-bucket pacing active. Multi-timeframe trend, funding rate, and microstructure evaluated.
@@ -702,6 +754,79 @@
   </div>
 
   <script>
+    // Isolated research view. No order endpoint or scanner toggle is wired here.
+    const checkBreakout = document.getElementById("checkBreakout");
+    const breakoutRows = document.getElementById("breakoutRows");
+    const breakoutStatus = document.getElementById("breakoutStatus");
+    let breakoutExpiry;
+    const hourLabel = stamp => stamp.slice(0, 16).replace("T", " ") + " UTC";
+
+    function renderObservation(item) {
+      const card = document.createElement("div");
+      card.className = "breakout-card";
+      const line = (text, tag = "p") => {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        card.append(node);
+      };
+      const price = x => x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      line([item.symbol, item.action, item.direction].filter(Boolean).join(" · "), "strong");
+      if (item.as_of) line(hourLabel(item.as_of) + " · Close " + price(item.close));
+      line(item.reason);
+      if (item.exit) line("Simulated exit · " + item.exit.reason.replaceAll("_", " ") + " at " + price(item.exit.price));
+      if (item.next_range && item.action === "WAIT") {
+        line("20-day range · " + price(item.next_range.low) + " to " + price(item.next_range.high));
+      }
+      if (item.entry_time) {
+        line("Assumed entry · " + hourLabel(item.entry_time));
+        line(item.entry
+          ? "Entry " + price(item.entry) + " · Stop " + price(item.stop) + " · Target " + price(item.target)
+          : "Stop " + item.stop_pct + "% · Target " + item.target_pct + "% from simulated fill");
+        line("Time exit · " + hourLabel(item.expiry));
+      }
+      if (item.decision) {
+        const d = item.decision;
+        const signed = n => (n > 0 ? "+" : "") + n.toFixed(2);
+        if (d.profile) line(d.profile === "longer" ? "Exit plan · Up to 14 days" : "Exit plan · Up to 7 days");
+        line("Estimated net on position · 7 days " + signed(d.estimated_net_pct.shorter)
+          + "% · 14 days " + signed(d.estimated_net_pct.longer) + "%");
+        const factors = Object.entries(d.effects_pct).map(([name, value]) =>
+          name.replaceAll("_", " ") + " " + signed(value));
+        line("Largest effects at signal, in percentage points · " + factors.join(" · "));
+      }
+      breakoutRows.append(card);
+    }
+
+    checkBreakout.addEventListener("click", async () => {
+      clearTimeout(breakoutExpiry);
+      checkBreakout.disabled = true;
+      breakoutRows.replaceChildren();
+      breakoutStatus.textContent = "Checking closed candles…";
+      const expire = () => {
+        breakoutRows.replaceChildren();
+        breakoutStatus.textContent = "A new hour has closed. Check again for updated results.";
+      };
+      try {
+        const response = await fetch("/api/research/breakout", {cache: "no-store"});
+        if (!response.ok) throw new Error("Unavailable");
+        const report = await response.json();
+        if (report.message) {
+          breakoutStatus.textContent = report.message;
+          return;
+        }
+        const remaining = report.expires_ms - Date.now();
+        if (!(remaining > 0)) return expire();
+        breakoutStatus.textContent = report.examples + " training examples before " + hourLabel(report.training_cutoff);
+        report.markets.forEach(renderObservation);
+        breakoutExpiry = setTimeout(expire, remaining);
+      } catch {
+        breakoutRows.replaceChildren();
+        breakoutStatus.textContent = "WAIT · Research data unavailable. Try again later.";
+      } finally {
+        checkBreakout.disabled = false;
+      }
+    });
+
     // WebSocket Client
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${protocol}//${window.location.host}/ws`;
@@ -750,10 +875,10 @@
       if (btn && text) {
         if (active) {
           btn.className = "ai-toggle-btn";
-          text.innerText = "AI AUTO-TRADER: ACTIVE";
+          text.innerText = "PAPER SCANNER ACTIVE";
         } else {
           btn.className = "ai-toggle-btn paused";
-          text.innerText = "AI AUTO-TRADER: PAUSED";
+          text.innerText = "PAPER SCANNER PAUSED";
         }
       }
     }
@@ -761,13 +886,8 @@
     function updateDashboard(state) {
       // 1. Badges & Mode
       const modeBadge = document.getElementById("modeBadge");
-      if (state.live_mode) {
-        modeBadge.className = "badge badge-live";
-        modeBadge.innerText = "● LIVE BINANCE MAINNET (CLICK FOR PAPER)";
-      } else {
-        modeBadge.className = "badge badge-paper";
-        modeBadge.innerText = "● REAL-TIME PAPER ENGINE (CLICK FOR LIVE)";
-      }
+      modeBadge.className = "badge badge-paper";
+      modeBadge.innerText = "● MODE: PAPER SIMULATION ONLY";
 
       if (state.gemini_rotator) {
         const gemEl = document.getElementById("geminiKeyText");
@@ -792,6 +912,9 @@
       // Update Live Real Market Prices Strip (dynamically supports all active pairs)
       if (state.ticker_prices) {
         const strip = document.getElementById("tickerStrip");
+        for (const el of strip.querySelectorAll(".ticker-price[id^='tick-']")) {
+          if (!(el.id.slice(5) in state.ticker_prices)) el.innerText = "STALE";
+        }
         for (const [sym, price] of Object.entries(state.ticker_prices)) {
           let el = document.getElementById(`tick-${sym}`);
           if (!el) {
@@ -808,7 +931,11 @@
       }
 
       // 2. Metrics
-      document.getElementById("metricEquity").innerText = `$${state.equity.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const equityEl = document.getElementById("metricEquity");
+      const incompleteMark = state.equity_mark_complete === false;
+      equityEl.innerText = `${incompleteMark ? "≈ " : ""}$${state.equity.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      equityEl.title = incompleteMark ? "Incomplete mark: stale positions are valued at entry; equity is provisional." : "Paper equity at fresh mid-price marks";
+      document.getElementById("equityMarkStatus").innerText = incompleteMark ? "Stale quotes — provisional equity" : "";
       
       const pnlEl = document.getElementById("metricPnl");
       pnlEl.innerText = `${state.daily_pnl >= 0 ? '+' : ''}$${state.daily_pnl.toFixed(2)}`;
@@ -821,7 +948,7 @@
 
       // 3. Active Positions
       const tbody = document.getElementById("positionsTableBody");
-      document.getElementById("posCount").innerText = `${state.positions.length} Open (Unlimited Mode)`;
+      document.getElementById("posCount").innerText = `${state.positions.length} / ${state.max_positions} Open`;
 
       if (!state.positions || state.positions.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-dim); padding: 30px;">No active positions. Scanning multi-factor confluence...</td></tr>`;
@@ -836,32 +963,41 @@
               <td><b>${p.symbol}</b></td>
               <td><span class="${sideClass}">${p.direction}</span></td>
               <td>$${p.entry.toFixed(4)}</td>
-              <td>$${p.current_price.toFixed(4)}</td>
-              <td class="${pnlClass}"><b>${pnlStr}</b> <span style="font-size: 10px;">(${pnlPct}%)</span></td>
+              <td>${p.price_stale ? "Stale / unavailable" : "$" + p.current_price.toFixed(4)}</td>
+              <td class="${p.price_stale ? "" : pnlClass}">${p.price_stale ? "Unmarked" : `<b>${pnlStr}</b> <span style="font-size: 10px;">(${pnlPct}%)</span>`}</td>
               <td>$${p.tp2.toFixed(4)} / $${p.sl.toFixed(4)}</td>
               <td>
-                <button class="close-btn" onclick="closePosition('${p.id}', '${p.symbol}')" title="Instantly market close this position">CLOSE</button>
+                <button class="close-btn" onclick="closePosition('${p.id}', '${p.symbol}')" title="Request a simulated close using a fresh executable quote">CLOSE</button>
               </td>
             </tr>
           `;
         }).join('');
       }
 
-      // 4. AI Feed
+      // Render only the latest AI event. Never interpret model text as HTML.
       if (state.latest_ai_event) {
-        const aiContainer = document.getElementById("aiFeedContainer");
         const ev = state.latest_ai_event;
-        aiContainer.innerHTML = `
-          <div class="ai-card">
-            <div class="ai-card-header">
-              <span style="color: var(--accent-cyan);">${ev.symbol} ${ev.signal}</span>
-              <span style="color: var(--accent-green);">${ev.confidence}% Conf</span>
-            </div>
-            <div class="ai-reason">
-              ${ev.reason}
-            </div>
-          </div>
-        ` + aiContainer.innerHTML.slice(0, 800);
+        const container = document.getElementById("aiFeedContainer");
+        const text = [ev.symbol, ev.signal,
+          ev.confidence ? "Model score " + ev.confidence : "Uncalibrated heuristic",
+          ev.reason].join(" · ");
+        if (container.textContent !== text) container.textContent = text;
+      }
+      if (state.last_admission && state.last_admission.symbol) {
+        const decision = state.last_admission;
+        document.getElementById("admissionStatus").textContent =
+          decision.symbol + " · " + (decision.accepted ? "Accepted (paper)" : "Rejected") +
+          " · " + decision.reason;
+      }
+      if (state.research_telemetry) {
+        const t = state.research_telemetry;
+        const p95 = t.timing.position_monitor.p95_ms;
+        const refreshes = state.cache_stats?.rest?.refreshes ?? 0;
+        const drops = state.notification_stats?.dropped ?? 0;
+        document.getElementById("researchMetrics").textContent =
+          "Paper entries: " + t.accepted_entries + " accepted / " + t.rejected_entries +
+          " rejected · Monitor P95: " + (p95 === null ? "waiting" : p95 + " ms") +
+          " · REST refresh attempts: " + refreshes + " · Dropped alerts: " + drops;
       }
     }
 

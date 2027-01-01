@@ -1,0 +1,3314 @@
+{
+  "preselected": "trend_7d_28d",
+  "starting_usdt": 1000,
+  "primary_protocol_commit": "ff454dce17cf8598e33975e11dce64c761771f04",
+  "source": "https://raw.githubusercontent.com/wrightpt/proxmox-k8s-public/5cce3a404471d10a405354239ccff6c6869ee5f6/services/xmr-market-data/seed-data/binance_perp/",
+  "mirrored_months_checked": {
+    "2022-01": {
+      "hours": 744,
+      "funding_events": 93
+    },
+    "2024-10": {
+      "hours": 744,
+      "funding_events": 93
+    },
+    "2025-01": {
+      "hours": 744,
+      "funding_events": 93
+    },
+    "2026-04": {
+      "hours": 720,
+      "funding_events": 90
+    }
+  },
+  "sha256": {
+    "BTCUSDT_OHLCV_1h.csv": "a7e4a61d50edf0354dcd8cd92d26f17b4352b81c871ec0e183cadd3b2026c55c",
+    "BTCUSDT_funding.csv": "fe9a6e7a56a4da24d08df705cefcc042039422cd01c95ffb89dae53fd90b9db7",
+    "BTCUSDT-1h-2026-05.zip": "9a367708c90de999a7a9d3114fd111ff28203b13c8daef77d154b5216fb571f7",
+    "BTCUSDT-fundingRate-2026-05.zip": "445b65fd6b17bfcfb5e4d035db29fad34f729fa078f0449024db42621be84e6e",
+    "BTCUSDT-1h-2026-06.zip": "30bba473837a672a6a00a181a447446852414e6927bbda6684f873571788e9aa",
+    "BTCUSDT-fundingRate-2026-06.zip": "cff97ce688329592bccbbf5873b5c7021649e093f5f5806e332c5b4fb7fd6a00",
+    "BTCUSDT-1h-2026-07.zip": "a09f135066ace6925ce051ddbbdd4345c103423fbe35d32b568942de978dcc7c",
+    "BTCUSDT-fundingRate-2026-07.zip": "e36fcc66f493d7d9ec348c852fc22e9f318c79cf7adae17398a3994ae0adc41e",
+    "BTCUSDT-1h-2026-08.zip": "b594301740cbb39818ba60f2835e4636aa06ad53308e25b1b312f1443fe0ccfe",
+    "BTCUSDT-fundingRate-2026-08.zip": "7c108b3a02bd6dc7345ca7323e3a49664edcea0afdcf780ffb3b44762c45a964",
+    "BTCUSDT-1h-2026-09.zip": "07ab960882feb6d3120673a851f2a654c4c3f31f3a74d1f3fc4b0351a8ee1483",
+    "BTCUSDT-fundingRate-2026-09.zip": "913cd31b8f924a06717a2fac17f3df6132c24ccded209eb3e4ae7d83e1b247f2",
+    "BTCUSDT-1h-2026-10.zip": "da0ec480b8857600067635308423022972e994d9dffe8b0251f0b7813018e2c8",
+    "BTCUSDT-fundingRate-2026-10.zip": "9c09b0bc6d8a57da06c34ec41add7dc9917dcb45dd83f7393ab0b3c2a2c34e5e",
+    "BTCUSDT-1h-2026-11.zip": "bff684195a3c84ca028e84066ed5557bdc603546058e3ae449a09dbce296a758",
+    "BTCUSDT-fundingRate-2026-11.zip": "984610400ab023b5f275c6cb8fcc748270d56738524f70809111349d462fe6d2",
+    "BTCUSDT-1h-2022-01.zip": "5281a9c866e7d54b0a5b5e6a7dad5575ad7b96df67f05f74d614c54190ffff5f",
+    "BTCUSDT-fundingRate-2022-01.zip": "22ee19079b620f5c6d820e7d7f8bafa7fde866d89bd664863b8bd527749c12cb",
+    "BTCUSDT-1h-2024-10.zip": "e3dcb9fe9d70fea19dfbdc5294044da69b9061c6f7411e99468825fac1ce8d61",
+    "BTCUSDT-fundingRate-2024-10.zip": "26db65ac8020d80ece35df79c254c5f7e24427529bcceeb2972748c4fe2d2707",
+    "BTCUSDT-1h-2025-01.zip": "9ebc05c9b3d5ab3591edf65bc5c7e5dbc2f96c1efc4adc4ea198c651a99a41b1",
+    "BTCUSDT-fundingRate-2025-01.zip": "df725010d55458866eb5a47e9ee708c6796c9d7e77b14c38342cea11f381815e",
+    "BTCUSDT-1h-2026-04.zip": "c822801b16eb317f4672e376a73664f2e5f9180409c57b6c7517707f4f873e8c",
+    "BTCUSDT-fundingRate-2026-04.zip": "51cdeb4de7d5ef1d4eece80b6115e391bdf7a2d0803bf9ad8371ab23340b22d3",
+    "ETHUSDT-1h-2024-10.zip": "b4cda93568426a315e1de2fc7ca0ffb56586495680b233ffd7ce6bec11d18713",
+    "ETHUSDT-fundingRate-2024-10.zip": "2124978c335473a5d9c0f0e9f238193d56c21ac7e250e065a36e9d1201beb049",
+    "ETHUSDT-1h-2024-11.zip": "3e8286eb77062f7c1047ee32aa1ce98dbf42f8e8029acebe38cc1bdd33967c63",
+    "ETHUSDT-fundingRate-2024-11.zip": "636a4c7c86445c2774b4eae8598c480fcbc57de7dde5d40f6937c7fac510797c",
+    "ETHUSDT-1h-2024-12.zip": "330397f0cfd0dc62253ce6cf61ec142714fe65592a9f8447e4b88ca428bb4c9c",
+    "ETHUSDT-fundingRate-2024-12.zip": "11a0847e8aacb32eeb725611fda4fe6a8419c03eb0c16e14dfc3b9287e78ecc9",
+    "ETHUSDT-1h-2025-01.zip": "99928eb8fdc5d565d317b0e9685e07fc5f9487510a39b8675d7374cfdfcbec82",
+    "ETHUSDT-fundingRate-2025-01.zip": "88c95b99d2784a7baac529fe578563d7e05038a1b8a498b2f59bf81b216fee20",
+    "ETHUSDT-1h-2025-02.zip": "d7466620f50bb4048080ece1deab8eb0298274413a3eb2a9f4c728536ab3c647",
+    "ETHUSDT-fundingRate-2025-02.zip": "9e116dd6754484a19ecc41ced40b8dfa7f62c33d41cdc3317336b1e1f043767f",
+    "ETHUSDT-1h-2025-03.zip": "9dbad1e542ff8344fe8610450cf71d5cb98e1af2e8f2d7a31dbe8679ef263535",
+    "ETHUSDT-fundingRate-2025-03.zip": "62464a8bfb7ba515628acb76d3e2172d33b88805faa2e701a22537c51a17d139",
+    "ETHUSDT-1h-2025-04.zip": "238c691129962d9fe08aaca46ea367f911e62c58a820a8e5ded371bff7f4eec4",
+    "ETHUSDT-fundingRate-2025-04.zip": "7db62cb5e9f32397dacabb3d571b96397024bda3810bde0799c90f61cb773679",
+    "ETHUSDT-1h-2025-05.zip": "201829c864a26677ad0b53df5b0491e9eab00e6f48e1a8bf5204dc7d794dd7ea",
+    "ETHUSDT-fundingRate-2025-05.zip": "996aff38f046b50510301532ac5cbdca115afca971c49cb548f50e5d70e18d99",
+    "ETHUSDT-1h-2025-06.zip": "45763ee27ad110703c6f71d9ec80711de151b8211b14ad98cc978c4d5ede82ce",
+    "ETHUSDT-fundingRate-2025-06.zip": "ae7ca242249ca3df06d1222a0c264fe83b18c4b2c19fe656e864f7d081d5e198",
+    "ETHUSDT-1h-2025-07.zip": "e9c3dcdc09de72386d465800c665169c9bb011f35d350f9ba9bc7b4d7a69876a",
+    "ETHUSDT-fundingRate-2025-07.zip": "5f2d840c5669ca946529c33f6df32433c5d0cd973eb4adfd40459270c460e7f8",
+    "ETHUSDT-1h-2025-08.zip": "51e3ca163e71691ebb43b55d32698fc5c25506ee2e663a195d8e5863194908c2",
+    "ETHUSDT-fundingRate-2025-08.zip": "c3fca21c71afb4962e89f8e3d84afe5832019ed8f570ee7c7c299f2436a28b62",
+    "ETHUSDT-1h-2025-09.zip": "9bab9763c1cb2514df907fe6e746405428c6b92cbba12ff987e4820b2a8726f0",
+    "ETHUSDT-fundingRate-2025-09.zip": "2fa09df245aadc73cf43f837a72c3009fcd7d10c8c4e3db48b2d1021c331841a",
+    "ETHUSDT-1h-2025-10.zip": "6c51ad0250f4174431c659a3c78f604be087e844c6357e5feb48ba66e6bb1862",
+    "ETHUSDT-fundingRate-2025-10.zip": "1ae86c5fb1f15d8792906b746cc7598ebe7e6e7194b74501db79c874e37d7e14",
+    "ETHUSDT-1h-2025-11.zip": "4b5622c5a4021b1a0bbd2d1fa754bb9d13f16b996d79b153b423bce0ec154f26",
+    "ETHUSDT-fundingRate-2025-11.zip": "a3a8abb219373ec1e02e8d1a47015665d180d6130cfe1df71d2fa8fc9de59e59",
+    "ETHUSDT-1h-2025-12.zip": "80080e1303ab2c291e53103d703b5364ef7a3da36dff5eaf45044cca74e764ca",
+    "ETHUSDT-fundingRate-2025-12.zip": "ef9e84f53a5fa07702958c8700077c8be0a90ec8b3e25110f5611109c3c0090c",
+    "ETHUSDT-1h-2026-01.zip": "d710e68cf0dc90759814647dff64be482b4ddd05bf332adb73126885cb2979d7",
+    "ETHUSDT-fundingRate-2026-01.zip": "830cf7797ea6ecdc554ac2d9047a141df1a6a544f4ea58e7028227930462b139",
+    "ETHUSDT-1h-2026-02.zip": "97a6c569361290917a525d54d5f964af1642dc2d281e162834b4685157016540",
+    "ETHUSDT-fundingRate-2026-02.zip": "e445f00c81a7fa8361d99b3660f24b4f58e5d952fe301d70bbc72c319bc01a77",
+    "ETHUSDT-1h-2026-03.zip": "9ec5e28db1e0cf093d5c756b85329b43db730d6f95d6ed142a9717044b1423c2",
+    "ETHUSDT-fundingRate-2026-03.zip": "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a",
+    "ETHUSDT-1h-2026-04.zip": "b72f5a102bd468d1e3d0c3b88619f1354a29e81616f9a55935d2e00837958e4b",
+    "ETHUSDT-fundingRate-2026-04.zip": "86160f455478a8b262d96d1516f583355e6e0cec7beeb5784e69dda76f599e98",
+    "ETHUSDT-1h-2026-05.zip": "5353c7cd71f610eca5a58824606ba1016efe34ea62fd6e6cd4b7be4b99277915",
+    "ETHUSDT-fundingRate-2026-05.zip": "ff926ad3fc48493c26c85af16620b19c695cc1854faa1e7f0ea2ab9fdafc2084",
+    "ETHUSDT-1h-2026-06.zip": "138bcb6c7c8be4c5bdd8048fa417be551fbeffe4024f64e5bef5ed30d3069d8c",
+    "ETHUSDT-fundingRate-2026-06.zip": "cc6fb028a811bc423b711f6b89de067bf92a2eda61303e1ce0b219b5d3210e47",
+    "ETHUSDT-1h-2026-07.zip": "2036043c65c50a1d9c817db4c93db0c97366851d7cc972efb8c5e951cb3b5cdd",
+    "ETHUSDT-fundingRate-2026-07.zip": "ece7f6c64d0e45fbd64929dec40bae525fe365381046e367de5ca0827bc623d3",
+    "ETHUSDT-1h-2026-08.zip": "52ede96e424bdc696b4b7a30aa4f2f56cd32e58c6598400f25f7b3a8dc6cf50a",
+    "ETHUSDT-fundingRate-2026-08.zip": "8b843307038b3aedf725b1342003cce39f9526451ed92f407ca80bc637487839",
+    "ETHUSDT-1h-2026-09.zip": "f4331baae4c38dea1c123836808f3353473cc28e6c434ef38669698ae79599fc",
+    "ETHUSDT-fundingRate-2026-09.zip": "d1916b9181cf3507ad5a6522ac6587cd84a424941f1a2132ab887f768b5dd4de",
+    "ETHUSDT-1h-2026-10.zip": "ead58fea8a5e4a3f173818428b7e32f0bacfda035896b96fd13a25f0823d5ff5",
+    "ETHUSDT-fundingRate-2026-10.zip": "3aa5114f2e35dfd597354417de9bdb4622bf41e91e667169bd5366e6246e85bc",
+    "ETHUSDT-1h-2026-11.zip": "6db354560bd588097a94b01c3053e9f51c90f1ee65d766d3ec7127ea25ae3f22",
+    "ETHUSDT-fundingRate-2026-11.zip": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd"
+  },
+  "periods": {
+    "btc_development": {
+      "ranking": {
+        "mtf_swing": {
+          "trades": 160,
+          "wins": 56,
+          "net_pnl": 23.78624865,
+          "return_pct": 2.37862487,
+          "close_mark_drawdown_pct": 5.01556531,
+          "double_cost_return_pct": 0.36063217,
+          "extra_hour_delay_return_pct": -3.00021182,
+          "profit_factor": 1.07721379,
+          "fees": 16.17101969,
+          "slippage_estimate": 6.46840979,
+          "funding_paid": 1.42528013,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -4.01364594,
+            10.20255505
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 26,
+          "wins": 11,
+          "net_pnl": 17.54741673,
+          "return_pct": 1.75474167,
+          "close_mark_drawdown_pct": 2.46725117,
+          "double_cost_return_pct": 1.42063268,
+          "extra_hour_delay_return_pct": 1.8693359,
+          "profit_factor": 1.29229561,
+          "fees": 2.62183551,
+          "slippage_estimate": 1.04873508,
+          "funding_paid": 0.73407506,
+          "positive_months": 9,
+          "resampled_5th_95th_pct": [
+            -3.1678659,
+            7.39712985
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 31,
+          "wins": 13,
+          "net_pnl": 4.53127287,
+          "return_pct": 0.45312729,
+          "close_mark_drawdown_pct": 3.04864071,
+          "double_cost_return_pct": 0.05478397,
+          "extra_hour_delay_return_pct": 0.25263615,
+          "profit_factor": 1.08427371,
+          "fees": 3.12856584,
+          "slippage_estimate": 1.2514267,
+          "funding_paid": 0.16326687,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -2.36553539,
+            3.85715448
+          ]
+        },
+        "breakout_20d": {
+          "trades": 45,
+          "wins": 15,
+          "net_pnl": 2.39127002,
+          "return_pct": 0.239127,
+          "close_mark_drawdown_pct": 4.15553115,
+          "double_cost_return_pct": -0.31777917,
+          "extra_hour_delay_return_pct": 3.16433284,
+          "profit_factor": 1.02014491,
+          "fees": 4.47506135,
+          "slippage_estimate": 1.79002496,
+          "funding_paid": 1.96319592,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -4.38281311,
+            5.83972339
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 1,
+          "net_pnl": 0.72620446,
+          "return_pct": 0.07262045,
+          "close_mark_drawdown_pct": 8.37885132,
+          "double_cost_return_pct": 0.05788487,
+          "extra_hour_delay_return_pct": 0.10228153,
+          "profit_factor": null,
+          "fees": 0.1049659,
+          "slippage_estimate": 0.04198676,
+          "funding_paid": 9.20058311,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -10.86979026,
+            11.54014306
+          ]
+        },
+        "aligned_swing": {
+          "trades": 110,
+          "wins": 36,
+          "net_pnl": 0.59489979,
+          "return_pct": 0.05948998,
+          "close_mark_drawdown_pct": 4.65606293,
+          "double_cost_return_pct": -1.30246014,
+          "extra_hour_delay_return_pct": -2.63639824,
+          "profit_factor": 1.00286382,
+          "fees": 10.80712665,
+          "slippage_estimate": 4.32285136,
+          "funding_paid": 1.87469494,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -7.66504518,
+            8.59470015
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "trend_pullback": {
+          "trades": 121,
+          "wins": 43,
+          "net_pnl": -11.7546376,
+          "return_pct": -1.17546376,
+          "close_mark_drawdown_pct": 4.41570832,
+          "double_cost_return_pct": -2.75596239,
+          "extra_hour_delay_return_pct": 0.23534698,
+          "profit_factor": 0.94944677,
+          "fees": 11.99157441,
+          "slippage_estimate": 4.79663001,
+          "funding_paid": 1.19676614,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -5.60182669,
+            3.40550759
+          ]
+        },
+        "weekly_trend": {
+          "trades": 70,
+          "wins": 20,
+          "net_pnl": -33.35199343,
+          "return_pct": -3.33519934,
+          "close_mark_drawdown_pct": 6.06005941,
+          "double_cost_return_pct": -4.17039744,
+          "extra_hour_delay_return_pct": -5.36977116,
+          "profit_factor": 0.82416113,
+          "fees": 6.82142863,
+          "slippage_estimate": 2.72857057,
+          "funding_paid": 1.70881206,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -9.07199547,
+            2.62081958
+          ]
+        },
+        "rolling_original": {
+          "trades": 168,
+          "wins": 53,
+          "net_pnl": -33.78005306,
+          "return_pct": -3.37800531,
+          "close_mark_drawdown_pct": 4.6294081,
+          "double_cost_return_pct": -5.96749889,
+          "extra_hour_delay_return_pct": -3.73050267,
+          "profit_factor": 0.71940787,
+          "fees": 16.64473432,
+          "slippage_estimate": 6.65789332,
+          "funding_paid": 0.19459927,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -5.59257587,
+            -1.22333776
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 163,
+          "wins": 48,
+          "net_pnl": -44.30418521,
+          "return_pct": -4.43041852,
+          "close_mark_drawdown_pct": 4.74210439,
+          "double_cost_return_pct": -6.32242527,
+          "extra_hour_delay_return_pct": -4.91282163,
+          "profit_factor": 0.64067451,
+          "fees": 15.90771106,
+          "slippage_estimate": 6.36308354,
+          "funding_paid": -0.20001446,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -6.46815953,
+            -2.18021331
+          ]
+        },
+        "mtf_first": {
+          "trades": 376,
+          "wins": 125,
+          "net_pnl": -48.58441622,
+          "return_pct": -4.85844162,
+          "close_mark_drawdown_pct": 5.14770243,
+          "double_cost_return_pct": -10.37111874,
+          "extra_hour_delay_return_pct": -5.0517363,
+          "profit_factor": 0.80230983,
+          "fees": 36.63612397,
+          "slippage_estimate": 14.65444969,
+          "funding_paid": -0.08811384,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -7.76159773,
+            -1.6836614
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 1015,
+          "wins": 351,
+          "net_pnl": -100.70280837,
+          "return_pct": -10.07028084,
+          "close_mark_drawdown_pct": 10.53655818,
+          "double_cost_return_pct": -22.52768541,
+          "extra_hour_delay_return_pct": -11.10052324,
+          "profit_factor": 0.84982369,
+          "fees": 95.62475472,
+          "slippage_estimate": 38.24990327,
+          "funding_paid": 1.3929239,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -15.11245593,
+            -5.05685787
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 1098,
+          "wins": 375,
+          "net_pnl": -113.13820134,
+          "return_pct": -11.31382013,
+          "close_mark_drawdown_pct": 12.19374116,
+          "double_cost_return_pct": -24.28732581,
+          "extra_hour_delay_return_pct": -12.23100859,
+          "profit_factor": 0.84331593,
+          "fees": 103.16339837,
+          "slippage_estimate": 41.26536064,
+          "funding_paid": 0.9753894,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -16.47003655,
+            -5.89688032
+          ]
+        },
+        "ema_macd": {
+          "trades": 1650,
+          "wins": 579,
+          "net_pnl": -154.20690863,
+          "return_pct": -15.42069086,
+          "close_mark_drawdown_pct": 16.97443404,
+          "double_cost_return_pct": -33.70297202,
+          "extra_hour_delay_return_pct": -15.30846651,
+          "profit_factor": 0.85440561,
+          "fees": 152.45002673,
+          "slippage_estimate": 60.98001309,
+          "funding_paid": 0.76512244,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -21.73371813,
+            -8.4559781
+          ]
+        },
+        "ema_baseline": {
+          "trades": 2270,
+          "wins": 762,
+          "net_pnl": -283.63398828,
+          "return_pct": -28.36339883,
+          "close_mark_drawdown_pct": 30.27249699,
+          "double_cost_return_pct": -47.52022401,
+          "extra_hour_delay_return_pct": -30.28737427,
+          "profit_factor": 0.79608794,
+          "fees": 195.13599019,
+          "slippage_estimate": 78.05439571,
+          "funding_paid": 1.3416428,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -36.18984787,
+            -19.17424153
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2022-02": -0.83479523,
+        "2022-03": 0.33582032,
+        "2022-04": 0.83993756,
+        "2022-05": 0.0,
+        "2022-06": 0.0,
+        "2022-07": -0.41532231,
+        "2022-08": 0.49258011,
+        "2022-09": 0.4614479,
+        "2022-10": -0.06721059,
+        "2022-11": -0.79113475,
+        "2022-12": -0.36872487,
+        "2023-01": 1.17943084,
+        "2023-02": 0.0,
+        "2023-03": 2.38026514,
+        "2023-04": -0.31120262,
+        "2023-05": -0.42063557,
+        "2023-06": 0.54213204,
+        "2023-07": 0.09064521,
+        "2023-08": 0.03182228,
+        "2023-09": -0.85911806,
+        "2023-10": -0.48927052,
+        "2023-11": 0.0,
+        "2023-12": 0.0
+      }
+    },
+    "btc_validation": {
+      "ranking": {
+        "passive_long": {
+          "trades": 1,
+          "wins": 1,
+          "net_pnl": 101.50074285,
+          "return_pct": 10.15007429,
+          "close_mark_drawdown_pct": 5.89588966,
+          "double_cost_return_pct": 10.1205354,
+          "extra_hour_delay_return_pct": 10.06023606,
+          "profit_factor": null,
+          "fees": 0.16041689,
+          "slippage_estimate": 0.0641716,
+          "funding_paid": 19.27257843,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -0.43940075,
+            21.97842693
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 13,
+          "wins": 11,
+          "net_pnl": 47.77143416,
+          "return_pct": 4.77714342,
+          "close_mark_drawdown_pct": 1.39619707,
+          "double_cost_return_pct": 4.59572061,
+          "extra_hour_delay_return_pct": 4.84197112,
+          "profit_factor": 6.53656634,
+          "fees": 1.33447878,
+          "slippage_estimate": 0.53379352,
+          "funding_paid": 0.60557559,
+          "positive_months": 9,
+          "resampled_5th_95th_pct": [
+            2.38115981,
+            7.11740273
+          ]
+        },
+        "aligned_swing": {
+          "trades": 50,
+          "wins": 20,
+          "net_pnl": 42.34373485,
+          "return_pct": 4.23437349,
+          "close_mark_drawdown_pct": 2.83364853,
+          "double_cost_return_pct": 3.58458373,
+          "extra_hour_delay_return_pct": 4.27179405,
+          "profit_factor": 1.45824771,
+          "fees": 5.1535056,
+          "slippage_estimate": 2.06140445,
+          "funding_paid": 5.76376875,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -1.78010374,
+            10.68006011
+          ]
+        },
+        "mtf_swing": {
+          "trades": 77,
+          "wins": 27,
+          "net_pnl": 31.44322746,
+          "return_pct": 3.14432275,
+          "close_mark_drawdown_pct": 3.16246123,
+          "double_cost_return_pct": 0.33127601,
+          "extra_hour_delay_return_pct": 1.56557319,
+          "profit_factor": 1.21200603,
+          "fees": 7.91072351,
+          "slippage_estimate": 3.16429126,
+          "funding_paid": 3.96557411,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -1.57178692,
+            8.5930136
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 22,
+          "wins": 11,
+          "net_pnl": 24.44798312,
+          "return_pct": 2.44479831,
+          "close_mark_drawdown_pct": 2.67692038,
+          "double_cost_return_pct": 2.15227762,
+          "extra_hour_delay_return_pct": 2.55663626,
+          "profit_factor": 1.7386753,
+          "fees": 2.22334777,
+          "slippage_estimate": 0.88934033,
+          "funding_paid": 2.92758562,
+          "positive_months": 6,
+          "resampled_5th_95th_pct": [
+            -0.99111844,
+            5.843865
+          ]
+        },
+        "weekly_trend": {
+          "trades": 40,
+          "wins": 12,
+          "net_pnl": 0.22615863,
+          "return_pct": 0.02261586,
+          "close_mark_drawdown_pct": 4.37571895,
+          "double_cost_return_pct": -0.46444557,
+          "extra_hour_delay_return_pct": 2.51529533,
+          "profit_factor": 1.00193664,
+          "fees": 3.98464743,
+          "slippage_estimate": 1.59385946,
+          "funding_paid": 6.22526578,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -3.46304098,
+            3.61128785
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "mtf_first": {
+          "trades": 200,
+          "wins": 78,
+          "net_pnl": -2.51080934,
+          "return_pct": -0.25108093,
+          "close_mark_drawdown_pct": 1.78386453,
+          "double_cost_return_pct": -2.66064559,
+          "extra_hour_delay_return_pct": -0.5234177,
+          "profit_factor": 0.98077691,
+          "fees": 20.02315148,
+          "slippage_estimate": 8.00926164,
+          "funding_paid": 0.80372851,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -2.16862763,
+            2.10674852
+          ]
+        },
+        "trend_pullback": {
+          "trades": 66,
+          "wins": 21,
+          "net_pnl": -6.36034338,
+          "return_pct": -0.63603434,
+          "close_mark_drawdown_pct": 5.4820219,
+          "double_cost_return_pct": -1.43945041,
+          "extra_hour_delay_return_pct": 1.47619894,
+          "profit_factor": 0.95408634,
+          "fees": 6.60739004,
+          "slippage_estimate": 2.64295629,
+          "funding_paid": 3.9172192,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -6.69873096,
+            5.67864827
+          ]
+        },
+        "rolling_original": {
+          "trades": 47,
+          "wins": 16,
+          "net_pnl": -8.47862925,
+          "return_pct": -0.84786292,
+          "close_mark_drawdown_pct": 1.77783213,
+          "double_cost_return_pct": -1.83142204,
+          "extra_hour_delay_return_pct": -1.06015041,
+          "profit_factor": 0.74699735,
+          "fees": 4.68302017,
+          "slippage_estimate": 1.87320799,
+          "funding_paid": 0.04530936,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -1.56844463,
+            0.0
+          ]
+        },
+        "breakout_20d": {
+          "trades": 29,
+          "wins": 9,
+          "net_pnl": -15.45117947,
+          "return_pct": -1.54511795,
+          "close_mark_drawdown_pct": 3.19450476,
+          "double_cost_return_pct": -1.89864151,
+          "extra_hour_delay_return_pct": 0.26107928,
+          "profit_factor": 0.81057939,
+          "fees": 2.8956571,
+          "slippage_estimate": 1.15826252,
+          "funding_paid": 3.39898842,
+          "positive_months": 6,
+          "resampled_5th_95th_pct": [
+            -5.24046073,
+            2.17814013
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 81,
+          "wins": 21,
+          "net_pnl": -30.98025072,
+          "return_pct": -3.09802507,
+          "close_mark_drawdown_pct": 3.20501016,
+          "double_cost_return_pct": -4.03743683,
+          "extra_hour_delay_return_pct": -3.81843623,
+          "profit_factor": 0.53224927,
+          "fees": 7.98093826,
+          "slippage_estimate": 3.1923745,
+          "funding_paid": -0.17510055,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -3.74036859,
+            -2.44203296
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 523,
+          "wins": 188,
+          "net_pnl": -47.66739702,
+          "return_pct": -4.7667397,
+          "close_mark_drawdown_pct": 5.06226737,
+          "double_cost_return_pct": -11.82240951,
+          "extra_hour_delay_return_pct": -3.92552617,
+          "profit_factor": 0.86685308,
+          "fees": 51.33423611,
+          "slippage_estimate": 20.53369551,
+          "funding_paid": 2.3512615,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -8.60991394,
+            -1.12637881
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 597,
+          "wins": 214,
+          "net_pnl": -54.82780345,
+          "return_pct": -5.48278035,
+          "close_mark_drawdown_pct": 5.82518734,
+          "double_cost_return_pct": -13.19790716,
+          "extra_hour_delay_return_pct": -5.66970376,
+          "profit_factor": 0.86641216,
+          "fees": 58.63905063,
+          "slippage_estimate": 23.45562143,
+          "funding_paid": 2.11486734,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -8.85676167,
+            -2.60700365
+          ]
+        },
+        "ema_macd": {
+          "trades": 875,
+          "wins": 314,
+          "net_pnl": -78.60579744,
+          "return_pct": -7.86057974,
+          "close_mark_drawdown_pct": 8.48979969,
+          "double_cost_return_pct": -19.01009509,
+          "extra_hour_delay_return_pct": -8.10403929,
+          "profit_factor": 0.86625986,
+          "fees": 83.86481243,
+          "slippage_estimate": 33.54592659,
+          "funding_paid": 1.66155249,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -12.08581864,
+            -3.2211441
+          ]
+        },
+        "ema_baseline": {
+          "trades": 1169,
+          "wins": 420,
+          "net_pnl": -103.72838395,
+          "return_pct": -10.37283839,
+          "close_mark_drawdown_pct": 11.82791559,
+          "double_cost_return_pct": -23.62484266,
+          "extra_hour_delay_return_pct": -13.98251202,
+          "profit_factor": 0.86632839,
+          "fees": 110.7134548,
+          "slippage_estimate": 44.28538408,
+          "funding_paid": 2.77930235,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -14.82276985,
+            -6.00316022
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2024-01": 0.06862664,
+        "2024-02": 1.1661489,
+        "2024-03": 0.0,
+        "2024-04": 0.36527848,
+        "2024-05": 0.43311959,
+        "2024-06": 1.21090123,
+        "2024-07": 0.09840811,
+        "2024-08": 0.82447351,
+        "2024-09": 0.62111031,
+        "2024-10": -0.20104286,
+        "2024-11": 0.0,
+        "2024-12": 0.10076942
+      }
+    },
+    "btc_jan25_apr26": {
+      "ranking": {
+        "trend_7d_28d": {
+          "trades": 18,
+          "wins": 8,
+          "net_pnl": 18.14192402,
+          "return_pct": 1.8141924,
+          "close_mark_drawdown_pct": 1.92452806,
+          "double_cost_return_pct": 1.58072201,
+          "extra_hour_delay_return_pct": 1.70703287,
+          "profit_factor": 1.4759657,
+          "fees": 1.81766115,
+          "slippage_estimate": 0.72706529,
+          "funding_paid": 0.2009258,
+          "positive_months": 6,
+          "resampled_5th_95th_pct": [
+            -1.66964259,
+            5.67227025
+          ]
+        },
+        "aligned_swing": {
+          "trades": 77,
+          "wins": 26,
+          "net_pnl": 14.93517112,
+          "return_pct": 1.49351711,
+          "close_mark_drawdown_pct": 2.99014765,
+          "double_cost_return_pct": 0.52950219,
+          "extra_hour_delay_return_pct": 1.45375155,
+          "profit_factor": 1.09950742,
+          "fees": 7.75402486,
+          "slippage_estimate": 3.10161098,
+          "funding_paid": 0.15220593,
+          "positive_months": 10,
+          "resampled_5th_95th_pct": [
+            -2.54036036,
+            5.64524473
+          ]
+        },
+        "breakout_20d": {
+          "trades": 29,
+          "wins": 9,
+          "net_pnl": 5.12608994,
+          "return_pct": 0.51260899,
+          "close_mark_drawdown_pct": 2.93072302,
+          "double_cost_return_pct": 0.15470109,
+          "extra_hour_delay_return_pct": 1.17828372,
+          "profit_factor": 1.06377152,
+          "fees": 2.8961192,
+          "slippage_estimate": 1.15844805,
+          "funding_paid": 0.14208256,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -3.54948639,
+            4.40737043
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "rolling_original": {
+          "trades": 35,
+          "wins": 9,
+          "net_pnl": -13.69799013,
+          "return_pct": -1.36979901,
+          "close_mark_drawdown_pct": 2.22010912,
+          "double_cost_return_pct": -1.66361511,
+          "extra_hour_delay_return_pct": -1.37900005,
+          "profit_factor": 0.52902862,
+          "fees": 3.49969771,
+          "slippage_estimate": 1.39987873,
+          "funding_paid": 0.00521552,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -4.05336358,
+            0.0
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 7,
+          "wins": 1,
+          "net_pnl": -13.95041805,
+          "return_pct": -1.39504181,
+          "close_mark_drawdown_pct": 1.93739429,
+          "double_cost_return_pct": -1.48332427,
+          "extra_hour_delay_return_pct": -1.39749516,
+          "profit_factor": 0.00794698,
+          "fees": 0.69782905,
+          "slippage_estimate": 0.2791311,
+          "funding_paid": -0.09968943,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -3.54889443,
+            0.0
+          ]
+        },
+        "mtf_swing": {
+          "trades": 110,
+          "wins": 36,
+          "net_pnl": -18.77442986,
+          "return_pct": -1.87744299,
+          "close_mark_drawdown_pct": 3.89124306,
+          "double_cost_return_pct": -3.08644478,
+          "extra_hour_delay_return_pct": -2.37014654,
+          "profit_factor": 0.91168969,
+          "fees": 10.7833517,
+          "slippage_estimate": 4.31334055,
+          "funding_paid": 0.49537388,
+          "positive_months": 10,
+          "resampled_5th_95th_pct": [
+            -6.93239381,
+            3.30036169
+          ]
+        },
+        "weekly_trend": {
+          "trades": 50,
+          "wins": 16,
+          "net_pnl": -20.27540411,
+          "return_pct": -2.02754041,
+          "close_mark_drawdown_pct": 4.57640614,
+          "double_cost_return_pct": -2.63063382,
+          "extra_hour_delay_return_pct": -1.50388633,
+          "profit_factor": 0.85107656,
+          "fees": 4.96778263,
+          "slippage_estimate": 1.98711255,
+          "funding_paid": 0.70330517,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -5.85622999,
+            1.86866223
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -24.44027913,
+          "return_pct": -2.44402791,
+          "close_mark_drawdown_pct": 6.68902167,
+          "double_cost_return_pct": -2.45501126,
+          "extra_hour_delay_return_pct": -2.50927136,
+          "profit_factor": 0.0,
+          "fees": 0.09072207,
+          "slippage_estimate": 0.03628809,
+          "funding_paid": 5.89364591,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -9.23112025,
+            4.50456314
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 101,
+          "wins": 29,
+          "net_pnl": -32.77011766,
+          "return_pct": -3.27701177,
+          "close_mark_drawdown_pct": 4.11325778,
+          "double_cost_return_pct": -4.53399596,
+          "extra_hour_delay_return_pct": -1.19253241,
+          "profit_factor": 0.57542289,
+          "fees": 9.85349315,
+          "slippage_estimate": 3.94139649,
+          "funding_paid": -0.14065332,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -4.49497178,
+            -1.84880969
+          ]
+        },
+        "trend_pullback": {
+          "trades": 76,
+          "wins": 22,
+          "net_pnl": -36.94045538,
+          "return_pct": -3.69404554,
+          "close_mark_drawdown_pct": 5.47282367,
+          "double_cost_return_pct": -3.76981414,
+          "extra_hour_delay_return_pct": -3.54003393,
+          "profit_factor": 0.75060756,
+          "fees": 7.45994911,
+          "slippage_estimate": 2.98397859,
+          "funding_paid": 0.19205092,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -9.07326191,
+            1.59316574
+          ]
+        },
+        "mtf_first": {
+          "trades": 270,
+          "wins": 91,
+          "net_pnl": -51.90579161,
+          "return_pct": -5.19057916,
+          "close_mark_drawdown_pct": 5.57420878,
+          "double_cost_return_pct": -8.83443438,
+          "extra_hour_delay_return_pct": -4.50334935,
+          "profit_factor": 0.71836534,
+          "fees": 26.49324782,
+          "slippage_estimate": 10.59729854,
+          "funding_paid": 0.0876005,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -7.13067005,
+            -3.21236684
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 587,
+          "wins": 194,
+          "net_pnl": -88.26645256,
+          "return_pct": -8.82664526,
+          "close_mark_drawdown_pct": 9.15375401,
+          "double_cost_return_pct": -15.99076465,
+          "extra_hour_delay_return_pct": -8.43918824,
+          "profit_factor": 0.77663529,
+          "fees": 55.87167839,
+          "slippage_estimate": 22.34867097,
+          "funding_paid": 0.33671359,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -12.50608081,
+            -5.33744502
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 686,
+          "wins": 228,
+          "net_pnl": -110.26390126,
+          "return_pct": -11.02639013,
+          "close_mark_drawdown_pct": 11.57031692,
+          "double_cost_return_pct": -19.10949816,
+          "extra_hour_delay_return_pct": -10.58108545,
+          "profit_factor": 0.75923346,
+          "fees": 65.13039873,
+          "slippage_estimate": 26.05215874,
+          "funding_paid": 0.17285646,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -15.07491051,
+            -6.91792077
+          ]
+        },
+        "ema_macd": {
+          "trades": 1017,
+          "wins": 344,
+          "net_pnl": -153.80048103,
+          "return_pct": -15.3800481,
+          "close_mark_drawdown_pct": 15.75540113,
+          "double_cost_return_pct": -27.05623718,
+          "extra_hour_delay_return_pct": -11.43762387,
+          "profit_factor": 0.76474788,
+          "fees": 93.51749768,
+          "slippage_estimate": 37.40699817,
+          "funding_paid": 0.2837341,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -19.19341355,
+            -11.14297097
+          ]
+        },
+        "ema_baseline": {
+          "trades": 1299,
+          "wins": 445,
+          "net_pnl": -176.02714936,
+          "return_pct": -17.60271494,
+          "close_mark_drawdown_pct": 18.47800618,
+          "double_cost_return_pct": -31.29510777,
+          "extra_hour_delay_return_pct": -15.11964911,
+          "profit_factor": 0.78588876,
+          "fees": 118.1488084,
+          "slippage_estimate": 47.25952295,
+          "funding_paid": 0.43206437,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -22.93277008,
+            -12.4539948
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2025-01": -0.26147234,
+        "2025-02": 0.45008858,
+        "2025-03": 0.0,
+        "2025-04": 1.18348498,
+        "2025-05": 0.0,
+        "2025-06": -0.47388772,
+        "2025-07": 0.35930563,
+        "2025-08": 0.08511794,
+        "2025-09": -0.63788912,
+        "2025-10": -0.47692575,
+        "2025-11": 0.0,
+        "2025-12": 0.0,
+        "2026-01": 1.63616416,
+        "2026-02": 0.0,
+        "2026-03": -1.22762081,
+        "2026-04": 1.20287362
+      },
+      "preselected_audit": {
+        "ending_balance": 1018.14192402,
+        "largest_net_trade": 12.10139612,
+        "sum_excluding_best": 6.0405279,
+        "sum_excluding_best_two": -6.04558128,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 18,
+            "return_pct": -0.0526252,
+            "close_mark_drawdown_pct": 2.48987095
+          },
+          "8d_28d": {
+            "trades": 19,
+            "return_pct": 0.09368611,
+            "close_mark_drawdown_pct": 2.75642885
+          },
+          "7d_24d": {
+            "trades": 20,
+            "return_pct": -1.01241718,
+            "close_mark_drawdown_pct": 2.52949867
+          },
+          "7d_32d": {
+            "trades": 17,
+            "return_pct": 0.68351924,
+            "close_mark_drawdown_pct": 2.37200144
+          }
+        }
+      }
+    },
+    "btc_may26_nov26": {
+      "ranking": {
+        "breakout_20d": {
+          "trades": 13,
+          "wins": 7,
+          "net_pnl": 37.10645789,
+          "return_pct": 3.71064579,
+          "close_mark_drawdown_pct": 1.67224261,
+          "double_cost_return_pct": 3.53526931,
+          "extra_hour_delay_return_pct": 2.30768562,
+          "profit_factor": 2.69843438,
+          "fees": 1.32011859,
+          "slippage_estimate": 0.52804899,
+          "funding_paid": -0.00910469,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            1.77934597,
+            5.64756725
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 7,
+          "wins": 5,
+          "net_pnl": 23.86234954,
+          "return_pct": 2.38623495,
+          "close_mark_drawdown_pct": 0.94301704,
+          "double_cost_return_pct": 2.29389829,
+          "extra_hour_delay_return_pct": 2.41246189,
+          "profit_factor": 3.86250069,
+          "fees": 0.70655726,
+          "slippage_estimate": 0.28262387,
+          "funding_paid": -0.61806049,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            0.55396807,
+            3.97736159
+          ]
+        },
+        "weekly_trend": {
+          "trades": 19,
+          "wins": 8,
+          "net_pnl": 22.23238238,
+          "return_pct": 2.22323824,
+          "close_mark_drawdown_pct": 1.80683458,
+          "double_cost_return_pct": 1.9758866,
+          "extra_hour_delay_return_pct": 2.30081426,
+          "profit_factor": 1.637501,
+          "fees": 1.88836316,
+          "slippage_estimate": 0.75534624,
+          "funding_paid": -0.53512963,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -0.98968859,
+            6.29144414
+          ]
+        },
+        "trend_pullback": {
+          "trades": 26,
+          "wins": 14,
+          "net_pnl": 15.89217342,
+          "return_pct": 1.58921734,
+          "close_mark_drawdown_pct": 1.7058801,
+          "double_cost_return_pct": 0.91758111,
+          "extra_hour_delay_return_pct": 1.2123947,
+          "profit_factor": 1.4840404,
+          "fees": 2.57869573,
+          "slippage_estimate": 1.03147907,
+          "funding_paid": -0.08290122,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -1.52057661,
+            4.6333078
+          ]
+        },
+        "mtf_swing": {
+          "trades": 39,
+          "wins": 16,
+          "net_pnl": 12.76060563,
+          "return_pct": 1.27606056,
+          "close_mark_drawdown_pct": 1.96124048,
+          "double_cost_return_pct": 0.77722076,
+          "extra_hour_delay_return_pct": 1.6249094,
+          "profit_factor": 1.19072883,
+          "fees": 3.92453521,
+          "slippage_estimate": 1.56981479,
+          "funding_paid": -0.55904792,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -0.94123586,
+            3.76975638
+          ]
+        },
+        "aligned_swing": {
+          "trades": 33,
+          "wins": 12,
+          "net_pnl": 10.58712273,
+          "return_pct": 1.05871227,
+          "close_mark_drawdown_pct": 2.55274437,
+          "double_cost_return_pct": 0.64099587,
+          "extra_hour_delay_return_pct": 1.8684997,
+          "profit_factor": 1.17923755,
+          "fees": 3.3303522,
+          "slippage_estimate": 1.33214148,
+          "funding_paid": -0.3059088,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -2.31389327,
+            4.7184709
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 242,
+          "wins": 95,
+          "net_pnl": -2.26550478,
+          "return_pct": -0.22655048,
+          "close_mark_drawdown_pct": 2.65531695,
+          "double_cost_return_pct": -2.98901477,
+          "extra_hour_delay_return_pct": -0.8825386,
+          "profit_factor": 0.98499929,
+          "fees": 24.30122141,
+          "slippage_estimate": 9.72048982,
+          "funding_paid": -0.33375059,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -2.59806583,
+            2.40572523
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 45,
+          "wins": 17,
+          "net_pnl": -5.9671526,
+          "return_pct": -0.59671526,
+          "close_mark_drawdown_pct": 0.8697213,
+          "double_cost_return_pct": -1.352117,
+          "extra_hour_delay_return_pct": -1.70562031,
+          "profit_factor": 0.79342354,
+          "fees": 4.48051107,
+          "slippage_estimate": 1.79220444,
+          "funding_paid": -0.04562916,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -1.20872527,
+            0.01356356
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 6,
+          "wins": 3,
+          "net_pnl": -7.62731022,
+          "return_pct": -0.76273102,
+          "close_mark_drawdown_pct": 1.23241243,
+          "double_cost_return_pct": -0.84119271,
+          "extra_hour_delay_return_pct": -0.78674365,
+          "profit_factor": 0.34403799,
+          "fees": 0.59505411,
+          "slippage_estimate": 0.23802137,
+          "funding_paid": -0.10393749,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -1.63785348,
+            0.12017735
+          ]
+        },
+        "rolling_original": {
+          "trades": 34,
+          "wins": 10,
+          "net_pnl": -8.93638214,
+          "return_pct": -0.89363821,
+          "close_mark_drawdown_pct": 1.26089756,
+          "double_cost_return_pct": -1.30434742,
+          "extra_hour_delay_return_pct": -1.45471387,
+          "profit_factor": 0.64019107,
+          "fees": 3.38745579,
+          "slippage_estimate": 1.35498215,
+          "funding_paid": 0.04880255,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -1.77929054,
+            0.0
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 273,
+          "wins": 103,
+          "net_pnl": -15.77491122,
+          "return_pct": -1.57749112,
+          "close_mark_drawdown_pct": 3.39221917,
+          "double_cost_return_pct": -4.64513173,
+          "extra_hour_delay_return_pct": -1.43071363,
+          "profit_factor": 0.90846486,
+          "fees": 27.24314419,
+          "slippage_estimate": 10.89725856,
+          "funding_paid": -0.32548496,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -3.79545648,
+            0.69160873
+          ]
+        },
+        "mtf_first": {
+          "trades": 115,
+          "wins": 42,
+          "net_pnl": -18.27700517,
+          "return_pct": -1.82770052,
+          "close_mark_drawdown_pct": 2.37514304,
+          "double_cost_return_pct": -3.36730857,
+          "extra_hour_delay_return_pct": -1.49363804,
+          "profit_factor": 0.74288668,
+          "fees": 11.42374092,
+          "slippage_estimate": 4.56949627,
+          "funding_paid": -0.11586035,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -3.25751296,
+            -0.18528422
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -24.83018111,
+          "return_pct": -2.48301811,
+          "close_mark_drawdown_pct": 4.13520263,
+          "double_cost_return_pct": -2.49373119,
+          "extra_hour_delay_return_pct": -2.49380934,
+          "profit_factor": 0.0,
+          "fees": 0.08898477,
+          "slippage_estimate": 0.03559303,
+          "funding_paid": 2.81068705,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -8.72244672,
+            4.3625311
+          ]
+        },
+        "ema_macd": {
+          "trades": 397,
+          "wins": 144,
+          "net_pnl": -37.55034052,
+          "return_pct": -3.75503405,
+          "close_mark_drawdown_pct": 5.6924304,
+          "double_cost_return_pct": -8.14412738,
+          "extra_hour_delay_return_pct": -3.22681206,
+          "profit_factor": 0.85335886,
+          "fees": 39.49535059,
+          "slippage_estimate": 15.79814094,
+          "funding_paid": -0.00902581,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -7.38048629,
+            -0.53236137
+          ]
+        },
+        "ema_baseline": {
+          "trades": 481,
+          "wins": 181,
+          "net_pnl": -48.63125527,
+          "return_pct": -4.86312553,
+          "close_mark_drawdown_pct": 7.90805427,
+          "double_cost_return_pct": -10.09109602,
+          "extra_hour_delay_return_pct": -6.68870186,
+          "profit_factor": 0.84134061,
+          "fees": 47.468295,
+          "slippage_estimate": 18.98731871,
+          "funding_paid": -0.15280278,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -9.11009879,
+            -0.09382539
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2026-05": 0.4962039,
+        "2026-06": 0.70985512,
+        "2026-07": 0.06007063,
+        "2026-08": 1.18977266,
+        "2026-09": 0.0,
+        "2026-10": -0.31771115,
+        "2026-11": 0.23156646
+      },
+      "preselected_audit": {
+        "ending_balance": 1023.86234954,
+        "largest_net_trade": 12.09581357,
+        "sum_excluding_best": 11.76653597,
+        "sum_excluding_best_two": -0.21500576,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 8,
+            "return_pct": 1.45663224,
+            "close_mark_drawdown_pct": 1.25092861
+          },
+          "8d_28d": {
+            "trades": 6,
+            "return_pct": 2.75089605,
+            "close_mark_drawdown_pct": 0.71919441
+          },
+          "7d_24d": {
+            "trades": 5,
+            "return_pct": 2.80282995,
+            "close_mark_drawdown_pct": 0.78150181
+          },
+          "7d_32d": {
+            "trades": 6,
+            "return_pct": 2.04688034,
+            "close_mark_drawdown_pct": 1.24566873
+          }
+        }
+      }
+    },
+    "btc_jan25_nov26": {
+      "ranking": {
+        "trend_7d_28d": {
+          "trades": 25,
+          "wins": 13,
+          "net_pnl": 42.43718249,
+          "return_pct": 4.24371825,
+          "close_mark_drawdown_pct": 1.92452806,
+          "double_cost_return_pct": 3.91088046,
+          "extra_hour_delay_return_pct": 4.16067627,
+          "profit_factor": 1.9106016,
+          "fees": 2.53703671,
+          "slippage_estimate": 1.01481651,
+          "funding_paid": -0.4283475,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -0.06534798,
+            8.75685268
+          ]
+        },
+        "breakout_20d": {
+          "trades": 42,
+          "wins": 16,
+          "net_pnl": 42.42275887,
+          "return_pct": 4.24227589,
+          "close_mark_drawdown_pct": 2.93072302,
+          "double_cost_return_pct": 3.6954395,
+          "extra_hour_delay_return_pct": 3.51316042,
+          "profit_factor": 1.41452132,
+          "fees": 4.22300484,
+          "slippage_estimate": 1.68920387,
+          "funding_paid": 0.1329312,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -0.75381956,
+            8.91706475
+          ]
+        },
+        "aligned_swing": {
+          "trades": 110,
+          "wins": 38,
+          "net_pnl": 25.68041434,
+          "return_pct": 2.56804143,
+          "close_mark_drawdown_pct": 2.99014765,
+          "double_cost_return_pct": 1.17389215,
+          "extra_hour_delay_return_pct": 3.34941459,
+          "profit_factor": 1.12226396,
+          "fees": 11.13411644,
+          "slippage_estimate": 4.45364822,
+          "funding_paid": -0.15827167,
+          "positive_months": 14,
+          "resampled_5th_95th_pct": [
+            -2.33923695,
+            7.8863898
+          ]
+        },
+        "weekly_trend": {
+          "trades": 69,
+          "wins": 24,
+          "net_pnl": 1.50620774,
+          "return_pct": 0.15062077,
+          "close_mark_drawdown_pct": 4.6018972,
+          "double_cost_return_pct": -0.70672556,
+          "extra_hour_delay_return_pct": 0.7623263,
+          "profit_factor": 1.00884373,
+          "fees": 6.81785846,
+          "slippage_estimate": 2.72714383,
+          "funding_paid": 0.17902551,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -4.55708024,
+            5.23401262
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 15,
+          "wins": 4,
+          "net_pnl": -3.66552933,
+          "return_pct": -0.36655293,
+          "close_mark_drawdown_pct": 2.82269497,
+          "double_cost_return_pct": -0.56202403,
+          "extra_hour_delay_return_pct": -0.91167578,
+          "profit_factor": 0.86824181,
+          "fees": 1.49193519,
+          "slippage_estimate": 0.596774,
+          "funding_paid": -0.23212815,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -3.65555204,
+            3.4873129
+          ]
+        },
+        "mtf_swing": {
+          "trades": 149,
+          "wins": 52,
+          "net_pnl": -8.52659443,
+          "return_pct": -0.85265944,
+          "close_mark_drawdown_pct": 3.89124306,
+          "double_cost_return_pct": -2.55473027,
+          "extra_hour_delay_return_pct": -1.05847509,
+          "profit_factor": 0.96958468,
+          "fees": 14.62651612,
+          "slippage_estimate": 5.85060693,
+          "funding_paid": -0.04641189,
+          "positive_months": 13,
+          "resampled_5th_95th_pct": [
+            -7.06800947,
+            5.15688509
+          ]
+        },
+        "trend_pullback": {
+          "trades": 102,
+          "wins": 37,
+          "net_pnl": -17.05521174,
+          "return_pct": -1.70552117,
+          "close_mark_drawdown_pct": 5.47282367,
+          "double_cost_return_pct": -2.43276875,
+          "extra_hour_delay_return_pct": -1.8718464,
+          "profit_factor": 0.904719,
+          "fees": 9.9572609,
+          "slippage_estimate": 3.98290424,
+          "funding_paid": 0.09761502,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -7.92560534,
+            4.29023708
+          ]
+        },
+        "rolling_original": {
+          "trades": 71,
+          "wins": 18,
+          "net_pnl": -26.31958448,
+          "return_pct": -2.63195845,
+          "close_mark_drawdown_pct": 3.43415531,
+          "double_cost_return_pct": -3.34929839,
+          "extra_hour_delay_return_pct": -2.7182543,
+          "profit_factor": 0.53050629,
+          "fees": 7.02914887,
+          "slippage_estimate": 2.81165889,
+          "funding_paid": 0.0730697,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -5.28118175,
+            -0.4577495
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 146,
+          "wins": 46,
+          "net_pnl": -38.54172597,
+          "return_pct": -3.8541726,
+          "close_mark_drawdown_pct": 4.11325778,
+          "double_cost_return_pct": -5.82480803,
+          "extra_hour_delay_return_pct": -2.87781264,
+          "profit_factor": 0.63336296,
+          "fees": 14.18717734,
+          "slippage_estimate": 5.67487018,
+          "funding_paid": -0.18478721,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -5.71416817,
+            -1.74000705
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -44.57646452,
+          "return_pct": -4.45764645,
+          "close_mark_drawdown_pct": 7.61205353,
+          "double_cost_return_pct": -4.4659729,
+          "extra_hour_delay_return_pct": -4.50550293,
+          "profit_factor": 0.0,
+          "fees": 0.08179429,
+          "slippage_estimate": 0.03271626,
+          "funding_paid": 8.18319917,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -12.06142074,
+            4.12787052
+          ]
+        },
+        "mtf_first": {
+          "trades": 385,
+          "wins": 133,
+          "net_pnl": -69.23411435,
+          "return_pct": -6.92341144,
+          "close_mark_drawdown_pct": 7.52227845,
+          "double_cost_return_pct": -11.90426029,
+          "extra_hour_delay_return_pct": -5.92972365,
+          "profit_factor": 0.72493128,
+          "fees": 37.32403042,
+          "slippage_estimate": 14.92961149,
+          "funding_paid": -0.02224604,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -9.25819902,
+            -4.54251714
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 829,
+          "wins": 289,
+          "net_pnl": -90.33198927,
+          "return_pct": -9.03319893,
+          "close_mark_drawdown_pct": 9.49726545,
+          "double_cost_return_pct": -18.50181311,
+          "extra_hour_delay_return_pct": -9.24724775,
+          "profit_factor": 0.83047814,
+          "fees": 78.02791719,
+          "slippage_estimate": 31.21116763,
+          "funding_paid": 0.03242198,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -13.82297674,
+            -3.96959844
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 959,
+          "wins": 331,
+          "net_pnl": -124.29940923,
+          "return_pct": -12.42994092,
+          "close_mark_drawdown_pct": 12.97110303,
+          "double_cost_return_pct": -22.86696853,
+          "extra_hour_delay_return_pct": -11.86041406,
+          "profit_factor": 0.79666543,
+          "fees": 89.36960755,
+          "slippage_estimate": 35.74784305,
+          "funding_paid": -0.11673926,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -17.66897911,
+            -7.26300168
+          ]
+        },
+        "ema_macd": {
+          "trades": 1413,
+          "wins": 488,
+          "net_pnl": -185.56123474,
+          "return_pct": -18.55612347,
+          "close_mark_drawdown_pct": 18.91884429,
+          "double_cost_return_pct": -32.98631746,
+          "extra_hour_delay_return_pct": -14.28262659,
+          "profit_factor": 0.78682071,
+          "fees": 126.85441665,
+          "slippage_estimate": 50.74176635,
+          "funding_paid": 0.27292269,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -24.4925875,
+            -12.05258416
+          ]
+        },
+        "ema_baseline": {
+          "trades": 1780,
+          "wins": 626,
+          "net_pnl": -216.21385767,
+          "return_pct": -21.62138577,
+          "close_mark_drawdown_pct": 22.99666782,
+          "double_cost_return_pct": -38.23732012,
+          "extra_hour_delay_return_pct": -20.80875008,
+          "profit_factor": 0.7988283,
+          "fees": 157.25567256,
+          "slippage_estimate": 62.90226919,
+          "funding_paid": 0.30927066,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -26.4415269,
+            -16.44039519
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2025-01": -0.26147234,
+        "2025-02": 0.45008858,
+        "2025-03": 0.0,
+        "2025-04": 1.18348498,
+        "2025-05": 0.0,
+        "2025-06": -0.47388772,
+        "2025-07": 0.35930563,
+        "2025-08": 0.08511794,
+        "2025-09": -0.63788912,
+        "2025-10": -0.47692575,
+        "2025-11": 0.0,
+        "2025-12": 0.0,
+        "2026-01": 1.63616416,
+        "2026-02": 0.0,
+        "2026-03": -1.22762081,
+        "2026-04": 1.20287362,
+        "2026-05": 0.4962039,
+        "2026-06": 0.70985512,
+        "2026-07": 0.06007063,
+        "2026-08": 1.18977266,
+        "2026-09": 0.0,
+        "2026-10": -0.31771115,
+        "2026-11": 0.23156646
+      },
+      "preselected_audit": {
+        "ending_balance": 1042.43718249,
+        "largest_net_trade": 12.3152549,
+        "sum_excluding_best": 30.12192759,
+        "sum_excluding_best_two": 17.92301764,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 26,
+            "return_pct": 1.40324048,
+            "close_mark_drawdown_pct": 2.48987095
+          },
+          "8d_28d": {
+            "trades": 25,
+            "return_pct": 2.84715937,
+            "close_mark_drawdown_pct": 2.75642885
+          },
+          "7d_24d": {
+            "trades": 25,
+            "return_pct": 1.76203644,
+            "close_mark_drawdown_pct": 2.52949867
+          },
+          "7d_32d": {
+            "trades": 23,
+            "return_pct": 2.7443904,
+            "close_mark_drawdown_pct": 2.37200144
+          }
+        },
+        "trades": [
+          {
+            "entry_index": 26412,
+            "exit_index": 26489,
+            "side": 1,
+            "entry_price": 97629.0219,
+            "exit_price": 93705.1162518,
+            "net_pnl": -4.21167381,
+            "fees": 0.09794143,
+            "funding_paid": 0.09654098,
+            "entry_hour_utc": "2025-01-05 12:00",
+            "exit_hour_utc": "2025-01-08 17:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 26514,
+            "exit_index": 26625,
+            "side": -1,
+            "entry_price": 92638.06868,
+            "exit_price": 96362.86014549,
+            "net_pnl": -4.03115995,
+            "fees": 0.10153,
+            "funding_paid": -0.07223482,
+            "entry_hour_utc": "2025-01-09 18:00",
+            "exit_hour_utc": "2025-01-14 09:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 26675,
+            "exit_index": 27010,
+            "side": 1,
+            "entry_price": 99184.93302,
+            "exit_price": 105277.64026,
+            "net_pnl": 5.62811033,
+            "fees": 0.1021707,
+            "funding_paid": 0.35881552,
+            "entry_hour_utc": "2025-01-16 11:00",
+            "exit_hour_utc": "2025-01-30 10:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 27115,
+            "exit_index": 27450,
+            "side": -1,
+            "entry_price": 99752.94542,
+            "exit_price": 95319.16002,
+            "net_pnl": 4.48911722,
+            "fees": 0.09747322,
+            "funding_paid": -0.15566134,
+            "entry_hour_utc": "2025-02-03 19:00",
+            "exit_hour_utc": "2025-02-17 18:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 28862,
+            "exit_index": 29005,
+            "side": 1,
+            "entry_price": 84453.68736,
+            "exit_price": 94569.21221723,
+            "net_pnl": 11.85703301,
+            "fees": 0.1061344,
+            "funding_paid": 0.03088631,
+            "entry_hour_utc": "2025-04-17 14:00",
+            "exit_hour_utc": "2025-04-23 13:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 30410,
+            "exit_index": 30517,
+            "side": -1,
+            "entry_price": 103444.00706,
+            "exit_price": 107603.28369587,
+            "net_pnl": -4.14733763,
+            "fees": 0.10335947,
+            "funding_paid": -0.02999618,
+            "entry_hour_utc": "2025-06-21 02:00",
+            "exit_hour_utc": "2025-06-25 13:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 30534,
+            "exit_index": 30869,
+            "side": 1,
+            "entry_price": 107609.71764,
+            "exit_price": 111036.18832,
+            "net_pnl": 2.96852213,
+            "fees": 0.10251449,
+            "funding_paid": 0.14203889,
+            "entry_hour_utc": "2025-06-26 06:00",
+            "exit_hour_utc": "2025-07-10 05:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 31496,
+            "exit_index": 31611,
+            "side": -1,
+            "entry_price": 113901.91506,
+            "exit_price": 118481.68326073,
+            "net_pnl": -4.07871594,
+            "fees": 0.10323928,
+            "funding_paid": -0.09376026,
+            "entry_hour_utc": "2025-08-05 08:00",
+            "exit_hour_utc": "2025-08-10 03:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 31854,
+            "exit_index": 32189,
+            "side": -1,
+            "entry_price": 113649.06564,
+            "exit_price": 110669.72952,
+            "net_pnl": 2.81699783,
+            "fees": 0.09947578,
+            "funding_paid": -0.27405755,
+            "entry_hour_utc": "2025-08-20 06:00",
+            "exit_hour_utc": "2025-09-03 05:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 32412,
+            "exit_index": 32729,
+            "side": 1,
+            "entry_price": 114885.9726,
+            "exit_price": 110268.47558926,
+            "net_pnl": -4.34087856,
+            "fees": 0.09904728,
+            "funding_paid": 0.1792822,
+            "entry_hour_utc": "2025-09-12 12:00",
+            "exit_hour_utc": "2025-09-25 17:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 32882,
+            "exit_index": 33092,
+            "side": 1,
+            "entry_price": 118601.2155,
+            "exit_price": 113834.39544662,
+            "net_pnl": -4.33617496,
+            "fees": 0.09862212,
+            "funding_paid": 0.19244189,
+            "entry_hour_utc": "2025-10-02 02:00",
+            "exit_hour_utc": "2025-10-10 20:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 33172,
+            "exit_index": 33507,
+            "side": -1,
+            "entry_price": 113418.21182,
+            "exit_price": 113886.67278,
+            "net_pnl": -0.46622894,
+            "fees": 0.10041823,
+            "funding_paid": -0.04810052,
+            "entry_hour_utc": "2025-10-14 04:00",
+            "exit_hour_utc": "2025-10-28 03:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 35155,
+            "exit_index": 35490,
+            "side": 1,
+            "entry_price": 91186.2336,
+            "exit_price": 95377.12076,
+            "net_pnl": 4.31067089,
+            "fees": 0.10246645,
+            "funding_paid": 0.190396,
+            "entry_hour_utc": "2026-01-04 19:00",
+            "exit_hour_utc": "2026-01-18 18:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 35593,
+            "exit_index": 35801,
+            "side": -1,
+            "entry_price": 89466.70308,
+            "exit_price": 78746.44485014,
+            "net_pnl": 12.08610918,
+            "fees": 0.09456865,
+            "funding_paid": -0.12691899,
+            "entry_hour_utc": "2026-01-23 01:00",
+            "exit_hour_utc": "2026-01-31 17:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 36791,
+            "exit_index": 37005,
+            "side": 1,
+            "entry_price": 70799.85714,
+            "exit_price": 67954.26928183,
+            "net_pnl": -4.16202795,
+            "fees": 0.09975769,
+            "funding_paid": -0.02941751,
+            "entry_hour_utc": "2026-03-13 23:00",
+            "exit_hour_utc": "2026-03-22 21:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 37008,
+            "exit_index": 37019,
+            "side": -1,
+            "entry_price": 67817.13386,
+            "exit_price": 70543.92517824,
+            "net_pnl": -4.18293979,
+            "fees": 0.10342584,
+            "funding_paid": 0.00292365,
+            "entry_hour_utc": "2026-03-23 00:00",
+            "exit_hour_utc": "2026-03-23 11:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 37078,
+            "exit_index": 37098,
+            "side": 1,
+            "entry_price": 71014.2,
+            "exit_price": 68159.9972736,
+            "net_pnl": -4.15889514,
+            "fees": 0.09894038,
+            "funding_paid": 0.00179033,
+            "entry_hour_utc": "2026-03-25 22:00",
+            "exit_hour_utc": "2026-03-26 18:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 37418,
+            "exit_index": 37744,
+            "side": 1,
+            "entry_price": 70914.07998,
+            "exit_price": 79407.88482368,
+            "net_pnl": 12.10139612,
+            "fees": 0.10657574,
+            "funding_paid": -0.1640428,
+            "entry_hour_utc": "2026-04-09 02:00",
+            "exit_hour_utc": "2026-04-22 16:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 38422,
+            "exit_index": 38726,
+            "side": -1,
+            "entry_price": 77449.0071,
+            "exit_price": 68168.75727325,
+            "net_pnl": 12.3152549,
+            "fees": 0.09566647,
+            "funding_paid": -0.21723442,
+            "entry_hour_utc": "2026-05-20 22:00",
+            "exit_hour_utc": "2026-06-02 14:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 39690,
+            "exit_index": 40025,
+            "side": 1,
+            "entry_price": 64063.01004,
+            "exit_price": 64650.26736,
+            "net_pnl": 0.61900214,
+            "fees": 0.10346629,
+            "funding_paid": 0.22166626,
+            "entry_hour_utc": "2026-07-12 18:00",
+            "exit_hour_utc": "2026-07-26 17:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 40157,
+            "exit_index": 40492,
+            "side": -1,
+            "entry_price": 63061.3852,
+            "exit_price": 63105.1185,
+            "net_pnl": 0.06855258,
+            "fees": 0.10309182,
+            "funding_paid": -0.24311418,
+            "entry_hour_utc": "2026-08-01 05:00",
+            "exit_hour_utc": "2026-08-15 04:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 40601,
+            "exit_index": 40639,
+            "side": 1,
+            "entry_price": 68444.38614,
+            "exit_price": 76642.3809343,
+            "net_pnl": 12.19890995,
+            "fees": 0.10923518,
+            "funding_paid": 0.0363218,
+            "entry_hour_utc": "2026-08-19 17:00",
+            "exit_hour_utc": "2026-08-21 07:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 42013,
+            "exit_index": 42111,
+            "side": -1,
+            "entry_price": 81469.2029,
+            "exit_price": 84744.9166102,
+            "net_pnl": -4.21087729,
+            "fees": 0.10637871,
+            "funding_paid": -0.08848106,
+            "entry_hour_utc": "2026-10-17 13:00",
+            "exit_hour_utc": "2026-10-21 15:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 42112,
+            "exit_index": 42136,
+            "side": 1,
+            "entry_price": 84515.8998,
+            "exit_price": 81119.03675524,
+            "net_pnl": -4.27654721,
+            "fees": 0.10177415,
+            "funding_paid": 0.00037784,
+            "entry_hour_utc": "2026-10-21 16:00",
+            "exit_hour_utc": "2026-10-22 16:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 42149,
+            "exit_index": 42484,
+            "side": -1,
+            "entry_price": 81545.48764,
+            "exit_price": 75757.24842,
+            "net_pnl": 7.5809634,
+            "fees": 0.09976295,
+            "funding_paid": -0.33880955,
+            "entry_hour_utc": "2026-10-23 05:00",
+            "exit_hour_utc": "2026-11-06 04:00",
+            "exit_reason": "time"
+          }
+        ]
+      }
+    },
+    "eth_jan25_apr26": {
+      "ranking": {
+        "aligned_swing": {
+          "trades": 93,
+          "wins": 28,
+          "net_pnl": 28.06299679,
+          "return_pct": 2.80629968,
+          "close_mark_drawdown_pct": 3.22104161,
+          "double_cost_return_pct": 1.65330853,
+          "extra_hour_delay_return_pct": 4.57753256,
+          "profit_factor": 1.14040637,
+          "fees": 9.48429742,
+          "slippage_estimate": 3.79372065,
+          "funding_paid": 0.61464745,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -2.63765852,
+            8.28222192
+          ]
+        },
+        "breakout_20d": {
+          "trades": 39,
+          "wins": 13,
+          "net_pnl": 27.27529994,
+          "return_pct": 2.72752999,
+          "close_mark_drawdown_pct": 3.65531578,
+          "double_cost_return_pct": 0.63325176,
+          "extra_hour_delay_return_pct": 4.67497778,
+          "profit_factor": 1.24706496,
+          "fees": 4.02270513,
+          "slippage_estimate": 1.60908339,
+          "funding_paid": 0.61908708,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -3.24217501,
+            9.46670404
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "weekly_trend": {
+          "trades": 60,
+          "wins": 17,
+          "net_pnl": -0.09174859,
+          "return_pct": -0.00917486,
+          "close_mark_drawdown_pct": 4.7738206,
+          "double_cost_return_pct": -0.74190376,
+          "extra_hour_delay_return_pct": 1.96577253,
+          "profit_factor": 0.99946471,
+          "fees": 6.08490729,
+          "slippage_estimate": 2.43396328,
+          "funding_paid": 0.67973732,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -6.01863346,
+            5.77902456
+          ]
+        },
+        "rolling_original": {
+          "trades": 25,
+          "wins": 9,
+          "net_pnl": -1.0452635,
+          "return_pct": -0.10452635,
+          "close_mark_drawdown_pct": 0.58736896,
+          "double_cost_return_pct": -0.40329727,
+          "extra_hour_delay_return_pct": 0.08308981,
+          "profit_factor": 0.94171386,
+          "fees": 2.49960653,
+          "slippage_estimate": 0.99984271,
+          "funding_paid": 0.01880934,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -0.31325139,
+            0.0
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 15,
+          "wins": 5,
+          "net_pnl": -2.79762717,
+          "return_pct": -0.27976272,
+          "close_mark_drawdown_pct": 2.64655143,
+          "double_cost_return_pct": -0.46355983,
+          "extra_hour_delay_return_pct": -0.19546786,
+          "profit_factor": 0.93171651,
+          "fees": 1.4733666,
+          "slippage_estimate": 0.58934661,
+          "funding_paid": 0.00905781,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -4.0617816,
+            4.01474265
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 109,
+          "wins": 36,
+          "net_pnl": -15.90438585,
+          "return_pct": -1.59043858,
+          "close_mark_drawdown_pct": 2.61466844,
+          "double_cost_return_pct": -2.87192478,
+          "extra_hour_delay_return_pct": -3.01172279,
+          "profit_factor": 0.80162264,
+          "fees": 10.80369058,
+          "slippage_estimate": 4.32147619,
+          "funding_paid": -0.33920463,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -3.0897666,
+            0.05949838
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 22,
+          "wins": 5,
+          "net_pnl": -20.79054912,
+          "return_pct": -2.07905491,
+          "close_mark_drawdown_pct": 4.02922063,
+          "double_cost_return_pct": -2.3433702,
+          "extra_hour_delay_return_pct": -1.31500856,
+          "profit_factor": 0.60730441,
+          "fees": 2.16551532,
+          "slippage_estimate": 0.86620543,
+          "funding_paid": 0.33847946,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -5.29767963,
+            0.50560581
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -37.29609116,
+          "return_pct": -3.72960912,
+          "close_mark_drawdown_pct": 9.10455417,
+          "double_cost_return_pct": -3.7387195,
+          "extra_hour_delay_return_pct": -3.77866632,
+          "profit_factor": 0.0,
+          "fees": 0.08375901,
+          "slippage_estimate": 0.03350231,
+          "funding_paid": 4.83030656,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -15.45245904,
+            9.86404674
+          ]
+        },
+        "mtf_first": {
+          "trades": 256,
+          "wins": 83,
+          "net_pnl": -41.51863436,
+          "return_pct": -4.15186344,
+          "close_mark_drawdown_pct": 4.95259569,
+          "double_cost_return_pct": -8.16298537,
+          "extra_hour_delay_return_pct": -2.94241383,
+          "profit_factor": 0.77892076,
+          "fees": 24.95754381,
+          "slippage_estimate": 9.98301727,
+          "funding_paid": 0.34005742,
+          "positive_months": 6,
+          "resampled_5th_95th_pct": [
+            -6.27929554,
+            -1.99978115
+          ]
+        },
+        "trend_pullback": {
+          "trades": 96,
+          "wins": 25,
+          "net_pnl": -42.70352277,
+          "return_pct": -4.27035228,
+          "close_mark_drawdown_pct": 8.35827292,
+          "double_cost_return_pct": -6.79742225,
+          "extra_hour_delay_return_pct": -5.65201683,
+          "profit_factor": 0.8056556,
+          "fees": 9.51753679,
+          "slippage_estimate": 3.80701352,
+          "funding_paid": -0.65694128,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -11.3080295,
+            4.0642687
+          ]
+        },
+        "mtf_swing": {
+          "trades": 145,
+          "wins": 36,
+          "net_pnl": -58.52844629,
+          "return_pct": -5.85284463,
+          "close_mark_drawdown_pct": 8.31748865,
+          "double_cost_return_pct": -7.48616888,
+          "extra_hour_delay_return_pct": -3.82369998,
+          "profit_factor": 0.81846267,
+          "fees": 13.91675562,
+          "slippage_estimate": 5.56670072,
+          "funding_paid": 0.79742919,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -14.5286171,
+            4.70703119
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 1006,
+          "wins": 330,
+          "net_pnl": -133.72923882,
+          "return_pct": -13.37292388,
+          "close_mark_drawdown_pct": 14.09365321,
+          "double_cost_return_pct": -24.23305934,
+          "extra_hour_delay_return_pct": -15.32500653,
+          "profit_factor": 0.8068661,
+          "fees": 92.3909873,
+          "slippage_estimate": 36.95639478,
+          "funding_paid": 0.87126947,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -19.47175116,
+            -7.55515023
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 1156,
+          "wins": 374,
+          "net_pnl": -167.09878436,
+          "return_pct": -16.70987844,
+          "close_mark_drawdown_pct": 17.15898592,
+          "double_cost_return_pct": -29.15275098,
+          "extra_hour_delay_return_pct": -18.29194995,
+          "profit_factor": 0.78878033,
+          "fees": 104.72223753,
+          "slippage_estimate": 41.88889423,
+          "funding_paid": 0.89944532,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -22.39800716,
+            -10.62353923
+          ]
+        },
+        "ema_macd": {
+          "trades": 1743,
+          "wins": 575,
+          "net_pnl": -215.79543374,
+          "return_pct": -21.57954337,
+          "close_mark_drawdown_pct": 22.65224264,
+          "double_cost_return_pct": -38.61463968,
+          "extra_hour_delay_return_pct": -24.15940187,
+          "profit_factor": 0.81057503,
+          "fees": 153.2967078,
+          "slippage_estimate": 61.31868312,
+          "funding_paid": 1.25985063,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -28.09318877,
+            -15.00506155
+          ]
+        },
+        "ema_baseline": {
+          "trades": 2455,
+          "wins": 780,
+          "net_pnl": -354.20523047,
+          "return_pct": -35.42052305,
+          "close_mark_drawdown_pct": 36.39589132,
+          "double_cost_return_pct": -53.81209688,
+          "extra_hour_delay_return_pct": -36.18420427,
+          "profit_factor": 0.76123392,
+          "fees": 195.10498926,
+          "slippage_estimate": 78.04199251,
+          "funding_paid": 1.1983276,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -45.86456016,
+            -24.73781678
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2025-01": -0.81104516,
+        "2025-02": 0.0,
+        "2025-03": 0.0,
+        "2025-04": -0.40917441,
+        "2025-05": 0.0,
+        "2025-06": 1.18892742,
+        "2025-07": -0.4129923,
+        "2025-08": 0.0,
+        "2025-09": 0.13402319,
+        "2025-10": -1.37067303,
+        "2025-11": 0.0,
+        "2025-12": 0.1353425,
+        "2026-01": 1.74899206,
+        "2026-02": 0.0,
+        "2026-03": -0.82789668,
+        "2026-04": 0.38532238
+      },
+      "preselected_audit": {
+        "ending_balance": 997.20237283,
+        "largest_net_trade": 11.83796427,
+        "sum_excluding_best": -14.63559144,
+        "sum_excluding_best_two": -26.38018497,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 15,
+            "return_pct": 1.31025575,
+            "close_mark_drawdown_pct": 2.74899138
+          },
+          "8d_28d": {
+            "trades": 15,
+            "return_pct": 4.75391049,
+            "close_mark_drawdown_pct": 2.6237549
+          },
+          "7d_24d": {
+            "trades": 16,
+            "return_pct": 3.22320395,
+            "close_mark_drawdown_pct": 2.94883662
+          },
+          "7d_32d": {
+            "trades": 13,
+            "return_pct": -0.12903875,
+            "close_mark_drawdown_pct": 2.73849971
+          }
+        }
+      }
+    },
+    "eth_may26_nov26": {
+      "ranking": {
+        "aligned_swing": {
+          "trades": 41,
+          "wins": 19,
+          "net_pnl": 44.28922336,
+          "return_pct": 4.42892234,
+          "close_mark_drawdown_pct": 2.63888458,
+          "double_cost_return_pct": 3.90086638,
+          "extra_hour_delay_return_pct": 3.00984662,
+          "profit_factor": 1.63225097,
+          "fees": 4.13236979,
+          "slippage_estimate": 1.65294992,
+          "funding_paid": -0.02206136,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -1.41649665,
+            10.36458161
+          ]
+        },
+        "breakout_20d": {
+          "trades": 14,
+          "wins": 8,
+          "net_pnl": 41.5346784,
+          "return_pct": 4.15346784,
+          "close_mark_drawdown_pct": 1.98896648,
+          "double_cost_return_pct": 3.97011354,
+          "extra_hour_delay_return_pct": 4.15863909,
+          "profit_factor": 2.64048742,
+          "fees": 1.41995262,
+          "slippage_estimate": 0.5679828,
+          "funding_paid": 0.35104844,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            1.63229017,
+            6.93319834
+          ]
+        },
+        "trend_pullback": {
+          "trades": 30,
+          "wins": 16,
+          "net_pnl": 25.32607326,
+          "return_pct": 2.53260733,
+          "close_mark_drawdown_pct": 1.82427033,
+          "double_cost_return_pct": 1.4878616,
+          "extra_hour_delay_return_pct": 2.49602005,
+          "profit_factor": 1.60542495,
+          "fees": 2.99413113,
+          "slippage_estimate": 1.19765365,
+          "funding_paid": 0.32707478,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -0.30349965,
+            5.3392634
+          ]
+        },
+        "weekly_trend": {
+          "trades": 21,
+          "wins": 8,
+          "net_pnl": 17.71585731,
+          "return_pct": 1.77158573,
+          "close_mark_drawdown_pct": 2.46976546,
+          "double_cost_return_pct": 1.50521882,
+          "extra_hour_delay_return_pct": 3.21392573,
+          "profit_factor": 1.37564337,
+          "fees": 2.09133106,
+          "slippage_estimate": 0.83653325,
+          "funding_paid": 0.09330293,
+          "positive_months": 4,
+          "resampled_5th_95th_pct": [
+            -0.59796133,
+            4.42054391
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 3,
+          "wins": 2,
+          "net_pnl": 9.5883786,
+          "return_pct": 0.95883786,
+          "close_mark_drawdown_pct": 0.85480042,
+          "double_cost_return_pct": 0.91967362,
+          "extra_hour_delay_return_pct": 1.00783617,
+          "profit_factor": 3.30105205,
+          "fees": 0.29253776,
+          "slippage_estimate": 0.11701549,
+          "funding_paid": -0.312618,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -0.82365881,
+            2.36338294
+          ]
+        },
+        "mtf_swing": {
+          "trades": 50,
+          "wins": 18,
+          "net_pnl": 8.44473637,
+          "return_pct": 0.84447364,
+          "close_mark_drawdown_pct": 5.28905301,
+          "double_cost_return_pct": 0.22362634,
+          "extra_hour_delay_return_pct": 0.59896078,
+          "profit_factor": 1.08694557,
+          "fees": 4.96588115,
+          "slippage_estimate": 1.98635308,
+          "funding_paid": -0.01470413,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -7.40651551,
+            10.0894086
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 52,
+          "wins": 22,
+          "net_pnl": 0.44982865,
+          "return_pct": 0.04498287,
+          "close_mark_drawdown_pct": 0.68316861,
+          "double_cost_return_pct": -0.79330922,
+          "extra_hour_delay_return_pct": 0.70863431,
+          "profit_factor": 1.01340318,
+          "fees": 5.19353315,
+          "slippage_estimate": 2.07741357,
+          "funding_paid": -0.01270554,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -0.97549771,
+            1.20242131
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "rolling_original": {
+          "trades": 32,
+          "wins": 8,
+          "net_pnl": -12.33897249,
+          "return_pct": -1.23389725,
+          "close_mark_drawdown_pct": 1.52318186,
+          "double_cost_return_pct": -1.61639151,
+          "extra_hour_delay_return_pct": -1.99270436,
+          "profit_factor": 0.51891111,
+          "fees": 3.18152078,
+          "slippage_estimate": 1.272608,
+          "funding_paid": 0.00603216,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -2.45256947,
+            0.0
+          ]
+        },
+        "mtf_first": {
+          "trades": 121,
+          "wins": 42,
+          "net_pnl": -16.81009242,
+          "return_pct": -1.68100924,
+          "close_mark_drawdown_pct": 2.33789301,
+          "double_cost_return_pct": -3.42564409,
+          "extra_hour_delay_return_pct": -1.15694372,
+          "profit_factor": 0.78825337,
+          "fees": 11.9562948,
+          "slippage_estimate": 4.78251792,
+          "funding_paid": 0.04499144,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -3.021475,
+            -0.3910504
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 6,
+          "wins": 0,
+          "net_pnl": -18.65491634,
+          "return_pct": -1.86549163,
+          "close_mark_drawdown_pct": 1.97090848,
+          "double_cost_return_pct": -1.93944294,
+          "extra_hour_delay_return_pct": -1.66645574,
+          "profit_factor": 0.0,
+          "fees": 0.59558924,
+          "slippage_estimate": 0.23823498,
+          "funding_paid": 0.08211531,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -3.29710828,
+            -0.41268093
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -28.41165892,
+          "return_pct": -2.84116589,
+          "close_mark_drawdown_pct": 5.36052654,
+          "double_cost_return_pct": -2.85132746,
+          "extra_hour_delay_return_pct": -2.84858194,
+          "profit_factor": 0.0,
+          "fees": 0.08683237,
+          "slippage_estimate": 0.0347319,
+          "funding_paid": 2.08951457,
+          "positive_months": 3,
+          "resampled_5th_95th_pct": [
+            -11.40858462,
+            7.65766558
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 359,
+          "wins": 123,
+          "net_pnl": -37.48952158,
+          "return_pct": -3.74895216,
+          "close_mark_drawdown_pct": 5.01955933,
+          "double_cost_return_pct": -8.01507085,
+          "extra_hour_delay_return_pct": -5.45610579,
+          "profit_factor": 0.84787538,
+          "fees": 35.12463414,
+          "slippage_estimate": 14.04985413,
+          "funding_paid": 0.23204467,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -6.03243294,
+            -1.72312269
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 329,
+          "wins": 111,
+          "net_pnl": -44.18447486,
+          "return_pct": -4.41844749,
+          "close_mark_drawdown_pct": 5.34804004,
+          "double_cost_return_pct": -8.52784342,
+          "extra_hour_delay_return_pct": -5.67572496,
+          "profit_factor": 0.8080472,
+          "fees": 32.09020723,
+          "slippage_estimate": 12.83608293,
+          "funding_paid": 0.16071034,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -5.53864352,
+            -3.17719191
+          ]
+        },
+        "ema_macd": {
+          "trades": 511,
+          "wins": 179,
+          "net_pnl": -54.87245705,
+          "return_pct": -5.4872457,
+          "close_mark_drawdown_pct": 5.71950178,
+          "double_cost_return_pct": -11.93268097,
+          "extra_hour_delay_return_pct": -6.79528202,
+          "profit_factor": 0.84190313,
+          "fees": 49.67588151,
+          "slippage_estimate": 19.8703532,
+          "funding_paid": 0.34090037,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -6.32335005,
+            -4.64367876
+          ]
+        },
+        "ema_baseline": {
+          "trades": 690,
+          "wins": 243,
+          "net_pnl": -71.23287012,
+          "return_pct": -7.12328701,
+          "close_mark_drawdown_pct": 8.15516554,
+          "double_cost_return_pct": -15.80960598,
+          "extra_hour_delay_return_pct": -9.17359234,
+          "profit_factor": 0.84793154,
+          "fees": 66.09676759,
+          "slippage_estimate": 26.4387079,
+          "funding_paid": 0.16349284,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -10.0534556,
+            -3.62505887
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2026-05": 0.9727835,
+        "2026-06": 0.0,
+        "2026-07": -0.41268093,
+        "2026-08": 0.0,
+        "2026-09": 0.0,
+        "2026-10": 0.40052253,
+        "2026-11": 0.0
+      },
+      "preselected_audit": {
+        "ending_balance": 1009.5883786,
+        "largest_net_trade": 9.727835,
+        "sum_excluding_best": -0.1394564,
+        "sum_excluding_best_two": -4.16695425,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 3,
+            "return_pct": 2.06748803,
+            "close_mark_drawdown_pct": 0.7023187
+          },
+          "8d_28d": {
+            "trades": 3,
+            "return_pct": 1.01285772,
+            "close_mark_drawdown_pct": 0.94129598
+          },
+          "7d_24d": {
+            "trades": 3,
+            "return_pct": 1.2029793,
+            "close_mark_drawdown_pct": 0.80829025
+          },
+          "7d_32d": {
+            "trades": 3,
+            "return_pct": 2.83217843,
+            "close_mark_drawdown_pct": 0.69400411
+          }
+        }
+      }
+    },
+    "eth_jan25_nov26": {
+      "ranking": {
+        "aligned_swing": {
+          "trades": 134,
+          "wins": 47,
+          "net_pnl": 73.59510848,
+          "return_pct": 7.35951085,
+          "close_mark_drawdown_pct": 3.27265323,
+          "double_cost_return_pct": 5.61866827,
+          "extra_hour_delay_return_pct": 7.72515588,
+          "profit_factor": 1.27068399,
+          "fees": 13.7326339,
+          "slippage_estimate": 5.4930573,
+          "funding_paid": 0.59196698,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            0.13029794,
+            14.9135995
+          ]
+        },
+        "breakout_20d": {
+          "trades": 53,
+          "wins": 21,
+          "net_pnl": 69.94284915,
+          "return_pct": 6.99428492,
+          "close_mark_drawdown_pct": 3.65531578,
+          "double_cost_return_pct": 4.62850611,
+          "extra_hour_delay_return_pct": 9.02803232,
+          "profit_factor": 1.51275362,
+          "fees": 5.48138739,
+          "slippage_estimate": 2.1925581,
+          "funding_paid": 0.97971047,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            0.30259764,
+            14.40499964
+          ]
+        },
+        "weekly_trend": {
+          "trades": 81,
+          "wins": 26,
+          "net_pnl": 20.55315765,
+          "return_pct": 2.05531577,
+          "close_mark_drawdown_pct": 4.7738206,
+          "double_cost_return_pct": 1.04194082,
+          "extra_hour_delay_return_pct": 5.24287674,
+          "profit_factor": 1.09411117,
+          "fees": 8.18350842,
+          "slippage_estimate": 3.27340468,
+          "funding_paid": 0.77146715,
+          "positive_months": 12,
+          "resampled_5th_95th_pct": [
+            -3.68952841,
+            7.77967832
+          ]
+        },
+        "trend_7d_28d": {
+          "trades": 18,
+          "wins": 7,
+          "net_pnl": 6.76392672,
+          "return_pct": 0.67639267,
+          "close_mark_drawdown_pct": 2.64655143,
+          "double_cost_return_pct": 0.45185055,
+          "extra_hour_delay_return_pct": 0.81039831,
+          "profit_factor": 1.14988958,
+          "fees": 1.76508595,
+          "slippage_estimate": 0.70603474,
+          "funding_paid": -0.3026856,
+          "positive_months": 7,
+          "resampled_5th_95th_pct": [
+            -3.49806166,
+            5.2186967
+          ]
+        },
+        "cash": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "return_pct": 0.0,
+          "close_mark_drawdown_pct": 0.0,
+          "double_cost_return_pct": 0.0,
+          "extra_hour_delay_return_pct": 0.0,
+          "profit_factor": null,
+          "fees": 0,
+          "slippage_estimate": 0,
+          "funding_paid": 0,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "rsi_recovery": {
+          "trades": 161,
+          "wins": 58,
+          "net_pnl": -15.46171145,
+          "return_pct": -1.54617114,
+          "close_mark_drawdown_pct": 2.6410961,
+          "double_cost_return_pct": -3.64245076,
+          "extra_hour_delay_return_pct": -2.32443058,
+          "profit_factor": 0.86341238,
+          "fees": 15.91462377,
+          "slippage_estimate": 6.36584977,
+          "funding_paid": -0.3517081,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -3.49022174,
+            0.50483931
+          ]
+        },
+        "rolling_original": {
+          "trades": 52,
+          "wins": 14,
+          "net_pnl": -16.16228909,
+          "return_pct": -1.61622891,
+          "close_mark_drawdown_pct": 2.08685527,
+          "double_cost_return_pct": -2.33810746,
+          "extra_hour_delay_return_pct": -1.67608509,
+          "profit_factor": 0.60834906,
+          "fees": 5.17952525,
+          "slippage_estimate": 2.07180975,
+          "funding_paid": 0.05784317,
+          "positive_months": 0,
+          "resampled_5th_95th_pct": [
+            -4.38042012,
+            0.0
+          ]
+        },
+        "trend_pullback": {
+          "trades": 126,
+          "wins": 41,
+          "net_pnl": -18.45896205,
+          "return_pct": -1.84589621,
+          "close_mark_drawdown_pct": 9.09609148,
+          "double_cost_return_pct": -5.41069689,
+          "extra_hour_delay_return_pct": -2.86264475,
+          "profit_factor": 0.92894296,
+          "fees": 12.38380798,
+          "slippage_estimate": 4.95352313,
+          "funding_paid": -0.34383375,
+          "positive_months": 11,
+          "resampled_5th_95th_pct": [
+            -9.67922557,
+            6.77737305
+          ]
+        },
+        "rolling_cautious": {
+          "trades": 28,
+          "wins": 6,
+          "net_pnl": -39.73434275,
+          "return_pct": -3.97343427,
+          "close_mark_drawdown_pct": 4.94257591,
+          "double_cost_return_pct": -4.30308658,
+          "extra_hour_delay_return_pct": -3.09511922,
+          "profit_factor": 0.45558271,
+          "fees": 2.75086954,
+          "slippage_estimate": 1.1003464,
+          "funding_paid": 0.58920804,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -7.22297341,
+            -1.03951903
+          ]
+        },
+        "mtf_swing": {
+          "trades": 195,
+          "wins": 53,
+          "net_pnl": -53.82682645,
+          "return_pct": -5.38268264,
+          "close_mark_drawdown_pct": 9.24750462,
+          "double_cost_return_pct": -7.59482685,
+          "extra_hour_delay_return_pct": -4.23513376,
+          "profit_factor": 0.87076392,
+          "fees": 18.57759714,
+          "slippage_estimate": 7.43103778,
+          "funding_paid": 0.79563219,
+          "positive_months": 10,
+          "resampled_5th_95th_pct": [
+            -15.42876571,
+            5.61728025
+          ]
+        },
+        "passive_long": {
+          "trades": 1,
+          "wins": 0,
+          "net_pnl": -56.41303159,
+          "return_pct": -5.64130316,
+          "close_mark_drawdown_pct": 9.95096579,
+          "double_cost_return_pct": -5.64783773,
+          "extra_hour_delay_return_pct": -5.67540398,
+          "profit_factor": 0.0,
+          "fees": 0.07490132,
+          "slippage_estimate": 0.02995853,
+          "funding_paid": 6.2407238,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -18.9447253,
+            10.61683688
+          ]
+        },
+        "mtf_first": {
+          "trades": 377,
+          "wins": 125,
+          "net_pnl": -57.63079469,
+          "return_pct": -5.76307947,
+          "close_mark_drawdown_pct": 6.44590946,
+          "double_cost_return_pct": -11.30899463,
+          "extra_hour_delay_return_pct": -4.06531547,
+          "profit_factor": 0.78161177,
+          "fees": 36.41742958,
+          "slippage_estimate": 14.56697158,
+          "funding_paid": 0.38318088,
+          "positive_months": 8,
+          "resampled_5th_95th_pct": [
+            -8.19584463,
+            -3.18169832
+          ]
+        },
+        "ema_macd_slow_mtf4": {
+          "trades": 1335,
+          "wins": 441,
+          "net_pnl": -172.0939181,
+          "return_pct": -17.20939181,
+          "close_mark_drawdown_pct": 17.79778273,
+          "double_cost_return_pct": -30.7017955,
+          "extra_hour_delay_return_pct": -20.13950748,
+          "profit_factor": 0.80702579,
+          "fees": 120.18685361,
+          "slippage_estimate": 48.07474133,
+          "funding_paid": 1.01391344,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -23.44434978,
+            -11.61713225
+          ]
+        },
+        "ema_macd_mtf4": {
+          "trades": 1515,
+          "wins": 497,
+          "net_pnl": -198.40998534,
+          "return_pct": -19.84099853,
+          "close_mark_drawdown_pct": 20.79242799,
+          "double_cost_return_pct": -34.83821358,
+          "extra_hour_delay_return_pct": -22.75832741,
+          "profit_factor": 0.80086346,
+          "fees": 133.97448785,
+          "slippage_estimate": 53.58979475,
+          "funding_paid": 1.09600257,
+          "positive_months": 5,
+          "resampled_5th_95th_pct": [
+            -26.35990341,
+            -13.62608384
+          ]
+        },
+        "ema_macd": {
+          "trades": 2254,
+          "wins": 754,
+          "net_pnl": -258.90629752,
+          "return_pct": -25.89062975,
+          "close_mark_drawdown_pct": 26.82659923,
+          "double_cost_return_pct": -45.94537019,
+          "extra_hour_delay_return_pct": -29.32057908,
+          "profit_factor": 0.81655632,
+          "fees": 192.24861598,
+          "slippage_estimate": 76.89944686,
+          "funding_paid": 1.53027187,
+          "positive_months": 1,
+          "resampled_5th_95th_pct": [
+            -33.1661137,
+            -18.84133575
+          ]
+        },
+        "ema_baseline": {
+          "trades": 3145,
+          "wins": 1023,
+          "net_pnl": -400.27148776,
+          "return_pct": -40.02714878,
+          "close_mark_drawdown_pct": 41.20024276,
+          "double_cost_return_pct": -61.11840245,
+          "extra_hour_delay_return_pct": -42.04463267,
+          "profit_factor": 0.77587843,
+          "fees": 237.78538333,
+          "slippage_estimate": 95.11415069,
+          "funding_paid": 1.30646375,
+          "positive_months": 2,
+          "resampled_5th_95th_pct": [
+            -50.73164898,
+            -28.95794711
+          ]
+        }
+      },
+      "preselected_monthly_pct": {
+        "2025-01": -0.81104516,
+        "2025-02": 0.0,
+        "2025-03": 0.0,
+        "2025-04": -0.40917441,
+        "2025-05": 0.0,
+        "2025-06": 1.18892742,
+        "2025-07": -0.4129923,
+        "2025-08": 0.0,
+        "2025-09": 0.13402319,
+        "2025-10": -1.37067303,
+        "2025-11": 0.0,
+        "2025-12": 0.1353425,
+        "2026-01": 1.74899206,
+        "2026-02": 0.0,
+        "2026-03": -0.82789668,
+        "2026-04": 0.38532238,
+        "2026-05": 0.9727835,
+        "2026-06": 0.0,
+        "2026-07": -0.41268093,
+        "2026-08": 0.0,
+        "2026-09": 0.0,
+        "2026-10": 0.40052253,
+        "2026-11": 0.0
+      },
+      "preselected_audit": {
+        "ending_balance": 1006.76392672,
+        "largest_net_trade": 11.83796427,
+        "sum_excluding_best": -5.07403754,
+        "sum_excluding_best_two": -16.81863108,
+        "sensitivity": {
+          "6d_28d": {
+            "trades": 18,
+            "return_pct": 3.40483316,
+            "close_mark_drawdown_pct": 2.74899138
+          },
+          "8d_28d": {
+            "trades": 18,
+            "return_pct": 5.81491855,
+            "close_mark_drawdown_pct": 2.6237549
+          },
+          "7d_24d": {
+            "trades": 19,
+            "return_pct": 4.46495772,
+            "close_mark_drawdown_pct": 2.94883662
+          },
+          "7d_32d": {
+            "trades": 16,
+            "return_pct": 2.69948508,
+            "close_mark_drawdown_pct": 2.73849971
+          }
+        },
+        "trades": [
+          {
+            "entry_index": 2326,
+            "exit_index": 2367,
+            "side": 1,
+            "entry_price": 3645.248904,
+            "exit_price": 3498.73906005,
+            "net_pnl": -4.16544627,
+            "fees": 0.09794143,
+            "funding_paid": 0.05031344,
+            "entry_hour_utc": "2025-01-05 22:00",
+            "exit_hour_utc": "2025-01-07 15:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 2394,
+            "exit_index": 2563,
+            "side": -1,
+            "entry_price": 3261.457578,
+            "exit_price": 3392.5942643,
+            "net_pnl": -3.94500529,
+            "fees": 0.10153471,
+            "funding_paid": -0.15857997,
+            "entry_hour_utc": "2025-01-08 18:00",
+            "exit_hour_utc": "2025-01-15 19:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 4992,
+            "exit_index": 5032,
+            "side": 1,
+            "entry_price": 1820.353998,
+            "exit_price": 1747.19033011,
+            "net_pnl": -4.05855817,
+            "fees": 0.09714708,
+            "funding_paid": -0.02319908,
+            "entry_hour_utc": "2025-04-27 00:00",
+            "exit_hour_utc": "2025-04-28 16:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 6320,
+            "exit_index": 6356,
+            "side": -1,
+            "entry_price": 2425.144874,
+            "exit_price": 2134.55431462,
+            "net_pnl": 11.74459353,
+            "fees": 0.0928184,
+            "funding_paid": -0.00674121,
+            "entry_hour_utc": "2025-06-21 08:00",
+            "exit_hour_utc": "2025-06-22 20:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 6613,
+            "exit_index": 6640,
+            "side": 1,
+            "entry_price": 2588.36757,
+            "exit_price": 2484.33590063,
+            "net_pnl": -4.12817022,
+            "fees": 0.09789986,
+            "funding_paid": 0.01478391,
+            "entry_hour_utc": "2025-07-03 13:00",
+            "exit_hour_utc": "2025-07-04 16:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 8576,
+            "exit_index": 8784,
+            "side": -1,
+            "entry_price": 4202.399352,
+            "exit_price": 4371.36942515,
+            "net_pnl": -4.05994127,
+            "fees": 0.10149524,
+            "funding_paid": -0.04204869,
+            "entry_hour_utc": "2025-09-23 08:00",
+            "exit_hour_utc": "2025-10-02 00:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 8834,
+            "exit_index": 8967,
+            "side": 1,
+            "entry_price": 4479.165654,
+            "exit_price": 4299.13902803,
+            "net_pnl": -4.18152041,
+            "fees": 0.09709791,
+            "funding_paid": 0.10182927,
+            "entry_hour_utc": "2025-10-04 02:00",
+            "exit_hour_utc": "2025-10-09 15:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 9007,
+            "exit_index": 9038,
+            "side": -1,
+            "entry_price": 3778.234202,
+            "exit_price": 3930.14944279,
+            "net_pnl": -4.08702381,
+            "fees": 0.10065495,
+            "funding_paid": 0.01899486,
+            "entry_hour_utc": "2025-10-11 07:00",
+            "exit_hour_utc": "2025-10-12 14:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 10460,
+            "exit_index": 10465,
+            "side": 1,
+            "entry_price": 3389.657796,
+            "exit_price": 3253.42066986,
+            "net_pnl": -4.05233064,
+            "fees": 0.09628807,
+            "funding_paid": 0.00666566,
+            "entry_hour_utc": "2025-12-10 20:00",
+            "exit_hour_utc": "2025-12-11 01:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 10545,
+            "exit_index": 10880,
+            "side": -1,
+            "entry_price": 3109.07806,
+            "exit_price": 2939.217726,
+            "net_pnl": 5.38290833,
+            "fees": 0.09518457,
+            "funding_paid": -0.13176626,
+            "entry_hour_utc": "2025-12-14 09:00",
+            "exit_hour_utc": "2025-12-28 08:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 11040,
+            "exit_index": 11375,
+            "side": 1,
+            "entry_price": 3126.085092,
+            "exit_price": 3308.208226,
+            "net_pnl": 5.37997942,
+            "fees": 0.10126198,
+            "funding_paid": 0.25121383,
+            "entry_hour_utc": "2026-01-04 00:00",
+            "exit_hour_utc": "2026-01-17 23:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 11482,
+            "exit_index": 11682,
+            "side": -1,
+            "entry_price": 3011.607558,
+            "exit_price": 2650.74469397,
+            "net_pnl": 11.83796427,
+            "fees": 0.09300618,
+            "funding_paid": -0.07636493,
+            "entry_hour_utc": "2026-01-22 10:00",
+            "exit_hour_utc": "2026-01-30 18:00",
+            "exit_reason": "target"
+          },
+          {
+            "entry_index": 12746,
+            "exit_index": 12887,
+            "side": 1,
+            "entry_price": 2185.426998,
+            "exit_price": 2097.5903161,
+            "net_pnl": -4.13991264,
+            "fees": 0.09810474,
+            "funding_paid": 0.01791803,
+            "entry_hour_utc": "2026-03-16 02:00",
+            "exit_hour_utc": "2026-03-21 23:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 13023,
+            "exit_index": 13087,
+            "side": -1,
+            "entry_price": 1987.75237,
+            "exit_price": 2067.67591729,
+            "net_pnl": -4.15285896,
+            "fees": 0.10170733,
+            "funding_paid": 0.04229733,
+            "entry_hour_utc": "2026-03-27 15:00",
+            "exit_hour_utc": "2026-03-30 07:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 13298,
+            "exit_index": 13633,
+            "side": 1,
+            "entry_price": 2233.826676,
+            "exit_price": 2320.955716,
+            "net_pnl": 3.82769495,
+            "fees": 0.10122415,
+            "funding_paid": -0.0562584,
+            "entry_hour_utc": "2026-04-08 02:00",
+            "exit_hour_utc": "2026-04-22 01:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 14198,
+            "exit_index": 14533,
+            "side": -1,
+            "entry_price": 2212.227466,
+            "exit_price": 1999.14975,
+            "net_pnl": 9.70062015,
+            "fees": 0.09487037,
+            "funding_paid": -0.19541911,
+            "entry_hour_utc": "2026-05-15 14:00",
+            "exit_hour_utc": "2026-05-29 13:00",
+            "exit_reason": "time"
+          },
+          {
+            "entry_index": 15457,
+            "exit_index": 15488,
+            "side": 1,
+            "entry_price": 1803.150558,
+            "exit_price": 1730.67833077,
+            "net_pnl": -4.15529666,
+            "fees": 0.09861752,
+            "funding_paid": 0.01175709,
+            "entry_hour_utc": "2026-07-07 01:00",
+            "exit_hour_utc": "2026-07-08 08:00",
+            "exit_reason": "stop"
+          },
+          {
+            "entry_index": 17736,
+            "exit_index": 18071,
+            "side": -1,
+            "entry_price": 2485.90272,
+            "exit_price": 2387.02731,
+            "net_pnl": 4.01623041,
+            "fees": 0.09823147,
+            "funding_paid": -0.12808139,
+            "entry_hour_utc": "2026-10-10 00:00",
+            "exit_hour_utc": "2026-10-23 23:00",
+            "exit_reason": "time"
+          }
+        ]
+      }
+    }
+  }
+}
